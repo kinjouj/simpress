@@ -1,0 +1,21 @@
+{
+  "files.exclude": {
+    ".npmrc": true,
+    "Gemfile.lock": true,
+    "package-lock.json": true,
+    "similarity.cache": true,
+    "stackprof.dump": true,
+    "node_modules": true,
+    "public": true,
+    "**/.gitattributes": true,
+    "**/.rspec": true,
+    "**/.simplecov": true,
+    "**/coverage": true
+  },
+  "rubyLsp.rubyVersionManager": {
+    "identifier": "mise"
+  },
+  "rubyLsp.erbSupport": false,
+  "rubyLsp.formatter": "none",
+  "rubyLsp.pullDiagnosticsOn": "save"
+}

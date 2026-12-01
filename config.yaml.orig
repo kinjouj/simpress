@@ -1,0 +1,8 @@
+default:
+  mode: html
+  logging: true
+  host: http://example.com
+  paginate: 10
+  plugins:
+    - theme_helper
+    - inline_note_filter
