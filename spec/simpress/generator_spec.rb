@@ -45,11 +45,9 @@ describe Simpress::Generator do
         build(:entry, permalink: "/entry-c.html")
       end
 
-      before do
-        described_class.send(:build_entry_relations!, [entry_a, entry_b, entry_c])
-      end
-
       it "sets prev and next" do
+        described_class.send(:build_entry_relations!, [entry_a, entry_b, entry_c])
+
         expect(entry_a.prev.permalink).to eq "/entry-b.html"
         expect(entry_a.next).to be_nil
         expect(entry_b.prev.permalink).to eq "/entry-c.html"
@@ -72,11 +70,9 @@ describe Simpress::Generator do
         build(:entry, permalink: "/older.html")
       end
 
-      before do
-        described_class.send(:build_entry_relations!, [newer, hidden, older])
-      end
-
       it "skips the entry" do
+        described_class.send(:build_entry_relations!, [newer, hidden, older])
+
         expect(newer.prev.permalink).to eq "/older.html"
         expect(older.next.permalink).to eq "/newer.html"
         expect(hidden.prev).to be_nil

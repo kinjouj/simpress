@@ -10,7 +10,6 @@ const Header = (): React.JSX.Element => {
   const [show, setShow] = useState(false);
   const handleClose = (): void => setShow(false);
   const handleShow = (): void => setShow(true);
-  const handleSubmit = (): void => handleClose();
 
   return (
     <>
@@ -36,7 +35,7 @@ const Header = (): React.JSX.Element => {
                 </Button>
                 <Modal show={show} contentClassName="bg-transparent border-0" onHide={handleClose} centered>
                   <Modal.Body>
-                    <Form action="https://www.google.com/search" method="GET" onSubmit={handleSubmit}>
+                    <Form action="https://www.google.com/search" method="GET" onSubmit={handleClose}>
                       <InputGroup>
                         <input type="hidden" name="hl" value="ja" />
                         <input type="hidden" name="sitesearch" value="kinjouj.github.io" />

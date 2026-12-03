@@ -28,7 +28,7 @@ describe Simpress::Plugin::LinkCard do
           "<p>Before</p>",
           "<p>After</p>",
           '<a href="/target.html">',
-          '<img src="/images/target.webp" />Target Title</a>Target description</div>'
+          '<img src="/images/target.webp" alt="" />Target Title</a>Target description</div>'
         )
         expect(source.content).not_to include("<!--link-card")
       end
