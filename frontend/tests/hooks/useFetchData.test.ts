@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useFetchData } from '../../src/hooks';
 import { testEntryData } from '../fixtures/testEntryData';
 import type { EntryType } from '../../src/types';
@@ -32,17 +32,21 @@ describe('useFetchData', () => {
     });
 
     it('skips updates after unmount', async () => {
+      let resolve = (_: EntryType): void => {};
+      const promise = new Promise<EntryType>((r) => { resolve = r; });
       const { result, unmount } = renderHook(() => {
-        const fetcher = useCallback(() => Promise.resolve(testEntryData), []);
+        const fetcher = useCallback(() => promise, []);
         return useFetchData(fetcher);
       });
       unmount();
 
-      await waitFor(() => {
-        const { data, isError } = result.current;
-        expect(data).toBeNull();
-        expect(isError).toBe(false);
+      await act(async () => {
+        resolve(testEntryData);
+        await promise;
       });
+
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.data).toBeNull();
     });
   });
 
@@ -62,17 +66,21 @@ describe('useFetchData', () => {
     });
 
     it('skips updates after unmount', async () => {
+      let reject = (_: Error): void => {};
+      const promise = new Promise<EntryType>((_, r) => { reject = r; });
       const { result, unmount } = renderHook(() => {
-        const fetcher = useCallback(() => Promise.reject(new Error('error')), []);
+        const fetcher = useCallback(() => promise, []);
         return useFetchData(fetcher);
       });
       unmount();
 
-      await waitFor(() => {
-        const { data, isError } = result.current;
-        expect(isError).toBe(false);
-        expect(data).toBeNull();
+      await act(async () => {
+        reject(new Error('error'));
+        await promise.catch(() => {});
       });
+
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.isError).toBe(false);
     });
   });
 });

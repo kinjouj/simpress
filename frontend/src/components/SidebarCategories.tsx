@@ -11,7 +11,7 @@ const SidebarCategoriesContent = ({ categories }: { categories: TaxonomyType[] }
       {categories.map((category: TaxonomyType) => (
         <div key={category.key}>
           <Link to={`/archives/categories/${category.key}`}>{category.name} ({category.count})</Link>
-          {!!(category.children && Object.keys(category.children).length > 0) && (
+          {!!(category.children && category.children.length > 0) && (
             <Stack direction="vertical" className="ms-3">
               <SidebarCategoriesContent categories={category.children} />
             </Stack>
