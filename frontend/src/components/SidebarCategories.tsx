@@ -3,15 +3,15 @@ import { Stack } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { useFetchData } from '../hooks';
 import Simpress from '../api/Simpress';
-import type { TaxonomyType } from '../types';
+import type { CategoryNodeType } from '../types';
 
-const SidebarCategoriesContent = ({ categories }: { categories: TaxonomyType[] }): React.JSX.Element => {
+const SidebarCategoriesContent = ({ categories }: { categories: CategoryNodeType[] }): React.JSX.Element => {
   return (
     <Stack direction="vertical" gap={1}>
-      {categories.map((category: TaxonomyType) => (
+      {categories.map((category: CategoryNodeType) => (
         <div key={category.key}>
           <Link to={`/archives/categories/${category.key}`}>{category.name} ({category.count})</Link>
-          {!!(category.children && category.children.length > 0) && (
+          {category.children.length > 0 && (
             <Stack direction="vertical" className="ms-3">
               <SidebarCategoriesContent categories={category.children} />
             </Stack>

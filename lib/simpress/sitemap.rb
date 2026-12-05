@@ -20,8 +20,8 @@ module Simpress
       @doc << @root
     end
 
-    def url(file:, lastmod:, **attributes)
-      el = create_element("url", attributes: attributes)
+    def url(file:, lastmod:)
+      el = create_element("url")
       el << create_element("loc", text: File.join(@hostname, file))
       el << create_element("lastmod", text: lastmod.to_s)
       @root << el

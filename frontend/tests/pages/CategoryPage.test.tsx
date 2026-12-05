@@ -10,9 +10,9 @@ const SimpressMock = vi.mocked(Simpress);
 
 const renderCategoryEntryListPage = (): RenderResult => {
   return render(
-    <MemoryRouter initialEntries={['/archives/category/test/1']}>
+    <MemoryRouter initialEntries={['/archives/categories/test/1']}>
       <Routes>
-        <Route path="/archives/category/:category/:page" element={<CategoryPage />} />
+        <Route path="/archives/categories/:category/:page" element={<CategoryPage />} />
       </Routes>
     </MemoryRouter>
   );
@@ -29,7 +29,6 @@ describe('CategoryPage', () => {
 
   it('shows category entries', async () => {
     SimpressMock.getEntriesByCategory.mockResolvedValue({ entries: [testEntryData], total_pages: 1 });
-    SimpressMock.getRecentEntries.mockResolvedValue([testEntryData]);
     renderCategoryEntryListPage();
     act(() => {
       vi.runAllTimers();

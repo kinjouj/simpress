@@ -1,7 +1,8 @@
-import React, { Suspense, useCallback, useEffect, useLayoutEffect } from 'react';
-import { useLocation } from 'react-router';
+import { useCallback, useEffect, useLayoutEffect } from 'react';
+import { NavigationType, useLocation, useNavigationType } from 'react-router';
 import Prism from 'prismjs';
 import Simpress from '../api/Simpress';
+import EntryPageSkeleton from '../components/EntryPageSkeleton';
 import { AdjacentEntries, CreatedAt, NotFound, EntryCategories, RelatedEntries, TableOfContents } from '../components';
 import { useFetchData, usePermalink } from '../hooks';
 
@@ -12,10 +13,9 @@ import 'prismjs/plugins/line-numbers/prism-line-numbers.css';
 
 Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/'; // eslint-disable-line
 
-const LazyEntryPageSkeleton = React.lazy(() => import('../components/EntryPageSkeleton'));
-
 const EntryPage = (): React.JSX.Element => {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const permalink = usePermalink();
 
   const fetcher = useCallback(async () => {
@@ -31,12 +31,12 @@ const EntryPage = (): React.JSX.Element => {
   const { data: entry, isError } = useFetchData(fetcher);
 
   useLayoutEffect(() => {
-    if (entry === null) {
+    if (entry === null || navigationType === NavigationType.Pop) {
       return;
     }
 
     window.scrollTo(0, 0);
-  }, [entry]);
+  }, [entry, navigationType]);
 
   useEffect(() => {
     if (entry === null) {
@@ -44,7 +44,6 @@ const EntryPage = (): React.JSX.Element => {
     }
 
     requestAnimationFrame(() => {
-      /* istanbul ignore next */
       Prism.highlightAll();
     });
   }, [entry, location.key]);
@@ -54,11 +53,7 @@ const EntryPage = (): React.JSX.Element => {
   }
 
   if (entry === null) {
-    return (
-      <Suspense fallback={<div>loading...</div>}>
-        <LazyEntryPageSkeleton />
-      </Suspense>
-    );
+    return <EntryPageSkeleton />;
   }
 
   return (

@@ -25,6 +25,7 @@ describe Simpress do
     Dir.glob(create_filepath("public/*")) {|file| FileUtils.rm_rf(file) }
     Simpress::Plugin.clear
     Simpress::Taxonomy.clear
+    Simpress::Context.clear
   end
 
   it "generates entry pages, archives and plugin output" do

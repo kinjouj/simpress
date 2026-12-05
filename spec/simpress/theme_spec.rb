@@ -3,10 +3,6 @@
 require "simpress/theme"
 
 describe Simpress::Theme do
-  before do
-    allow(Simpress::Config).to receive(:theme_dir).and_return("spec/fixtures/theme")
-  end
-
   after do
     described_class.clear
   end
@@ -17,15 +13,17 @@ describe Simpress::Theme do
 
   describe ".render" do
     before do
-      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "My Blog" })
+      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "My Blog", page_title: "Default" })
+      allow(described_class.const_get(:Scope)).to receive(:new).and_call_original
       allow(Tilt::ErubiTemplate).to receive(:new).and_return(tilt_template)
       allow(tilt_template).to receive(:render).and_return("<html>My Blog</html>")
     end
 
     it "renders with the right template" do
       result = described_class.render("layout", { page_title: "Entry" })
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("spec/fixtures/theme/layout.erb", escape: true, default_encoding: "UTF-8")
+      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/layout.erb", escape: true, default_encoding: "UTF-8")
       expect(result).to eq "<html>My Blog</html>"
+      expect(described_class.const_get(:Scope)).to have_received(:new).with({ site_title: "My Blog", page_title: "Entry" })
     end
   end
 
@@ -37,7 +35,7 @@ describe Simpress::Theme do
 
     it "returns the render result" do
       result = described_class.render_partial("part", { item: "value" })
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("spec/fixtures/theme/part.erb", any_args)
+      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/part.erb", any_args)
       expect(result).to eq "<div>partial</div>"
     end
   end

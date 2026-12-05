@@ -28,7 +28,14 @@ describe Simpress::Generator::Pipeline::Archive::MonthlyIndex do
 
     it "outputs /archives/2026/01/index.html" do
       expect { described_class.generate_html(archives) }.to output(%r{\[BUILD ARCHIVE\]: public/archives/2026/01/index\.html}).to_stdout
-      expect(Simpress::Theme).to have_received(:render)
+      expect(Simpress::Theme).to have_received(:render).with(
+        "index",
+        {
+          key: "2026/1",
+          entries: [entry],
+          paginator: have_attributes(page: 1, maxpage: 1, prefix: "/archives/2026/01")
+        }
+      )
       expect(Simpress::Writer).to have_received(:write).with("/archives/2026/01/index.html", "<html>content</html>")
     end
   end

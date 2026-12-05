@@ -7,10 +7,10 @@ const RelatedEntries = ({ similarities }: { similarities: EntryLinkType[] }): Re
     <div className="entry-similarity">
       <fieldset className="rounded-1 p-2 pb-0">
         <legend>関連記事</legend>
-        <Stack>
+        <Stack role="list">
           {similarities.map(({ id, title, permalink }) => (
-            <div key={id} className="my-2">
-              <Link to={permalink} className="d-block p-2" role="listitem">{title}</Link>
+            <div key={id} className="my-2" role="listitem">
+              <Link to={permalink} className="d-block p-2">{title}</Link>
             </div>
           ))}
         </Stack>

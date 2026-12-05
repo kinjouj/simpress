@@ -1,14 +1,13 @@
 import { vi } from 'vitest';
-import type { EntriesPageType, EntryLinkType, EntryType, TaxonomyType } from '../../types';
+import type { CategoryNodeType, EntriesPageType, EntryLinkType, EntryType } from '../../types';
 
 const Simpress = {
-  getData: vi.fn<(path: string) => Promise<number | EntryType | EntryType[]>>(),
   getEntriesByPage: vi.fn<(page: number) => Promise<EntriesPageType>>(),
   getEntriesByArchive: vi.fn<(year: number, month: number, page: number) => Promise<EntriesPageType>>(),
   getEntriesByCategory: vi.fn<(category: string, page: number) => Promise<EntriesPageType>>(),
-  getEntry: vi.fn<(slug: string) => Promise<EntryType>>(),
+  getEntry: vi.fn<(permalink: string) => Promise<EntryType>>(),
   getRecentEntries: vi.fn<() => Promise<EntryLinkType[]>>(),
-  getCategories: vi.fn<() => Promise<TaxonomyType[]>>(),
+  getCategories: vi.fn<() => Promise<CategoryNodeType[]>>(),
 };
 
 export default Simpress;

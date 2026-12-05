@@ -36,8 +36,7 @@ Optional file that defines parent-child relations. Categories are nested only wh
 ### sidebar_categories.erb
 
 ```erb
-<% categories = @categories.sort_by {|v| -v.count } %>
-<% categories.each do |value| %>
+<% @categories.each do |value| %>
 <div>
   <a href="/archives/categories/<%== value.key %>"><%= value.name %> (<%== value.count %>)</a>
   <% if value.children.count > 0 %>
@@ -49,4 +48,5 @@ Optional file that defines parent-child relations. Categories are nested only wh
 <% end %>
 ```
 
+- `@categories` is already in the order of `orders`. Sorting it in the template discards that order
 - `render_partial` is provided by the theme_helper plugin. Add theme_helper to plugins in config.yaml

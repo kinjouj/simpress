@@ -28,7 +28,7 @@ describe('ArchivesPage', () => {
   });
 
   it('shows archive entries', async () => {
-    SimpressMock.getEntriesByArchive.mockResolvedValue({ entries: [testEntryData], total_pages: 1 });
+    SimpressMock.getEntriesByArchive.mockResolvedValue({ entries: [testEntryData], total_pages: 2 });
     renderArchives();
     act(() => {
       vi.runAllTimers();
@@ -37,6 +37,7 @@ describe('ArchivesPage', () => {
     const entries = await screen.findAllByRole('listitem', { name: 'entry' });
     expect(entries).toHaveLength(1);
     expect(SimpressMock.getEntriesByArchive).toHaveBeenCalledWith(1234, 1, 1);
+    expect(screen.getByRole('link', { name: 'Next' })).toHaveAttribute('href', '/archives/1234/01/2');
   });
 
   it('shows Not Found if null', async () => {

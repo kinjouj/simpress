@@ -20,7 +20,7 @@ const ArchivePageRedirectRoute = (): React.JSX.Element => {
     return <Navigate to="/error" replace />;
   }
 
-  return <Navigate to={`/archives/${year}/${month}/1`} replace />;
+  return <Navigate to={`/archives/${year}/${String(month).padStart(2, '0')}/1`} replace />;
 };
 
 const AppRoutes = (): React.JSX.Element => {

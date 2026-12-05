@@ -12,7 +12,7 @@ Converts lines starting with `> [!NOTE] ` into a `<div class="note">` element
 > [!NOTE] note content
 ```
 
-It must be at the start of a line. Spaces around the marker are ignored, however many there are. The text after the marker is the note, up to the end of the line. It isn't converted in the middle of a line
+It must be at the start of a line. At least one space is required after the marker. Spaces before and after the marker are ignored, however many there are. The text after the marker is the note, up to the end of the line. It isn't converted in the middle of a line
 
 Only the marker line is converted. A following `>` line isn't part of the note and stays a plain blockquote
 

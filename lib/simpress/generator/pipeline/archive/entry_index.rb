@@ -17,10 +17,9 @@ module Simpress
           end
 
           def self.generate_json(entries)
-            base_path = path("/archives/page")
             each_page(entries) do |slice, paginator|
               data = { total_pages: paginator.maxpage, entries: slice }
-              write_json(base_path.path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
+              write_json(path(paginator.prefix).path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
                 Simpress::Logger.verbose { "[BUILD ARCHIVE]: #{file}" }
               end
             end

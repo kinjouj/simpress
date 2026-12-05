@@ -26,7 +26,6 @@ group :development do
   gem "rubocop", "~> 1.88", require: false
   gem "rubocop-performance", "~> 1.26", require: false
   gem "rubocop-rspec", "~> 3.10", require: false
-  gem "ruby-lsp", "~> 0.26", require: false
   gem "stackprof", "~> 0.2.28", require: false
   gem "webrick", "~> 1.9", require: false
 end

@@ -9,8 +9,8 @@ const SimpressMock = vi.mocked(Simpress);
 describe('SidebarCategories', () => {
   it('keeps the order of the data', async () => {
     SimpressMock.getCategories.mockResolvedValue([
-      { key: 'ruby', name: 'Ruby', count: 1 },
-      { key: 'js', name: 'JavaScript', count: 3 },
+      { key: 'ruby', name: 'Ruby', count: 1, children: [] },
+      { key: 'js', name: 'JavaScript', count: 3, children: [] },
     ]);
     render(
       <MemoryRouter>
@@ -29,7 +29,7 @@ describe('SidebarCategories', () => {
         key: 'pg',
         name: 'PG',
         count: 4,
-        children: [{ key: 'ruby', name: 'Ruby', count: 4 }],
+        children: [{ key: 'ruby', name: 'Ruby', count: 4, children: [] }],
       },
     ]);
     render(

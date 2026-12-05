@@ -14,7 +14,6 @@ export default defineConfig({
     },
   },
   build: {
-    //minify: 'esbuild',
     outDir: '../public',
     assetsDir: 'assets',
     emptyOutDir: false,

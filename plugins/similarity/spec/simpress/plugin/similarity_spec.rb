@@ -12,7 +12,6 @@ describe Simpress::Plugin::Similarity do
 
   after do
     Simpress::Taxonomy.clear
-    Simpress::Plugin.clear
   end
 
   let(:markdown1) do
@@ -76,7 +75,6 @@ describe Simpress::Plugin::Similarity do
         categories: ["旅行"],
         description: "東京観光のおすすめスポット",
         cover: "/images/no_image.png",
-        draft: false,
         markdown: markdown1
       ),
       build(
@@ -88,7 +86,6 @@ describe Simpress::Plugin::Similarity do
         categories: ["料理"],
         description: "家庭料理の基本レシピ",
         cover: "/images/no_image.png",
-        draft: false,
         markdown: markdown2
       ),
       build(
@@ -100,7 +97,6 @@ describe Simpress::Plugin::Similarity do
         categories: ["旅行"],
         description: "東京旅行の定番スポット紹介",
         cover: "/images/no_image.png",
-        draft: false,
         markdown: markdown3
       ),
       build(
@@ -112,7 +108,6 @@ describe Simpress::Plugin::Similarity do
         categories: ["料理"],
         description: "家庭で作れるカレー",
         cover: "/images/no_image.png",
-        draft: false,
         markdown: markdown4
       ),
       build(
@@ -124,7 +119,6 @@ describe Simpress::Plugin::Similarity do
         categories: ["料理"],
         description: "時短かんたんパスタ",
         cover: "/images/no_image.png",
-        draft: false,
         markdown: markdown5
       )
     ]

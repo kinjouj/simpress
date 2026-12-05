@@ -14,7 +14,7 @@ const ArchivesEntryList = ({ year, month }: { year: number, month: number }): Re
     <EntryList
       page={page}
       fetcher={fetcher}
-      paginator={<Paginator basePath={`/archives/${year}/${month}`} />}
+      paginator={<Paginator basePath={`/archives/${year}/${String(month).padStart(2, '0')}`} />}
     />
   );
 };

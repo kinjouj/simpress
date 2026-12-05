@@ -1,4 +1,4 @@
-import type { EntriesPageType, EntryLinkType, EntryType, TaxonomyType } from '../types';
+import type { CategoryNodeType, EntriesPageType, EntryLinkType, EntryType } from '../types';
 
 export default class Simpress {
   public static getEntriesByPage(page: number): Promise<EntriesPageType> {
@@ -22,7 +22,7 @@ export default class Simpress {
     return Simpress.getData('/recent_entries.json');
   }
 
-  public static getCategories(): Promise<TaxonomyType[]> {
+  public static getCategories(): Promise<CategoryNodeType[]> {
     return Simpress.getData('/categories.json');
   }
 
