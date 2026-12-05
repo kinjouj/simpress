@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import Prism from 'prismjs';
 import EntryPage from '../../src/pages/EntryPage';
@@ -11,7 +11,7 @@ const SimpressMock = vi.mocked(Simpress);
 
 const renderEntryPage = (): RenderResult => {
   return render(
-    <MemoryRouter initialEntries={['/test.json']}>
+    <MemoryRouter initialEntries={['/test.html']}>
       <Routes>
         <Route path="/*" element={<EntryPage />} />
       </Routes>
@@ -31,14 +31,13 @@ describe('EntryPage', () => {
 
   it('shows the entry', async () => {
     SimpressMock.getEntry.mockResolvedValue(testEntryData);
-    SimpressMock.getRecentEntries.mockResolvedValue([testEntryData]);
     renderEntryPage();
     act(() => {
       vi.runAllTimers();
     });
 
-    const entry = await screen.findByRole('article');
-    expect(entry).toBeInTheDocument();
+    const title = await screen.findByRole('heading', { level: 1, name: 'test1' });
+    expect(title).toBeInTheDocument();
     expect(SimpressMock.getEntry).toHaveBeenCalledWith('/test.json');
   });
 
@@ -60,5 +59,33 @@ describe('EntryPage', () => {
     });
 
     expect(await screen.findByText('Not Found')).toBeInTheDocument();
+  });
+
+  it('does not scroll on the initial POP navigation', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    SimpressMock.getEntry.mockResolvedValue(testEntryData);
+    renderEntryPage();
+    act(() => {
+      vi.runAllTimers();
+    });
+    await screen.findByRole('heading', { level: 1, name: 'test1' });
+
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('scrolls to the top on PUSH navigation', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    SimpressMock.getEntry.mockResolvedValue(testEntryData);
+    renderEntryPage();
+    act(() => {
+      vi.runAllTimers();
+    });
+    fireEvent.click(await screen.findByText('test2'));
+    act(() => {
+      vi.runAllTimers();
+    });
+    await screen.findByRole('heading', { level: 1, name: 'test1' });
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });

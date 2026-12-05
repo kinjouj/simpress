@@ -31,12 +31,11 @@ describe('EntryListPage', () => {
     SimpressMock.getEntriesByPage.mockReturnValue(new Promise(() => {}));
     renderEntryListPage();
 
-    expect(screen.getByText('loading...')).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem', { name: 'entry-skeleton' })).toHaveLength(5);
   });
 
   it('shows the entries', async () => {
     SimpressMock.getEntriesByPage.mockResolvedValue({ entries: [testEntryData], total_pages: 1 });
-    SimpressMock.getRecentEntries.mockResolvedValue([testEntryData]);
     renderEntryListPage();
     act(() => {
       vi.runAllTimers();

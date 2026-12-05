@@ -51,16 +51,9 @@ describe('Simpress', () => {
     expect(mockFetch).toHaveBeenCalledWith('/test');
   });
 
-  it('returns data or throws', async () => {
-    const getData: <T>(url: string) => Promise<T> = (Simpress as any).getData.bind(Simpress); // eslint-disable-line
-    mockFetch.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ test: true }),
-    });
-    const result = await getData('/test');
-    expect(result).toHaveProperty('test', true);
-
+  it('throws on error response', async () => {
     mockFetch.mockResolvedValue({ ok: false });
-    await expect(getData('/test')).rejects.toThrow();
+
+    await expect(Simpress.getEntry('/test')).rejects.toThrow('ERROR');
   });
 });

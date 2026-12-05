@@ -1,0 +1,15 @@
+{
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/coverage",
+    "**/node_modules",
+    "**/public",
+    ".dockerignore",
+    ".rspec",
+    ".npmrc",
+    ".simplecov",
+    "similarity.cache",
+    "stackprof.dump",
+    "..."
+  ]
+}

@@ -11,13 +11,11 @@ describe Simpress::Plugin::RecentEntries do
 
   before do
     allow(described_class).to receive(:bind_context)
-    allow(Simpress::Config).to receive(:mode)
     allow(Simpress::Writer).to receive(:write)
   end
 
   after do
     Simpress::Taxonomy.clear
-    Simpress::Plugin.clear
   end
 
   describe ".run" do

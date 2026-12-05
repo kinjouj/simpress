@@ -11,7 +11,6 @@ module Simpress
     class CategoryTree
       extend Simpress::Plugin
 
-      KEYS = [:key, :name, :count, :children].freeze
       INDEX_FILE = "category_indexes.json"
       ORDER_KEY = "orders"
 
@@ -36,7 +35,10 @@ module Simpress
         end
 
         def process_json(categories)
-          Simpress::Writer.write("categories.json", Simpress::JSON.dump(categories, keys: KEYS))
+          Simpress::Writer.write(
+            "categories.json",
+            Simpress::JSON.dump(categories, keys: Simpress::Taxonomy::Term::PERMITTED_JSON_KEYS)
+          )
         end
 
         def build_nested_categories

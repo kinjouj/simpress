@@ -6,6 +6,6 @@ FactoryBot.define do
 
     name { "categories" }
 
-    initialize_with { FactoryBot.factories.find(:taxonomy).build_class.fetch(name) }
+    initialize_with { Simpress::Taxonomy.fetch(name) }
   end
 end

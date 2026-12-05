@@ -3,7 +3,6 @@ import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import EntryList from '../../src/components/EntryList';
 import Paginator from '../../src/components/ui/Paginator';
 import { testEntryData } from '../fixtures/testEntryData';
-import type { MockInstance } from 'vitest';
 import type { EntriesPageType } from '../../src/types';
 
 const renderEntryList = (fetcher: () => Promise<EntriesPageType>, paginator?: React.ReactNode): void => {
@@ -25,16 +24,10 @@ const renderEntryList = (fetcher: () => Promise<EntriesPageType>, paginator?: Re
 };
 
 describe('EntryList', () => {
-  let scrollTo: MockInstance<typeof window.scrollTo>;
-
-  beforeEach(() => {
-    scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-  });
-
   it('shows loading while fetching', () => {
     renderEntryList(() => new Promise(() => {}));
 
-    expect(screen.getByText('loading...')).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem', { name: 'entry-skeleton' })).toHaveLength(5);
   });
 
   it('shows the entries', async () => {
@@ -60,6 +53,7 @@ describe('EntryList', () => {
   });
 
   it('does not scroll on the initial POP navigation', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
     renderEntryList(() => Promise.resolve({ entries: [testEntryData], total_pages: 1 }));
     await screen.findAllByRole('listitem', { name: 'entry' });
 
@@ -67,6 +61,7 @@ describe('EntryList', () => {
   });
 
   it('scrolls to the top on PUSH navigation', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
     renderEntryList(() => Promise.resolve({ entries: [testEntryData], total_pages: 1 }));
     await screen.findAllByRole('listitem', { name: 'entry' });
     fireEvent.click(screen.getByText('navigate'));

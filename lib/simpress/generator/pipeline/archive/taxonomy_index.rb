@@ -23,11 +23,11 @@ module Simpress
 
           def self.generate_json(taxonomies)
             taxonomies.each do |taxonomy|
-              base_path = path("/archives/#{taxonomy.name}")
               taxonomy.terms.each_value do |term|
-                each_page(term.entries) do |entries, paginator|
+                prefix = "/archives/#{taxonomy.name}/#{term.key}"
+                each_page(term.entries, prefix) do |entries, paginator|
                   data = { total_pages: paginator.maxpage, entries: entries }
-                  write_json(base_path.path(term.key, paginator.page), data, keys: DATA_JSON_KEYS) do |file|
+                  write_json(path(paginator.prefix).path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
                     Simpress::Logger.verbose { "[BUILD TAXONOMY]: #{file}" }
                   end
                 end

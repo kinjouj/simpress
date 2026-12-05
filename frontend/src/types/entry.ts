@@ -1,11 +1,14 @@
-export type TaxonomyType = {
+export type TermType = {
   key: string
   name: string
-  count?: number
-  children?: TaxonomyType[]
 };
 
-export type TaxonomiesType = Record<string, TaxonomyType[]>;
+export type CategoryNodeType = TermType & {
+  count: number
+  children: CategoryNodeType[]
+};
+
+export type TaxonomiesType = Record<string, TermType[]>;
 export type EntryLinkType = Pick<EntryType, 'id' | 'title' | 'permalink' | 'cover'>;
 export type EntryIndexType = Pick<EntryType, 'id' | 'title' | 'permalink' | 'date' | 'taxonomies' | 'cover' | 'description'>;
 

@@ -4,7 +4,7 @@ import PageToTopFloatingButton from '../../../src/components/ui/PageToTopFloatin
 
 describe('PageToTopFloatingButton', () => {
   it('scrolls smoothly to top', async () => {
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const scrollTo = vi.spyOn(window, 'scrollTo');
     render(<PageToTopFloatingButton />);
 
     const user = userEvent.setup();

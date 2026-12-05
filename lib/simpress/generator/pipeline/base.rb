@@ -37,7 +37,7 @@ module Simpress
             raise "block is required" unless block_given?
 
             per_page = Simpress::Config.paginate
-            page_size = (entries.size / per_page.to_f).ceil
+            page_size = entries.size.ceildiv(per_page)
             entries.each_slice(per_page).with_index(1) do |slice, page|
               paginator = Simpress::Paginator.new(page: page, maxpage: page_size, prefix: prefix)
               yield slice, paginator
@@ -49,7 +49,7 @@ module Simpress
           end
 
           def write_html(dest, template:, **context, &)
-            content = Simpress::Theme.render(template, **context)
+            content = Simpress::Theme.render(template, context)
             write(dest, content, "html", &)
           end
 

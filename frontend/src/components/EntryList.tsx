@@ -1,12 +1,11 @@
-import React, { Suspense, useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Link, NavigationType, useNavigationType } from 'react-router';
 import { Card } from 'react-bootstrap';
 import { PaginateProvider } from '../contexts/PaginateContext';
 import { useFetchData } from '../hooks';
+import EntryListSkeleton from './EntryListSkeleton';
 import { CreatedAt, EntryCategories, NotFound } from './ui';
 import type { EntriesPageType } from '../types';
-
-const LazyEntryListSkeleton = React.lazy(() => import('./EntryListSkeleton'));
 
 type EntryListProps = {
   page: number
@@ -31,11 +30,7 @@ const EntryList = ({ page, fetcher, paginator }: EntryListProps): React.JSX.Elem
   }
 
   if (data === null) {
-    return (
-      <Suspense fallback={<div>loading...</div>}>
-        <LazyEntryListSkeleton />
-      </Suspense>
-    );
+    return <EntryListSkeleton />;
   }
 
   return (

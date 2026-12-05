@@ -1,15 +1,14 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Button, Container, Form, InputGroup, Modal, Nav, Navbar } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHome } from '@fortawesome/free-solid-svg-icons/faHome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass';
 import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter';
 
-/* eslint-disable react/jsx-no-bind */
 const Header = (): React.JSX.Element => {
   const [show, setShow] = useState(false);
-  const handleClose = (): void => setShow(false);
-  const handleShow = (): void => setShow(true);
+  const handleClose = useCallback((): void => setShow(false), []);
+  const handleShow = useCallback((): void => setShow(true), []);
 
   return (
     <>
@@ -57,6 +56,5 @@ const Header = (): React.JSX.Element => {
     </>
   );
 };
-/* eslint-enable react/jsx-no-bind */
 
 export default Header;

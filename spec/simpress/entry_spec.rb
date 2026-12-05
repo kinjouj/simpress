@@ -52,24 +52,6 @@ describe Simpress::Entry do
     end
   end
 
-  describe "#prev and #next" do
-    it "returns nil by default" do
-      entry = described_class.new(params)
-      expect(entry.prev).to be_nil
-      expect(entry.next).to be_nil
-    end
-
-    it "returns the assigned links" do
-      entry = described_class.new(params)
-      link = entry.to_link
-      entry.prev = link
-      entry.next = link
-
-      expect(entry.prev).to eq link
-      expect(entry.next).to eq link
-    end
-  end
-
   describe "#to_h" do
     it "returns allowed json keys only" do
       entry = described_class.new(params)
@@ -98,14 +80,13 @@ describe Simpress::Entry do
 
     context "when prev and next are assigned" do
       it "includes them" do
-        newer = described_class.new(id: "entry-456", title: "Newer Entry", permalink: "/newer-entry")
-        older = described_class.new(id: "entry-789", title: "Older Entry", permalink: "/older-entry")
         entry = described_class.new(params)
-        entry.prev = older.to_link
-        entry.next = newer.to_link
+        entry.prev = described_class.new(id: "entry-789", title: "Older Entry", permalink: "/older-entry").to_link
+        entry.next = described_class.new(id: "entry-456", title: "Newer Entry", permalink: "/newer-entry").to_link
+
         result = entry.to_h
-        expect(result[:prev]).to eq entry.prev
-        expect(result[:next]).to eq entry.next
+        expect(result[:prev]).to have_attributes(id: "entry-789", title: "Older Entry", permalink: "/older-entry")
+        expect(result[:next]).to have_attributes(id: "entry-456", title: "Newer Entry", permalink: "/newer-entry")
       end
     end
   end

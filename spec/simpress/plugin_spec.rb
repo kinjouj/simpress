@@ -11,6 +11,7 @@ describe Simpress::Plugin do
 
   after do
     described_class.clear
+    Simpress::Context.clear
   end
 
   describe ".load" do
@@ -96,10 +97,9 @@ describe Simpress::Plugin do
 
     context "when something else" do
       it "registers nothing" do
-        described_class.register(Class.new)
-
-        expect(described_class.register_plugins).to be_empty
-        expect(Simpress::Parser::Markdown::Filter.register_filters).to be_empty
+        expect { described_class.register(Class.new) }.not_to(
+          change { [described_class.register_plugins.to_a, Simpress::Parser::Markdown::Filter.register_filters.to_a] }
+        )
       end
     end
   end

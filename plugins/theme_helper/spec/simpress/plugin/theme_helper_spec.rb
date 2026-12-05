@@ -14,16 +14,18 @@ describe Simpress::Plugin::ThemeHelper do
 
     it "returns the render result of the partial" do
       result = helper.render_partial("part", { item: "value" })
-
+      expect(Simpress::Theme).to have_received(:render_partial).with("part", { item: "value" })
       expect(result).to eq "<div>partial</div>"
     end
   end
 
   describe "#encode_json" do
     it "returns a JSON string" do
-      data = { key: "value" }
+      expect(helper.encode_json({ key: "value" })).to eq '{"key":"value"}'
+    end
 
-      expect(helper.encode_json(data)).to eq '{"key":"value"}'
+    it "escapes HTML characters" do
+      expect(helper.encode_json({ html: "<script>" })).to eq '{"html":"\\u003cscript\\u003e"}'
     end
   end
 

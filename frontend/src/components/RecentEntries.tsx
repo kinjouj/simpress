@@ -25,10 +25,10 @@ const RecentEntries = (): React.JSX.Element => {
   }
 
   return (
-    <Stack className="mb-3">
+    <Stack className="mb-3" role="list">
       {data.map((entry) => (
-        <div key={entry.id}>
-          <Link to={entry.permalink} role="listitem">{entry.title}</Link>
+        <div key={entry.id} role="listitem">
+          <Link to={entry.permalink}>{entry.title}</Link>
         </div>
       ))}
     </Stack>

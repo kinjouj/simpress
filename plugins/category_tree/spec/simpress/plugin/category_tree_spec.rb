@@ -9,7 +9,6 @@ describe Simpress::Plugin::CategoryTree do
 
   after do
     Simpress::Taxonomy.clear
-    Simpress::Plugin.clear
   end
 
   describe ".run" do
@@ -51,7 +50,7 @@ describe Simpress::Plugin::CategoryTree do
           data = Simpress::JSON.load(json)
           expect(path).to eq "categories.json"
           expect(data.map {|category| category["key"] }).to eq ["ruby"]
-          expect(data.first.keys).to match_array(described_class::KEYS.map(&:to_s))
+          expect(data.first.keys).to match_array(Simpress::Taxonomy::Term::PERMITTED_JSON_KEYS.map(&:to_s))
         end
       end
     end
@@ -92,7 +91,27 @@ describe Simpress::Plugin::CategoryTree do
           expect(Simpress::JSON).to have_received(:load_file).with("category_indexes.json")
           expect(Simpress::Theme).to have_received(:render).with(
             "sidebar_categories",
-            categories: match([have_attributes(key: "ruby")])
+            categories: match([have_attributes(key: "ruby", children: match([have_attributes(key: "rails")]))])
+          )
+        end
+      end
+
+      context "when keys don't exist" do
+        before do
+          allow(Simpress::JSON).to receive(:load_file).and_return({ "ruby" => ["missing"], "unknown" => ["ruby"] })
+          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
+            {
+              "ruby" => Simpress::Taxonomy::Term.new("Ruby", key: "ruby")
+            }
+          )
+        end
+
+        it "skips them" do
+          described_class.run
+
+          expect(Simpress::Theme).to have_received(:render).with(
+            "sidebar_categories",
+            categories: match([have_attributes(key: "ruby", children: [])])
           )
         end
       end

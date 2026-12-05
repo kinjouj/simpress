@@ -11,7 +11,7 @@ import perfectionist from "eslint-plugin-perfectionist";
 import vitest from "@vitest/eslint-plugin";
 
 export default defineConfig(
-  { ignores: ["**/*.js", "**/*.mjs"] },
+  { ignores: ["**/*.js"] },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   ...(stylistic.configs.recommended ? [stylistic.configs.recommended] : []),

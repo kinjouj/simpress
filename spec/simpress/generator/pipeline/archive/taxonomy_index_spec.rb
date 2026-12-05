@@ -31,7 +31,14 @@ describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
 
     it "outputs /archives/categories/ruby/index.html" do
       expect { described_class.generate_html(taxonomies) }.to output(%r{\[BUILD TAXONOMY\]: public/archives/categories/ruby/index\.html}).to_stdout
-      expect(Simpress::Theme).to have_received(:render)
+      expect(Simpress::Theme).to have_received(:render).with(
+        "index",
+        {
+          key: "Ruby",
+          entries: [entry],
+          paginator: have_attributes(page: 1, maxpage: 1, prefix: "/archives/categories/ruby")
+        }
+      )
       expect(Simpress::Writer).to have_received(:write).with("/archives/categories/ruby/index.html", "<html>content</html>")
     end
   end

@@ -22,10 +22,10 @@ module Simpress
 
           def self.generate_json(monthly_archives)
             monthly_archives.each do |(year, month), entries_by_monthly|
-              base_path = path("/archives/#{year}/#{month.to_s.rjust(2, '0')}")
-              each_page(entries_by_monthly) do |entries, paginator|
+              prefix = "/archives/#{year}/#{month.to_s.rjust(2, '0')}"
+              each_page(entries_by_monthly, prefix) do |entries, paginator|
                 data = { total_pages: paginator.maxpage, entries: entries }
-                write_json(base_path.path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
+                write_json(path(paginator.prefix).path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
                   Simpress::Logger.verbose { "[BUILD ARCHIVE]: #{file}" }
                 end
               end
