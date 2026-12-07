@@ -13,7 +13,7 @@ module Simpress
     DEFAULT_COVER = "/images/no_image.webp"
 
     def self.parse(file)
-      params, markdown = Simpress::Parser::Markdown.parse(file)
+      params, markdown = Simpress::Parser::Markdown.parse(File.join(Simpress::Config.source_dir, file))
       metadata = MetadataBuilder.new(file, params, markdown).build
       Simpress::Entry.new(metadata)
     end
@@ -23,7 +23,7 @@ module Simpress
 
       def initialize(file, params, markdown)
         @basename = File.basename(file, ".*")
-        @dir = File.dirname(file.delete_prefix("#{Simpress::Config.source_dir}/")).then {|dir| dir == "." ? "" : dir }
+        @dir = File.dirname(file).then {|dir| dir == "." ? "" : dir }
         @params = params
         @markdown = markdown
       end

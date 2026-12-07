@@ -10,6 +10,11 @@ describe('fetchReducer', () => {
     expect(state.data).toBeNull();
   });
 
+  it('returns the same state on FETCH_START while loading', () => {
+    const state = { data: null, isLoading: true, isError: false };
+    expect(fetchReducer<EntryType>(state, { type: 'FETCH_START' })).toBe(state);
+  });
+
   it('stores data on FETCH_COMPLETE', () => {
     const state = fetchReducer<EntryType>({ data: null, isLoading: true, isError: true }, { type: 'FETCH_COMPLETE', payload: testEntryData });
     expect(state.data).toEqual(testEntryData);
