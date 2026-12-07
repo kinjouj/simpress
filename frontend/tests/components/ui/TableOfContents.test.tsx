@@ -81,8 +81,16 @@ describe('TableOfContents', () => {
     it('ignores missing sections', async () => {
       render(<TableOfContents toc={testEntryData.toc} />);
 
+      const other = document.createElement('div');
+      const scrollIntoView = vi.fn();
+      other.scrollIntoView = scrollIntoView;
+      document.body.appendChild(other);
+
       const user = userEvent.setup();
-      await expect(user.click(screen.getByRole('link', { name: testEntryData.toc[0].text }))).resolves.not.toThrow();
+      await user.click(screen.getByRole('link', { name: testEntryData.toc[0].text }));
+      expect(scrollIntoView).not.toHaveBeenCalled();
+
+      document.body.removeChild(other);
     });
   });
 });

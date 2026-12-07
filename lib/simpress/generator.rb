@@ -13,7 +13,7 @@ module Simpress
     class << self
       def generate
         entries = []
-        Dir.glob("#{Simpress::Config.source_dir}/**/*.{markdown,md}") do |file|
+        Dir.glob("**/*.{markdown,md}", base: Simpress::Config.source_dir) do |file|
           entry = Simpress::Parser.parse(file)
           next if entry.draft
 

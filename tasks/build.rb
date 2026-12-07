@@ -53,12 +53,8 @@ class SimpressCLI < Thor
   end
 
   def build_sitemap
-    files = Dir.chdir(OUTPUT_DIR) do
-      files = Dir.glob("**/*.html")
-      files.reject! {|f| f == "index.html" || f.start_with?("archives/") }
-      files.map! {|f| [f, File.mtime(f)] }
-      files.sort_by(&:last)
-    end
+    paths = Dir.glob("**/*.html", base: OUTPUT_DIR).reject {|f| f == "index.html" || f.start_with?("archives/") }
+    files = paths.map {|f| [f, File.mtime(File.join(OUTPUT_DIR, f))] }.sort_by(&:last)
 
     Simpress::Sitemap.build(Simpress::Config.host) do
       url(file: "/", lastmod: Time.now.iso8601)

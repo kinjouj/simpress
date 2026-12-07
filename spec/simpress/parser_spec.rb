@@ -44,6 +44,12 @@ describe Simpress::Parser do
   end
 
   describe ".parse" do
+    it "reads the file under the source directory" do
+      described_class.parse(file)
+
+      expect(File).to have_received(:read).with("source/#{file}", any_args)
+    end
+
     it "returns an entry" do
       entry = described_class.parse(file)
       expect(entry.id).to eq "999"
@@ -245,7 +251,7 @@ describe Simpress::Parser do
         end
 
         it "builds from directory and basename" do
-          expect(described_class.parse("source/company/about.markdown").permalink).to eq "/company/about"
+          expect(described_class.parse("company/about.markdown").permalink).to eq "/company/about"
         end
       end
 
@@ -260,7 +266,7 @@ describe Simpress::Parser do
         end
 
         it "builds permalink from basename" do
-          expect(described_class.parse("source/contact.markdown").permalink).to eq "/contact"
+          expect(described_class.parse("contact.markdown").permalink).to eq "/contact"
         end
       end
     end
@@ -293,7 +299,7 @@ describe Simpress::Parser do
         end
 
         it "places under file directory" do
-          expect(described_class.parse("source/company/about.markdown").permalink).to eq "/company/team"
+          expect(described_class.parse("company/about.markdown").permalink).to eq "/company/team"
         end
       end
 
@@ -309,7 +315,7 @@ describe Simpress::Parser do
         end
 
         it "places under file directory" do
-          expect(described_class.parse("source/company/staff.markdown").permalink).to eq "/company/staff/list"
+          expect(described_class.parse("company/staff.markdown").permalink).to eq "/company/staff/list"
         end
       end
     end
