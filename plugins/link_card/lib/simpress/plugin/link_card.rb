@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "simpress/path"
 require "simpress/plugin"
 require "simpress/parser/markdown/filter"
 
@@ -34,7 +35,7 @@ module Simpress
         private
 
         def build_card(entry)
-          %(<div class="link-card"><a href="#{entry.permalink}"><img src="#{entry.cover}" alt="" />#{entry.title}</a>#{entry.description}</div>)
+          %(<div class="link-card"><a href="#{Simpress::Path.wrap(entry.permalink).with_ext('html')}"><img src="#{entry.cover}" alt="" />#{entry.title}</a>#{entry.description}</div>)
         end
       end
     end

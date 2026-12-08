@@ -92,8 +92,24 @@ describe Simpress::Plugin::LinkCard do
       it "replaces with a card" do
         described_class.run([source, hyphen])
 
-        expect(source.content).to include('<a href="/hyphen-">', "Hyphen Title</a>")
+        expect(source.content).to include('<a href="/hyphen-.html">', "Hyphen Title</a>")
         expect(source.content).not_to include("<!--link-card")
+      end
+    end
+
+    context "when the linked permalink has no extension" do
+      let(:plain) do
+        build(:entry, permalink: "/plain", title: "Plain Title", content: +"<p>Body</p>")
+      end
+
+      let(:source) do
+        build(:entry, permalink: "/source.html", content: +"<!--link-card:/plain-->")
+      end
+
+      it "links to the html file" do
+        described_class.run([source, plain])
+
+        expect(source.content).to include('<a href="/plain.html">', "Plain Title</a>")
       end
     end
   end

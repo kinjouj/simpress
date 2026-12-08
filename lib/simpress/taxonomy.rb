@@ -12,11 +12,6 @@ module Simpress
         (@cache ||= {})[name] ||= new(name)
       end
 
-      def clear
-        @cache&.clear
-        @taxonomies = nil
-      end
-
       def taxonomies
         @taxonomies ||= (Simpress::Config.taxonomies[:types] || []).map {|name| fetch(name) }
       end
@@ -30,6 +25,11 @@ module Simpress
 
       def register(taxonomies, entry)
         taxonomies.each_value {|terms| terms.each {|term| term.entries << entry } }
+      end
+
+      def clear
+        @cache&.clear
+        @taxonomies = nil
       end
     end
 

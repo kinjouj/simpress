@@ -1,18 +1,25 @@
 # frozen_string_literal: true
 
-require "simpress/plugin/inline_note"
+require "simpress/plugin/inline_alert_filter"
 
-describe Simpress::Plugin::InlineNote do
+describe Simpress::Plugin::InlineAlertFilter do
   describe ".preprocess" do
+    shared_examples "converts inline alert" do |type|
+      it "converts with the #{type.downcase} type" do
+        expected = %(<div class="inline-alert" data-type="#{type.downcase}"><i class="fa-solid fa-circle-exclamation"></i><span>Text.</span></div>)
+        expect(described_class.preprocess("> [!#{type}] Text.")).to eq expected
+      end
+    end
+
     it "converts to HTML" do
       markdown = "> [!NOTE] This is a note."
-      expected = '<div class="note"><i class="fa-solid fa-circle-exclamation"></i><span>This is a note.</span></div>'
+      expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>This is a note.</span></div>'
       expect(described_class.preprocess(markdown)).to eq expected
     end
 
     it "ignores space around the marker" do
       markdown = ">   [!NOTE]    Note with leading spaces."
-      expected = '<div class="note"><i class="fa-solid fa-circle-exclamation"></i><span>Note with leading spaces.</span></div>'
+      expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>Note with leading spaces.</span></div>'
       expect(described_class.preprocess(markdown)).to eq expected
     end
 
@@ -27,13 +34,13 @@ describe Simpress::Plugin::InlineNote do
 
       let(:expected) do
         <<~HTML
-          <div class="note"><i class="fa-solid fa-circle-exclamation"></i><span>First note.</span></div>
+          <div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>First note.</span></div>
           Some text.
-          <div class="note"><i class="fa-solid fa-circle-exclamation"></i><span>Second note.</span></div>
+          <div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>Second note.</span></div>
         HTML
       end
 
-      it "converts each note" do
+      it "converts each alert" do
         expect(described_class.preprocess(markdown.dup)).to eq expected
       end
     end
@@ -48,7 +55,7 @@ describe Simpress::Plugin::InlineNote do
 
       let(:expected) do
         <<~HTML
-          <div class="note"><i class="fa-solid fa-circle-exclamation"></i><span>First line.</span></div>
+          <div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>First line.</span></div>
           > Second line.
         HTML
       end
@@ -65,9 +72,25 @@ describe Simpress::Plugin::InlineNote do
       end
     end
 
-    context "when the marker is not NOTE" do
+    context "when the marker is TIP" do
+      it_behaves_like "converts inline alert", "TIP"
+    end
+
+    context "when the marker is IMPORTANT" do
+      it_behaves_like "converts inline alert", "IMPORTANT"
+    end
+
+    context "when the marker is WARNING" do
+      it_behaves_like "converts inline alert", "WARNING"
+    end
+
+    context "when the marker is CAUTION" do
+      it_behaves_like "converts inline alert", "CAUTION"
+    end
+
+    context "when the marker is unknown" do
       it "doesn't convert" do
-        data = "> [!TIP] Tip."
+        data = "> [!UNKNOWN] Text."
         expect(described_class.preprocess(data.dup)).to eq data
       end
     end

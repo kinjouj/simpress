@@ -51,4 +51,15 @@ describe('SidebarCategories', () => {
 
     expect(await screen.findByText('Error')).toBeInTheDocument();
   });
+
+  it('shows error if null', async () => {
+    SimpressMock.getCategories.mockResolvedValue(null as never);
+    render(
+      <MemoryRouter>
+        <SidebarCategories />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Error')).toBeInTheDocument();
+  });
 });

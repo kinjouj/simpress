@@ -19,4 +19,26 @@ describe('RecentEntries', () => {
     const el = await screen.findAllByRole('listitem');
     expect(el).toHaveLength(1);
   });
+
+  it('shows error on failure', async () => {
+    SimpressMock.getRecentEntries.mockRejectedValue(new Error('ERROR'));
+    render(
+      <MemoryRouter>
+        <RecentEntries />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Error')).toBeInTheDocument();
+  });
+
+  it('shows Not Found if null', async () => {
+    SimpressMock.getRecentEntries.mockResolvedValue(null as never);
+    render(
+      <MemoryRouter>
+        <RecentEntries />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Not Found')).toBeInTheDocument();
+  });
 });
