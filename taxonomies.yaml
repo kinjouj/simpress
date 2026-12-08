@@ -1,4 +1,6 @@
 types:
   - categories
-  - tags
 
+aliases:
+  categories:
+    社会: social
