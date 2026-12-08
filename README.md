@@ -19,6 +19,14 @@ cp config.yaml.orig config.yaml
 ./simpress build
 ```
 
+> [!NOTE]
+> In `mode: json` the frontend uses `BrowserRouter`, so the host must serve `/index.html` for paths that don't exist.
+>
+> 1. `./simpress server` does this automatically.
+> 2. GitHub Pages: copy `index.html` to `404.html` when deploying.
+> 3. nginx: `try_files $uri /index.html;`
+
+
 ## Configuration(config.yaml)
 
 ```yaml

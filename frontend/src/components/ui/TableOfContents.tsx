@@ -17,11 +17,7 @@ const flattenToc = (toc: TocType[]): FlatToc[] => {
 const TableOfContents = ({ toc }: { toc: TocType[] }): React.JSX.Element | null => {
   const scrollToSection = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    const id = event.currentTarget.getAttribute('href')?.slice(1);
-
-    if (id !== undefined) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(event.currentTarget.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
   const items = flattenToc(toc);

@@ -43,6 +43,10 @@ describe Simpress::Parser do
     )
   end
 
+  after do
+    Simpress::Taxonomy.clear
+  end
+
   describe ".parse" do
     it "reads the file under the source directory" do
       described_class.parse(file)
@@ -186,12 +190,7 @@ describe Simpress::Parser do
       end
 
       before do
-        Simpress::Taxonomy.clear
         allow(Simpress::Config).to receive(:taxonomies).and_return({ types: ["categories"] })
-      end
-
-      after do
-        Simpress::Taxonomy.clear
       end
 
       it "has the taxonomies terms" do

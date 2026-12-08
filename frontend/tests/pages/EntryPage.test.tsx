@@ -41,6 +41,17 @@ describe('EntryPage', () => {
     expect(SimpressMock.getEntry).toHaveBeenCalledWith('/test.json');
   });
 
+  it('shows the adjacent entries', async () => {
+    const prev = { id: '4', title: 'older', permalink: '/older.html', cover: '/images/no_image.webp' };
+    SimpressMock.getEntry.mockResolvedValue({ ...testEntryData, prev });
+    renderEntryPage();
+    act(() => {
+      vi.runAllTimers();
+    });
+
+    expect(await screen.findByRole('link', { name: /older/ })).toHaveAttribute('href', '/older.html');
+  });
+
   it('shows Not Found if null', async () => {
     render(
       <MemoryRouter>

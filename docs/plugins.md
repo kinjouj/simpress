@@ -86,7 +86,7 @@ end
 | Directory | Description |
 | --------- | ----------- |
 | lib | Plugin body |
-| scss | _*.scss files are added to scss/_plugins.scss at build time |
+| scss | _name.scss, named after the plugin directory, is added to scss/_plugins.scss at build time |
 | static | Copied to the output at build time, like the root static directory |
 | tasks | Loaded as subcommands of ./simpress |
 
