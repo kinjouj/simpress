@@ -6,32 +6,16 @@ export default defineConfig({
   plugins: [
     react(),
   ],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
-      },
-    },
-  },
   build: {
     outDir: '../public',
-    assetsDir: 'assets',
     emptyOutDir: false,
     copyPublicDir: false,
     rollupOptions: {
-      onwarn(warning, warn) {
-        if (warning.code === 'MODULE_LEVEL_DIRECTIVE') {
-          return;
-        }
-
-        warn(warning);
-      },
-      input: {
-        app: 'frontend/index.html',
-      },
       output: {
-        entryFileNames: 'js/app.js',
-        chunkFileNames: 'js/[name]-[hash].js',
+        entryFileNames: 'js/app-[hash].js',
+        assetFileNames: (info): string => {
+          return info.names.some((name) => name.endsWith('.css')) ? 'css/app-[hash][extname]' : 'assets/[name]-[hash][extname]';
+        },
       },
     },
   },

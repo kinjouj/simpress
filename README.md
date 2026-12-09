@@ -26,7 +26,6 @@ cp config.yaml.orig config.yaml
 > 2. GitHub Pages: copy `index.html` to `404.html` when deploying.
 > 3. nginx: `try_files $uri /index.html;`
 
-
 ## Configuration(config.yaml)
 
 ```yaml

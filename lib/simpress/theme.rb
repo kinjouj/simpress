@@ -16,7 +16,7 @@ module Simpress
       end
 
       def clear
-        @tilt_caches = {}
+        @tilt_caches = nil
       end
 
       private

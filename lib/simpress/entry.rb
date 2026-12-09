@@ -6,9 +6,9 @@ module Simpress
   class Entry
     include Simpress::JSON::Serializable
 
-    PERMITTED_JSON_KEYS = [:id, :title, :date, :lastmod, :permalink, :taxonomies, :cover, :description, :content, :toc, :prev, :next].freeze
+    ALLOWED_JSON_KEYS = [:id, :title, :date, :lastmod, :permalink, :taxonomies, :cover, :description, :content, :toc, :prev, :next].freeze
 
-    attr_reader :id, :title, :date, :lastmod, :permalink, :taxonomies, :content, :description, :cover, :toc, :layout, :index, :draft, :markdown, :params
+    attr_reader :id, :title, :date, :lastmod, :permalink, :taxonomies, :content, :description, :cover, :toc, :layout, :index, :draft, :markdown, :params # rubocop:disable Layout/LineLength
     attr_accessor :prev, :next
 
     def initialize(params)
@@ -30,7 +30,7 @@ module Simpress
     end
 
     def to_h(options = {})
-      [PERMITTED_JSON_KEYS & options.fetch(:keys, []), PERMITTED_JSON_KEYS].find(&:any?).to_h {|key| [key, public_send(key)] }
+      [ALLOWED_JSON_KEYS & options.fetch(:keys, []), ALLOWED_JSON_KEYS].find(&:any?).to_h {|key| [key, public_send(key)] }
     end
 
     def to_link
