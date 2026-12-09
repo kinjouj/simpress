@@ -25,7 +25,9 @@ describe Simpress::Generator::Pipeline::Permalink do
     end
 
     it "outputs the HTML and sets its mtime" do
-      expect { described_class.generate_html(entry) }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.html}).to_stdout
+      expect {
+        described_class.generate_html(entry)
+      }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.html}).to_stdout
       expect(Simpress::Theme).to have_received(:render).with("page", entry: entry)
       expect(Simpress::Writer).to have_received(:write).with("my-entry.html", "<html>content</html>")
       expect(File).to have_received(:utime).with(entry.lastmod, entry.lastmod, "public/my-entry.html")
@@ -38,7 +40,9 @@ describe Simpress::Generator::Pipeline::Permalink do
     end
 
     it "outputs the entry JSON" do
-      expect { described_class.generate_json(entry) }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.json}).to_stdout
+      expect {
+        described_class.generate_json(entry)
+      }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
         expect(path).to eq "my-entry.json"
 

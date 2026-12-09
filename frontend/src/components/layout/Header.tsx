@@ -1,9 +1,5 @@
 import { useCallback, useState } from 'react';
 import { Button, Container, Form, InputGroup, Modal, Nav, Navbar } from 'react-bootstrap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHome } from '@fortawesome/free-solid-svg-icons/faHome';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons/faMagnifyingGlass';
-import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter';
 
 const Header = (): React.JSX.Element => {
   const [show, setShow] = useState(false);
@@ -18,19 +14,19 @@ const Header = (): React.JSX.Element => {
             <Nav className="gap-3">
               <Nav.Item>
                 <Button href="/">
-                  <FontAwesomeIcon icon={faHome} />
+                  <i className="fa-solid fa-home" aria-hidden="true" />
                 </Button>
               </Nav.Item>
               <Nav.Item>
                 <Button href="https://x.com">
-                  <FontAwesomeIcon icon={faXTwitter} />
+                  <i className="fa-brands fa-x-twitter" aria-hidden="true" />
                 </Button>
               </Nav.Item>
             </Nav>
             <Nav className="ms-auto mx-2">
               <Nav.Item>
                 <Button variant="primary" aria-label="Search" onClick={handleShow}>
-                  <FontAwesomeIcon icon={faMagnifyingGlass} />
+                  <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
                 </Button>
                 <Modal show={show} contentClassName="bg-transparent border-0" onHide={handleClose} centered>
                   <Modal.Body>

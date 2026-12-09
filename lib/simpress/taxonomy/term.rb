@@ -7,7 +7,7 @@ module Simpress
     class Term
       include Simpress::JSON::Serializable
 
-      PERMITTED_JSON_KEYS = [:key, :name, :count, :children].freeze
+      ALLOWED_JSON_KEYS = [:key, :name, :count, :children].freeze
       DEFAULT_JSON_KEYS = [:key, :name].freeze
 
       attr_reader :key, :name, :children, :entries
@@ -29,7 +29,7 @@ module Simpress
       end
 
       def to_h(options = {})
-        keys = [PERMITTED_JSON_KEYS & options.fetch(:keys, []), DEFAULT_JSON_KEYS].find(&:any?)
+        keys = [ALLOWED_JSON_KEYS & options.fetch(:keys, []), DEFAULT_JSON_KEYS].find(&:any?)
         keys.to_h do |key|
           value = public_send(key)
           value = value.map {|v| v.to_h(options) } if key == :children

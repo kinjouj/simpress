@@ -1,7 +1,5 @@
 import { useCallback } from 'react';
 import { Button } from 'react-bootstrap';
-import { faArrowUp } from '@fortawesome/free-solid-svg-icons/faArrowUp';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const PageToTopFloatingButton = (): React.JSX.Element => {
   const onClickHandler = useCallback((): void => {
@@ -10,7 +8,7 @@ const PageToTopFloatingButton = (): React.JSX.Element => {
 
   return (
     <Button type="button" aria-label="page to top" className="top-elevator" onClick={onClickHandler}>
-      <FontAwesomeIcon icon={faArrowUp} />
+      <i className="fa-solid fa-arrow-up" aria-hidden="true" />
     </Button>
   );
 };

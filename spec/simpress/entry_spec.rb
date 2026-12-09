@@ -56,7 +56,7 @@ describe Simpress::Entry do
     it "returns allowed json keys only" do
       entry = described_class.new(params)
       result = entry.to_h
-      expect(result.keys).to match_array(described_class::PERMITTED_JSON_KEYS)
+      expect(result.keys).to match_array(described_class::ALLOWED_JSON_KEYS)
       expect(result[:id]).to eq "entry-123"
       expect(result[:prev]).to be_nil
       expect(result[:next]).to be_nil
@@ -74,7 +74,7 @@ describe Simpress::Entry do
       it "returns the default keys" do
         entry = described_class.new(params)
         result = entry.to_h(keys: [:key, :name])
-        expect(result.keys).to match_array(described_class::PERMITTED_JSON_KEYS)
+        expect(result.keys).to match_array(described_class::ALLOWED_JSON_KEYS)
       end
     end
 

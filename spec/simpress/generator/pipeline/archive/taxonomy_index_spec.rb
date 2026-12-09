@@ -30,7 +30,9 @@ describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
     end
 
     it "outputs /archives/categories/ruby/index.html" do
-      expect { described_class.generate_html(taxonomies) }.to output(%r{\[BUILD TAXONOMY\]: public/archives/categories/ruby/index\.html}).to_stdout
+      expect {
+        described_class.generate_html(taxonomies)
+      }.to output(%r{\[BUILD TAXONOMY\]: public/archives/categories/ruby/index\.html}).to_stdout
       expect(Simpress::Theme).to have_received(:render).with(
         "index",
         {
@@ -49,7 +51,9 @@ describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
     end
 
     it "outputs /archives/categories/ruby/1.json" do
-      expect { described_class.generate_json(taxonomies) }.to output(%r{\[BUILD TAXONOMY\]: public/archives/categories/ruby/1\.json}).to_stdout
+      expect {
+        described_class.generate_json(taxonomies)
+      }.to output(%r{\[BUILD TAXONOMY\]: public/archives/categories/ruby/1\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
         expect(path).to eq "/archives/categories/ruby/1.json"
 
