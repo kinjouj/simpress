@@ -1,0 +1,12 @@
+default:
+  mode: html
+  logging: false
+  host: https://kinjouj.github.io
+  paginate: 10
+  plugins:
+    - theme_helper
+    - inline_alert_filter
+    - link_card
+    - category_tree
+    - recent_entries
+    - similarity
