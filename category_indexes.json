@@ -1,0 +1,90 @@
+{
+  "orders": [
+    "java",
+    "php",
+    "perl",
+    "ruby",
+    "javascript",
+    "docker",
+    "firebase"
+  ],
+  "java": [
+    "sastruts",
+    "spring-framework",
+    "mahout",
+    "gradle",
+    "java-ee",
+    "rxjava",
+    "kotlin",
+    "struts2",
+    "doma",
+    "google-app-engine",
+    "hadoop",
+    "scala",
+    "groovy",
+    "jax-rs",
+    "android",
+    "eclipse"
+  ],
+  "android": [
+    "robolectric"
+  ],
+  "eclipse": [
+    "eclipse-birt"
+  ],
+  "php": [
+    "smarty",
+    "phpunit",
+    "fuelphp",
+    "laravel"
+  ],
+  "ruby": [
+    "rspec",
+    "rails"
+  ],
+  "c": [
+    "c-plus-plus",
+    "objective-c"
+  ],
+  "javascript": [
+    "jquery",
+    "chrome-extension",
+    "node-dot-js",
+    "backbone-dot-js",
+    "webpack",
+    "typescript",
+    "angular-dot-js",
+    "react",
+    "electron"
+  ],
+  "react": [
+    "redux"
+  ],
+  "sonota": [
+    "jenkins",
+    "graphql",
+    "fluentd",
+    "zookeeper",
+    "git",
+    "html5",
+    "css"
+  ],
+  "database": [
+    "mysql",
+    "postgresql",
+    "pl-slash-sql",
+    "oracle",
+    "mongodb",
+    "hbase",
+    "cassandra"
+  ],
+  "linux": [
+    "shellscript",
+    "squid",
+    "qmail",
+    "postfix",
+    "nginx",
+    "varnish",
+    "supervisord"
+  ]
+}
