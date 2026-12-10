@@ -1,21 +1,16 @@
 # frozen_string_literal: true
 
 require "simpress/entry"
-require "simpress/taxonomy"
 require "simpress/plugin/recent_entries"
 
 describe Simpress::Plugin::RecentEntries do
   let(:entries) do
-    Array.new(10) {|i| Simpress::Entry.new(id: "entry-#{i}", title: "Title #{i}", permalink: "/entry-#{i}", index: true) }
+    Array.new(10) {|i| build(:entry, id: "entry-#{i}", title: "Title #{i}", permalink: "/entry-#{i}") }
   end
 
   before do
     allow(described_class).to receive(:bind_context)
     allow(Simpress::Writer).to receive(:write)
-  end
-
-  after do
-    Simpress::Taxonomy.clear
   end
 
   describe ".run" do
@@ -33,8 +28,11 @@ describe Simpress::Plugin::RecentEntries do
       end
 
       context "when an entry has index false" do
+        let(:hidden) do
+          build(:entry, id: "hidden", index: false)
+        end
+
         it "excludes the entry" do
-          hidden = Simpress::Entry.new(id: "hidden", title: "Hidden", permalink: "/hidden", index: false)
           described_class.run([hidden, *entries])
 
           expect(described_class).to have_received(:bind_context).with(

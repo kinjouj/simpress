@@ -75,9 +75,7 @@ describe Simpress::Plugin do
       end
 
       it "registers the plugin" do
-        described_class.load
-
-        expect(described_class.register_plugins.map(&:name)).to eq ["Simpress::Plugin::Test1"]
+        expect { described_class.load }.to change { described_class.register_plugins.map(&:name) }.to(["Simpress::Plugin::Test1"])
       end
     end
 

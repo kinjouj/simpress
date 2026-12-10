@@ -3,6 +3,26 @@
 require "simpress/plugin/category_tree"
 
 describe Simpress::Plugin::CategoryTree do
+  let(:ruby) do
+    build(:term, name: "Ruby")
+  end
+
+  let(:rails) do
+    build(:term, name: "Rails")
+  end
+
+  let(:jruby) do
+    build(:term, name: "JRuby")
+  end
+
+  let(:life) do
+    build(:term, name: "Life")
+  end
+
+  let(:tech) do
+    build(:term, name: "Tech")
+  end
+
   before do
     allow(File).to receive(:exist?).and_return(false)
   end
@@ -17,11 +37,7 @@ describe Simpress::Plugin::CategoryTree do
         allow(Simpress::Config).to receive(:mode).and_return("html")
         allow(Simpress::Context).to receive(:update)
         allow(Simpress::Theme).to receive(:render).and_return("<ul>categories</ul>")
-        allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
-          {
-            "ruby" => Simpress::Taxonomy::Term.new("Ruby", key: "ruby")
-          }
-        )
+        allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby })
       end
 
       it "binds data to the context" do
@@ -36,11 +52,7 @@ describe Simpress::Plugin::CategoryTree do
       before do
         allow(Simpress::Config).to receive(:mode).and_return("json")
         allow(Simpress::Writer).to receive(:write)
-        allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
-          {
-            "ruby" => Simpress::Taxonomy::Term.new("Ruby", key: "ruby")
-          }
-        )
+        allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby })
       end
 
       it "outputs categories.json" do
@@ -76,12 +88,7 @@ describe Simpress::Plugin::CategoryTree do
       context "when a parent has children" do
         before do
           allow(Simpress::JSON).to receive(:load_file).and_return({ "ruby" => ["rails"] })
-          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
-            {
-              "ruby" => Simpress::Taxonomy::Term.new("Ruby", key: "ruby"),
-              "rails" => Simpress::Taxonomy::Term.new("Rails", key: "rails")
-            }
-          )
+          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby, "rails" => rails })
         end
 
         it "nests child categories under parents" do
@@ -99,11 +106,7 @@ describe Simpress::Plugin::CategoryTree do
       context "when keys don't exist" do
         before do
           allow(Simpress::JSON).to receive(:load_file).and_return({ "ruby" => ["missing"], "unknown" => ["ruby"] })
-          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
-            {
-              "ruby" => Simpress::Taxonomy::Term.new("Ruby", key: "ruby")
-            }
-          )
+          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby })
         end
 
         it "skips them" do
@@ -118,12 +121,7 @@ describe Simpress::Plugin::CategoryTree do
 
       context "when orders key exists" do
         before do
-          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
-            {
-              "life" => Simpress::Taxonomy::Term.new("Life", key: "life"),
-              "tech" => Simpress::Taxonomy::Term.new("Tech", key: "tech")
-            }
-          )
+          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "life" => life, "tech" => tech })
           allow(Simpress::JSON).to receive(:load_file).and_return({ "orders" => ["tech", "life"] })
         end
 
@@ -139,20 +137,9 @@ describe Simpress::Plugin::CategoryTree do
 
       context "when nesting and orders exist" do
         before do
-          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
-            {
-              "ruby" => Simpress::Taxonomy::Term.new("Ruby", key: "ruby"),
-              "rails" => Simpress::Taxonomy::Term.new("Rails", key: "rails"),
-              "jruby" => Simpress::Taxonomy::Term.new("JRuby", key: "jruby"),
-              "life" => Simpress::Taxonomy::Term.new("Life", key: "life")
-            }
-          )
-          allow(Simpress::JSON).to receive(:load_file).and_return(
-            {
-              "ruby" => ["jruby", "rails"],
-              "orders" => ["rails", "jruby"]
-            }
-          )
+          terms = { "ruby" => ruby, "rails" => rails, "jruby" => jruby, "life" => life }
+          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(terms)
+          allow(Simpress::JSON).to receive(:load_file).and_return({ "ruby" => ["jruby", "rails"], "orders" => ["rails", "jruby"] })
         end
 
         it "reorders nested children" do

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "simpress/entry"
-require "simpress/taxonomy"
 require "simpress/generator/pipeline/permalink"
 
 describe Simpress::Generator::Pipeline::Permalink do

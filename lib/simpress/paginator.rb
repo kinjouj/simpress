@@ -15,7 +15,7 @@ module Simpress
     end
 
     def previous_page_exist?
-      (@page - 1) > 0
+      @page > 1
     end
 
     def next_page_exist?

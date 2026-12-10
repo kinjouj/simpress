@@ -6,7 +6,7 @@ const CreatedAt = ({ date }: { date: string | null }): React.JSX.Element | null 
     return null;
   }
 
-  const plainDate = Temporal.PlainDate.from(date);
+  const plainDate = Temporal.PlainDate.from(date.slice(0, 10));
   const year = plainDate.year.toString();
   const month = plainDate.month.toString().padStart(2, '0');
   const text = plainDate.toString();

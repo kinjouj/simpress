@@ -9,9 +9,7 @@ describe Simpress::Context do
 
   describe ".[]=" do
     it "sets a value" do
-      described_class[:test_key] = "value"
-
-      expect(described_class[:test_key]).to eq "value"
+      expect { described_class[:test_key] = "value" }.to change(described_class, :to_h).to({ test_key: "value" })
     end
   end
 
@@ -25,10 +23,7 @@ describe Simpress::Context do
 
   describe ".update" do
     it "merges the data" do
-      described_class.update(a: 1, b: 2)
-
-      expect(described_class[:a]).to eq 1
-      expect(described_class[:b]).to eq 2
+      expect { described_class.update(a: 1, b: 2) }.to change(described_class, :to_h).to({ a: 1, b: 2 })
     end
   end
 
@@ -43,9 +38,8 @@ describe Simpress::Context do
   describe ".clear" do
     it "clears the data" do
       described_class[:key] = "val"
-      described_class.clear
 
-      expect { described_class[:key] }.to raise_error(KeyError)
+      expect { described_class.clear }.to change(described_class, :to_h).from({ key: "val" }).to({})
     end
   end
 end

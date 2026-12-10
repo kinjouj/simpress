@@ -48,12 +48,6 @@ describe Simpress::Parser do
   end
 
   describe ".parse" do
-    it "reads the file under the source directory" do
-      described_class.parse(file)
-
-      expect(File).to have_received(:read).with("source/#{file}", any_args)
-    end
-
     it "returns an entry" do
       entry = described_class.parse(file)
       expect(entry.id).to eq "999"
@@ -64,6 +58,7 @@ describe Simpress::Parser do
       expect(entry.toc).to eq []
       expect(entry.description).to eq "This is the description."
       expect(entry.cover).to eq "cover.jpg"
+      expect(File).to have_received(:read).with("source/#{file}", any_args)
       expect(Simpress::Parser::Markdown::Processor).to have_received(:render).with(body)
     end
 
