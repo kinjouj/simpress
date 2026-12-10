@@ -11,16 +11,6 @@ module Simpress
 
       MARKER_REGEX = %r{<!--link-card:(/\S*?)-->}
 
-      class Filter
-        extend Simpress::Parser::Markdown::Filter
-
-        LINK_REGEX = %r{^@\[\]\((/[^)\s"]*)\)$}
-
-        def self.preprocess(markdown)
-          markdown.gsub(LINK_REGEX, %(<!--link-card:\\1-->))
-        end
-      end
-
       class << self
         def run(entries)
           index = entries.to_h {|entry| [entry.permalink, entry] }
@@ -36,6 +26,16 @@ module Simpress
 
         def build_card(entry)
           %(<div class="link-card"><a href="#{Simpress::Path.wrap(entry.permalink).with_ext('html')}"><img src="#{entry.cover}" alt="" />#{entry.title}</a>#{entry.description}</div>)
+        end
+      end
+
+      class Filter
+        extend Simpress::Parser::Markdown::Filter
+
+        LINK_REGEX = %r{^@\[\]\((/[^)\s"]*)\)$}
+
+        def self.preprocess(markdown)
+          markdown.gsub(LINK_REGEX, %(<!--link-card:\\1-->))
         end
       end
     end

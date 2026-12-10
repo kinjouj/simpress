@@ -36,7 +36,9 @@ Layout/EmptyLineAfterMagicComment:
   Enabled: false
 
 Layout/LineLength:
-  Enabled: false
+  Max: 140
+  AllowedPatterns:
+    - '%\(<'
 
 Layout/SpaceAroundOperators:
   Enabled: true

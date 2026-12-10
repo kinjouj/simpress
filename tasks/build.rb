@@ -2,12 +2,12 @@
 
 require "simpress/config"
 require "simpress/logger"
+require "simpress/plugin"
 require "simpress/sitemap"
 require "simpress/writer"
 
 class SimpressCLI < Thor
   OUTPUT_DIR = Simpress::Config.output_dir
-  PLUGIN_DIR = Simpress::Config.plugin_dir
 
   desc "build", "Build the site"
   def build
@@ -28,8 +28,9 @@ class SimpressCLI < Thor
   private
 
   def copy_static
-    plugin_dirs = Simpress::Config.plugins.map {|name| "#{PLUGIN_DIR}/#{name}/static" }
-    ["static", *plugin_dirs].each {|dir| FileUtils.cp_r("#{dir}/.", OUTPUT_DIR, preserve: true, verbose: false) if Dir.exist?(dir) }
+    ["static", *Simpress::Plugin.dirs("static")].each do |dir|
+      FileUtils.cp_r("#{dir}/.", OUTPUT_DIR, preserve: true, verbose: false) if Dir.exist?(dir)
+    end
   end
 
   def build_html
@@ -39,14 +40,15 @@ class SimpressCLI < Thor
 
   def build_plugin_scss
     lines = Simpress::Config.plugins.filter_map do |name|
-      %(@forward "../#{PLUGIN_DIR}/#{name}/scss/#{name}";) if File.exist?("#{PLUGIN_DIR}/#{name}/scss/_#{name}.scss")
+      dir = Simpress::Plugin.path(name, "scss")
+      %(@forward "../#{dir}/#{name}";) if File.exist?("#{dir}/_#{name}.scss")
     end
 
     File.write("scss/_plugins.scss", lines.map {|line| "#{line}\n" }.join)
   end
 
   def build_scss
-    css = Sass.compile("scss/style.scss", quiet_deps: true, silence_deprecations: ["if-function"], load_paths: ["node_modules"])
+    css = Sass.compile("scss/style.scss", silence_deprecations: ["if-function"])
     Simpress::Writer.write("css/style.css", css.css)
   rescue Sass::CompileError => e
     raise e.full_message, cause: nil

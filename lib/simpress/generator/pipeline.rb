@@ -10,8 +10,8 @@ module Simpress
   module Generator
     module Pipeline
       def self.generate(entries)
-        monthly_entries = Hash.new {|h, k| h[k] = [] }
         index_entries = []
+        monthly_entries = Hash.new {|h, k| h[k] = [] }
         entries.each do |entry|
           Simpress::Generator::Pipeline::Permalink.generate(entry)
           next unless entry.index

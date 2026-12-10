@@ -50,7 +50,7 @@ describe Simpress::Plugin::CategoryTree do
           data = Simpress::JSON.load(json)
           expect(path).to eq "categories.json"
           expect(data.map {|category| category["key"] }).to eq ["ruby"]
-          expect(data.first.keys).to match_array(Simpress::Taxonomy::Term::PERMITTED_JSON_KEYS.map(&:to_s))
+          expect(data.first.keys).to match_array(Simpress::Taxonomy::Term::ALLOWED_JSON_KEYS.map(&:to_s))
         end
       end
     end
@@ -147,7 +147,12 @@ describe Simpress::Plugin::CategoryTree do
               "life" => Simpress::Taxonomy::Term.new("Life", key: "life")
             }
           )
-          allow(Simpress::JSON).to receive(:load_file).and_return({ "ruby" => ["jruby", "rails"], "orders" => ["rails", "jruby"] })
+          allow(Simpress::JSON).to receive(:load_file).and_return(
+            {
+              "ruby" => ["jruby", "rails"],
+              "orders" => ["rails", "jruby"]
+            }
+          )
         end
 
         it "reorders nested children" do
