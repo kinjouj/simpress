@@ -16,6 +16,16 @@ describe('CreatedAt Component', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', '/archives/2000/01');
   });
 
+  it('shows the date when the offset is Z', () => {
+    render(
+      <MemoryRouter>
+        <CreatedAt date="2000-01-01T00:00:00Z" />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('time')).toHaveTextContent('2000-01-01');
+  });
+
   it('shows nothing when null', () => {
     render(
       <MemoryRouter>

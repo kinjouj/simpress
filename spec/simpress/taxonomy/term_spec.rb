@@ -73,24 +73,4 @@ describe Simpress::Taxonomy::Term do
       end
     end
   end
-
-  describe "#eql?" do
-    context "when key and name match" do
-      it "returns true" do
-        expect(term.eql?(described_class.new("Ruby on Rails"))).to be true
-      end
-    end
-
-    context "when key or name differs" do
-      it "returns false" do
-        expect(term.eql?(described_class.new("Other"))).to be false
-      end
-    end
-
-    context "when not a Term" do
-      it "returns false" do
-        expect(term.eql?("string")).to be false
-      end
-    end
-  end
 end

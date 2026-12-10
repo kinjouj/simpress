@@ -42,7 +42,7 @@ module Simpress
         end
 
         def build_nested_categories
-          nested = Simpress::Taxonomy.fetch("categories").terms.each_with_object({}) {|(_, term), hash| hash[term.key] = term.dup }
+          nested = Simpress::Taxonomy.fetch("categories").terms.to_h {|_, term| [term.key, term.dup] }
           return nested.values unless File.exist?(INDEX_FILE)
 
           category_indexes = Simpress::JSON.load_file(INDEX_FILE)

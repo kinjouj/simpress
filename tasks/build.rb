@@ -41,10 +41,10 @@ class SimpressCLI < Thor
   def build_plugin_scss
     lines = Simpress::Config.plugins.filter_map do |name|
       dir = Simpress::Plugin.path(name, "scss")
-      %(@forward "../#{dir}/#{name}";) if File.exist?("#{dir}/_#{name}.scss")
+      %(@forward "../#{dir}/#{name}";\n) if File.exist?("#{dir}/_#{name}.scss")
     end
 
-    File.write("scss/_plugins.scss", lines.map {|line| "#{line}\n" }.join)
+    File.write("scss/_plugins.scss", lines.join)
   end
 
   def build_scss

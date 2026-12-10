@@ -1,11 +1,13 @@
 import { Col, Container, Row } from 'react-bootstrap';
-import { Outlet } from 'react-router';
-import { PageToTopFloatingButton } from '../ui';
+import { Outlet, useLocation } from 'react-router';
+import { ErrorBoundary, PageToTopFloatingButton } from '../ui';
 import RecentEntries from '../RecentEntries';
 import Footer from './Footer';
 import Header from './Header';
 
 const Layout = (): React.JSX.Element => {
+  const location = useLocation();
+
   return (
     <div className="d-flex flex-column min-vh-100">
       <Header />
@@ -13,7 +15,9 @@ const Layout = (): React.JSX.Element => {
         <Row className="g-0">
           <Col lg={8}>
             <main className="flex-grow-1">
-              <Outlet />
+              <ErrorBoundary key={location.pathname}>
+                <Outlet />
+              </ErrorBoundary>
             </main>
           </Col>
           <Col xs={12} lg={4} as="aside" className="sidebar ms-auto ps-5">
