@@ -11,7 +11,7 @@ import 'prismjs/plugins/autoloader/prism-autoloader';
 import 'prismjs/plugins/line-numbers/prism-line-numbers';
 import 'prismjs/plugins/line-numbers/prism-line-numbers.css';
 
-Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/'; // eslint-disable-line
+Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/'; // eslint-disable-line @typescript-eslint/no-unsafe-member-access
 
 const EntryPage = (): React.JSX.Element => {
   const location = useLocation();
