@@ -76,9 +76,7 @@ describe Simpress::Taxonomy do
     end
 
     it "registers the entry under terms" do
-      described_class.register(entry.taxonomies, entry)
-
-      expect(entry.taxonomies["categories"].first.entries).to include(entry)
+      expect { described_class.register(entry.taxonomies, entry) }.to change { entry.taxonomies["categories"].first.entries }.to([entry])
     end
   end
 

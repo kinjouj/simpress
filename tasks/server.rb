@@ -20,7 +20,7 @@ class SimpressCLI < Thor
   desc "server", "Build and start server on public/"
   def server
     invoke :build
-    httpd = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: 4000, DocumentRoot: Simpress::Config.output_dir)
+    httpd = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: 4000)
     httpd.mount("/", SpaFileHandler, Simpress::Config.output_dir, FancyIndexing: true)
     trap("INT") { httpd.shutdown }
     httpd.start

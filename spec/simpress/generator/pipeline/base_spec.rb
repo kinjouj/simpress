@@ -75,10 +75,9 @@ describe Simpress::Generator::Pipeline::Base do
 
   describe ".write_html" do
     it "outputs index.html" do
-      context = { entries: [] }
-      described_class.write_html("index", template: "layout", **context)
+      described_class.write_html("index", template: "layout", entries: [])
 
-      expect(Simpress::Theme).to have_received(:render).with("layout", **context)
+      expect(Simpress::Theme).to have_received(:render).with("layout", { entries: [] })
       expect(Simpress::Writer).to have_received(:write).with("index.html", "<html></html>")
     end
   end

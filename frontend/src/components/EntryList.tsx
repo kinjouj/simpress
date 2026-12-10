@@ -23,7 +23,7 @@ const EntryList = ({ page, fetcher, paginator }: EntryListProps): React.JSX.Elem
     }
 
     window.scrollTo(0, 0);
-  }, [data, page, navigationType]);
+  }, [data, navigationType]);
 
   if (isError) {
     return <NotFound />;

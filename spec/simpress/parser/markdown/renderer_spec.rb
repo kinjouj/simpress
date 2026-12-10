@@ -20,10 +20,9 @@ describe Simpress::Parser::Markdown::Renderer do
     end
 
     it "returns the preprocessed result" do
-      markdown = "# Hello"
-      result = renderer.preprocess(markdown)
-      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_preprocess).with(markdown)
+      result = renderer.preprocess("# Hello")
       expect(result).to eq "enhanced"
+      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_preprocess).with("# Hello")
     end
   end
 
@@ -34,8 +33,8 @@ describe Simpress::Parser::Markdown::Renderer do
 
     it "returns the postprocessed result" do
       result = renderer.postprocess("<p>Hello</p>")
-      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_postprocess).with("<p>Hello</p>")
       expect(result).to eq "processed"
+      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_postprocess).with("<p>Hello</p>")
     end
   end
 
@@ -155,9 +154,8 @@ describe Simpress::Parser::Markdown::Renderer do
 
     it "doesn't overwrite primary_image" do
       renderer.image("first.png", nil, nil)
-      renderer.image("second.png", nil, nil)
 
-      expect(renderer.primary_image).to eq "first.png"
+      expect { renderer.image("second.png", nil, nil) }.not_to change(renderer, :primary_image)
     end
   end
 

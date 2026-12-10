@@ -6,7 +6,7 @@ require "simpress/generator/pipeline"
 
 describe Simpress::Generator::Pipeline do
   let(:taxonomy) do
-    Simpress::Taxonomy.fetch("categories")
+    build(:taxonomy)
   end
 
   before do

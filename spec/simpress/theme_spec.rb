@@ -4,7 +4,7 @@ require "simpress/theme"
 
 describe Simpress::Theme do
   after do
-    described_class.clear
+    Simpress::Theme.clear # rubocop:disable RSpec/DescribedClass
   end
 
   let(:tilt_template) do
@@ -55,17 +55,21 @@ describe Simpress::Theme do
     end
   end
 
-  context "when Simpress::Theme::Helper is included in a module" do
-    it "makes the module methods available in templates" do
-      Module.new do
-        def test_helper
-          "test_helper"
+  describe Simpress::Theme::Helper do
+    describe ".included" do
+      context "when included in a module" do
+        it "makes the module methods available in templates" do
+          Module.new do
+            def test_helper
+              "test_helper"
+            end
+
+            include Simpress::Theme::Helper
+          end
+
+          expect(Simpress::Theme.const_get(:Scope).new.test_helper).to eq "test_helper"
         end
-
-        include Simpress::Theme::Helper
       end
-
-      expect(described_class.const_get(:Scope).new.test_helper).to eq "test_helper"
     end
   end
 end
