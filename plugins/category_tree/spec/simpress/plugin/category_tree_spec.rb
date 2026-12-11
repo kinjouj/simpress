@@ -59,8 +59,9 @@ describe Simpress::Plugin::CategoryTree do
         described_class.run
 
         expect(Simpress::Writer).to have_received(:write) do |path, json|
-          data = Simpress::JSON.load(json)
           expect(path).to eq "categories.json"
+
+          data = Simpress::JSON.load(json)
           expect(data.map {|category| category["key"] }).to eq ["ruby"]
           expect(data.first.keys).to match_array(Simpress::Taxonomy::Term::ALLOWED_JSON_KEYS.map(&:to_s))
         end
@@ -137,9 +138,15 @@ describe Simpress::Plugin::CategoryTree do
 
       context "when nesting and orders exist" do
         before do
-          terms = { "ruby" => ruby, "rails" => rails, "jruby" => jruby, "life" => life }
-          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(terms)
           allow(Simpress::JSON).to receive(:load_file).and_return({ "ruby" => ["jruby", "rails"], "orders" => ["rails", "jruby"] })
+          allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return(
+            {
+              "ruby" => ruby,
+              "rails" => rails,
+              "jruby" => jruby,
+              "life" => life
+            }
+          )
         end
 
         it "reorders nested children" do

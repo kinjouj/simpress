@@ -147,15 +147,19 @@ describe Simpress::Parser::Markdown::Renderer do
       expect(renderer.primary_image).to eq "first.png"
     end
 
-    it "outputs alt and title" do
-      result = renderer.image("first.png", "caption", "owl")
-      expect(result).to eq '<img src="first.png" alt="owl" title="caption" />'
+    context "when alt and title are given" do
+      it "returns an img tag with them" do
+        result = renderer.image("first.png", "caption", "owl")
+        expect(result).to eq '<img src="first.png" alt="owl" title="caption" />'
+      end
     end
 
-    it "doesn't overwrite primary_image" do
-      renderer.image("first.png", nil, nil)
+    context "when an image is already rendered" do
+      it "keeps the first primary_image" do
+        renderer.image("first.png", nil, nil)
 
-      expect { renderer.image("second.png", nil, nil) }.not_to change(renderer, :primary_image)
+        expect { renderer.image("second.png", nil, nil) }.not_to change(renderer, :primary_image)
+      end
     end
   end
 

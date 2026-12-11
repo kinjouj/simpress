@@ -34,16 +34,20 @@ describe Simpress::Plugin::ThemeHelper do
       allow(Simpress::Config).to receive(:host).and_return("https://example.com")
     end
 
-    it "returns absolute URL for root" do
-      expect(helper.absolute_url("/")).to eq "https://example.com/"
-    end
-
-    it "returns absolute URL for file" do
+    it "returns the absolute URL" do
       expect(helper.absolute_url("/images/cover.webp")).to eq "https://example.com/images/cover.webp"
     end
 
-    it "returns absolute URL from uri" do
-      expect(helper.absolute_url(helper.uri("/entry-1"))).to eq "https://example.com/entry-1.html"
+    context "when path is the root" do
+      it "returns the host with a slash" do
+        expect(helper.absolute_url("/")).to eq "https://example.com/"
+      end
+    end
+
+    context "when path is from uri" do
+      it "returns the .html URL" do
+        expect(helper.absolute_url(helper.uri("/entry-1"))).to eq "https://example.com/entry-1.html"
+      end
     end
   end
 

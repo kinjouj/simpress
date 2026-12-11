@@ -12,10 +12,10 @@ describe Simpress::Writer do
       end
 
       it "writes the file" do
-        expect {|b| described_class.write("test/index.html", "content", &b) }.to yield_with_args("public/test/index.html")
+        expect {|b| described_class.write("test/index.html", "data", &b) }.to yield_with_args("public/test/index.html")
         expect(File).to have_received(:exist?).with("public/test/index.html")
         expect(FileUtils).to have_received(:mkdir_p).with("public/test")
-        expect(File).to have_received(:write).with("public/test/index.html", "content")
+        expect(File).to have_received(:write).with("public/test/index.html", "data")
       end
     end
 

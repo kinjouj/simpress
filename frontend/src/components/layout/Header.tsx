@@ -13,12 +13,12 @@ const Header = (): React.JSX.Element => {
           <Navbar.Collapse className="p-3">
             <Nav className="gap-3">
               <Nav.Item>
-                <Button href="/">
+                <Button href="/" aria-label="Home">
                   <i className="fa-solid fa-home" aria-hidden="true" />
                 </Button>
               </Nav.Item>
               <Nav.Item>
-                <Button href="https://x.com">
+                <Button href="https://x.com" aria-label="X">
                   <i className="fa-brands fa-x-twitter" aria-hidden="true" />
                 </Button>
               </Nav.Item>

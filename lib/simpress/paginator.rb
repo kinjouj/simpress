@@ -41,9 +41,9 @@ module Simpress
     private
 
     def page_path(page)
-      return @prefix == DEFAULT_PREFIX ? "/index.html" : "#{@prefix}/index.html" if page == 1
+      return "#{@prefix}/#{page}.html" unless page == 1
 
-      "#{@prefix}/#{page}.html"
+      @prefix == DEFAULT_PREFIX ? "/index.html" : "#{@prefix}/index.html"
     end
   end
 end

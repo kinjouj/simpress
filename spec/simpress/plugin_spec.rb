@@ -109,8 +109,9 @@ describe Simpress::Plugin do
       it "registers plugin and filter" do
         filter = Class.new { extend Simpress::Parser::Markdown::Filter }
         klass = Class.new { extend Simpress::Plugin }.tap {|plugin| plugin.const_set(:Filter, filter) }
-
-        expect { described_class.register(klass) }.to change {
+        expect {
+          described_class.register(klass)
+        }.to change {
           described_class.register_plugins.to_a
         }.to([klass]).and change {
           Simpress::Parser::Markdown::Filter.register_filters.to_a
@@ -120,7 +121,9 @@ describe Simpress::Plugin do
 
     context "when something else" do
       it "registers nothing" do
-        expect { described_class.register(Class.new) }.not_to(
+        expect {
+          described_class.register(Class.new)
+        }.not_to(
           change { [described_class.register_plugins.to_a, Simpress::Parser::Markdown::Filter.register_filters.to_a] }
         )
       end
@@ -174,9 +177,7 @@ describe Simpress::Plugin do
   describe "#bind_context" do
     it "updates the context" do
       test_klass = Class.new { extend Simpress::Plugin }
-      test_klass.bind_context(plugin_key: "value")
-
-      expect(Simpress::Context[:plugin_key]).to eq "value"
+      expect { test_klass.bind_context(plugin_key: "value") }.to change(Simpress::Context, :to_h).to({ plugin_key: "value" })
     end
   end
 

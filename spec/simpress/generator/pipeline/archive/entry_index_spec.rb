@@ -23,9 +23,7 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
     end
 
     it "outputs /index.html" do
-      expect {
-        described_class.generate_html([entry])
-      }.to output(%r{\[BUILD ARCHIVE\]: public/index\.html}).to_stdout
+      expect { described_class.generate_html([entry]) }.to output(%r{\[BUILD ARCHIVE\]: public/index\.html}).to_stdout
       expect(Simpress::Theme).to have_received(:render).with(
         "index",
         {
@@ -43,9 +41,7 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
     end
 
     it "outputs /archives/page/1.json" do
-      expect {
-        described_class.generate_json([entry])
-      }.to output(%r{\[BUILD ARCHIVE\]: public/archives/page/1\.json}).to_stdout
+      expect { described_class.generate_json([entry]) }.to output(%r{\[BUILD ARCHIVE\]: public/archives/page/1\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
         expect(path).to eq "/archives/page/1.json"
 

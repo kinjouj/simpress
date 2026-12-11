@@ -95,7 +95,7 @@ module Simpress
 
         def extract_keywords(entry)
           key = XXhash.xxh64("#{entry.title}\0#{entry.markdown}").to_s
-          Cache.fetch(key) { self.class.natto.parse("#{entry.title} #{entry.markdown}").scan(NATTO_REGEX).map!(&:first).tally }
+          Cache.load(key) { self.class.natto.parse("#{entry.title} #{entry.markdown}").scan(NATTO_REGEX).map!(&:first).tally }
         end
 
         def scores_for(i)
@@ -131,7 +131,7 @@ module Simpress
           CACHE_FILE = "similarity.cache"
 
           class << self
-            def fetch(key)
+            def load(key)
               return store[key] if store.key?(key)
 
               result = yield

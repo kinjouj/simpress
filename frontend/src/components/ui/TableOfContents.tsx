@@ -15,7 +15,7 @@ const flattenToc = (toc: TocType[]): FlatToc[] => {
 };
 
 const TableOfContents = ({ toc }: { toc: TocType[] }): React.JSX.Element | null => {
-  const scrollToSection = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     document.getElementById(event.currentTarget.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -30,7 +30,7 @@ const TableOfContents = ({ toc }: { toc: TocType[] }): React.JSX.Element | null 
     <div className="entry-toc rounded-3 p-2">
       <h6 className="text-center">Table of Contents</h6>
       {items.map((item) => (
-        <a key={item.id} href={`#${item.id}`} className={`d-block p-1 overflow-hidden ms-${Math.min(item.depth, 5)}`} onClick={scrollToSection}>
+        <a key={item.id} href={`#${item.id}`} className={`d-block p-1 overflow-hidden ms-${item.depth}`} onClick={handleClick}>
           {item.text}
         </a>
       ))}
