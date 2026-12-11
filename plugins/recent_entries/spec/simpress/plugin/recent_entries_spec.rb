@@ -61,8 +61,9 @@ describe Simpress::Plugin::RecentEntries do
         described_class.run(entries)
 
         expect(Simpress::Writer).to have_received(:write) do |path, json|
-          data = Simpress::JSON.load(json)
           expect(path).to eq "recent_entries.json"
+
+          data = Simpress::JSON.load(json)
           expect(data.map {|entry| entry["id"] }).to eq ["entry-0", "entry-1", "entry-2", "entry-3", "entry-4"]
           expect(data.first.keys).to contain_exactly("id", "title", "permalink", "cover")
         end

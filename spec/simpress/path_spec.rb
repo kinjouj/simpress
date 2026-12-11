@@ -26,9 +26,11 @@ describe Simpress::Path do
       expect(path.to_s).to eq "base/sub/dir"
     end
 
-    it "strips leading slashes before joining" do
-      path = described_class.new("base").path("/sub", "/dir/")
-      expect(path.to_s).to eq "base/sub/dir/"
+    context "when parts have leading slashes" do
+      it "joins them without the leading slashes" do
+        path = described_class.new("base").path("/sub", "/dir/")
+        expect(path.to_s).to eq "base/sub/dir/"
+      end
     end
   end
 

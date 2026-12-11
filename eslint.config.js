@@ -40,6 +40,7 @@ export default defineConfig(
     rules: {
       "curly": ["error", "all"],
       "eqeqeq": ["error", "always", { "null": "always" }],
+      "max-len": ["error", { "code": 140, "tabWidth": 2, "ignoreTrailingComments": true }],
       "no-restricted-imports": ["error", { "paths": ["./"] }],
       "no-unused-expressions": "error",
       "@stylistic/arrow-parens": ["error", "always"],

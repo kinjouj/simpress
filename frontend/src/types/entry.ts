@@ -25,7 +25,7 @@ export type EntryType = {
   date: string | null
   lastmod: string | null
   taxonomies: TaxonomiesType
-  description?: string
+  description: string
   cover: string
   content: string
   toc: TocType[]

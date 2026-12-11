@@ -13,8 +13,8 @@ module Simpress
 
         attr_reader :primary_image
 
-        def initialize(options = nil)
-          super(options || RENDERER_OPTIONS)
+        def initialize(options = RENDERER_OPTIONS)
+          super
           @primary_image = nil
           @headings = []
         end

@@ -7,12 +7,12 @@ import type { CategoryNodeType } from '../types';
 
 const SidebarCategoriesContent = ({ categories }: { categories: CategoryNodeType[] }): React.JSX.Element => {
   return (
-    <Stack direction="vertical" gap={1}>
-      {categories.map((category: CategoryNodeType) => (
+    <Stack gap={1}>
+      {categories.map((category) => (
         <div key={category.key}>
           <Link to={`/archives/categories/${category.key}`}>{category.name} ({category.count})</Link>
           {category.children.length > 0 && (
-            <Stack direction="vertical" className="ms-3">
+            <Stack className="ms-3">
               <SidebarCategoriesContent categories={category.children} />
             </Stack>
           )}
