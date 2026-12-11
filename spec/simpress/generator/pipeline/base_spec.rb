@@ -52,10 +52,9 @@ describe Simpress::Generator::Pipeline::Base do
     end
 
     it "returns the entries for each page" do
-      expect {|b| described_class.each_page([1, 2, 3], "blog", &b) }.to yield_successive_args(
-        [[1, 2], have_attributes(page: 1)],
-        [[3], have_attributes(page: 2)]
-      )
+      expect {|b|
+        described_class.each_page([1, 2, 3], "blog", &b)
+      }.to yield_successive_args([[1, 2], have_attributes(page: 1)], [[3], have_attributes(page: 2)])
     end
 
     context "when no block is given" do

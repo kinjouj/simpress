@@ -13,17 +13,17 @@ describe Simpress::Theme do
 
   describe ".render" do
     before do
-      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "My Blog", page_title: "Default" })
+      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "title", page_title: "Default" })
       allow(described_class.const_get(:Scope)).to receive(:new).and_call_original
       allow(Tilt::ErubiTemplate).to receive(:new).and_return(tilt_template)
       allow(tilt_template).to receive(:render).and_return("<html>My Blog</html>")
     end
 
     it "renders with the right template" do
-      result = described_class.render("layout", { page_title: "Entry" })
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/layout.erb", escape: true, default_encoding: "UTF-8")
+      result = described_class.render("page", { page_title: "Entry" })
+      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/page.erb", escape: true, default_encoding: "UTF-8")
       expect(result).to eq "<html>My Blog</html>"
-      expect(described_class.const_get(:Scope)).to have_received(:new).with({ site_title: "My Blog", page_title: "Entry" })
+      expect(described_class.const_get(:Scope)).to have_received(:new).with({ site_title: "title", page_title: "Entry" })
     end
   end
 

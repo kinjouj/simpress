@@ -7,8 +7,6 @@ require "simpress/sitemap"
 require "simpress/writer"
 
 class SimpressCLI < Thor
-  OUTPUT_DIR = Simpress::Config.output_dir
-
   desc "build", "Build the site"
   def build
     invoke :clean
@@ -29,7 +27,7 @@ class SimpressCLI < Thor
 
   def copy_static
     ["static", *Simpress::Plugin.dirs("static")].each do |dir|
-      FileUtils.cp_r("#{dir}/.", OUTPUT_DIR, preserve: true, verbose: false) if Dir.exist?(dir)
+      FileUtils.cp_r("#{dir}/.", Simpress::Config.output_dir, preserve: true, verbose: false) if Dir.exist?(dir)
     end
   end
 
@@ -55,9 +53,9 @@ class SimpressCLI < Thor
   end
 
   def build_sitemap
-    paths = Dir.glob("**/*.html", base: OUTPUT_DIR).reject {|f| f == "index.html" || f.start_with?("archives/") }
-    files = paths.map {|f| [f, File.mtime(File.join(OUTPUT_DIR, f))] }.sort_by(&:last)
-
+    output_dir = Simpress::Config.output_dir
+    paths = Dir.glob("**/*.html", base: output_dir).reject {|f| f == "index.html" || f.start_with?("archives/") }
+    files = paths.map {|f| [f, File.mtime(File.join(output_dir, f))] }.sort_by(&:last)
     Simpress::Sitemap.build(Simpress::Config.host) do
       url(file: "/", lastmod: Time.now.iso8601)
       files.each {|file, mtime| url(file: file, lastmod: mtime.iso8601) }

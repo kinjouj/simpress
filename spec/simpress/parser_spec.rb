@@ -362,6 +362,24 @@ describe Simpress::Parser do
           expect(described_class.parse(file).date).to be_a(Time)
         end
       end
+
+      context "when an unparsable String" do
+        let(:markdown) do
+          <<~MD
+            ---
+            title: Test Title
+            permalink: /2026/01/test-entry
+            date: invalid
+            ---
+          MD
+        end
+
+        it "returns nil date and index false" do
+          entry = described_class.parse(file)
+          expect(entry.date).to be_nil
+          expect(entry.index).to be false
+        end
+      end
     end
 
     context "when lastmod is given" do

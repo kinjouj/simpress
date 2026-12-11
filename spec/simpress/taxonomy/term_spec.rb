@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "simpress/entry"
 require "simpress/taxonomy/term"
 
 describe Simpress::Taxonomy::Term do
@@ -27,12 +28,12 @@ describe Simpress::Taxonomy::Term do
   end
 
   describe "#count" do
-    before do
-      allow(term.entries).to receive(:size).and_return(5)
+    let(:term) do
+      build(:term, entries: build_list(:entry, 2))
     end
 
     it "returns the entry count" do
-      expect(term.count).to eq 5
+      expect(term.count).to eq 2
     end
   end
 
@@ -63,11 +64,8 @@ describe Simpress::Taxonomy::Term do
         described_class.new("Child")
       end
 
-      before do
-        term.children << child_term
-      end
-
       it "converts children to hashes" do
+        term.children << child_term
         result = term.to_h(keys: [:name, :children])
         expect(result[:children]).to eq [{ name: "Child", children: [] }]
       end

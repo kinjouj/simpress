@@ -7,7 +7,6 @@ describe Simpress::Plugin::Similarity do
   before do
     allow(File).to receive(:exist?).and_return(false)
     allow(File).to receive(:binwrite)
-    allow(Simpress::Config).to receive(:mode).and_return("html")
   end
 
   after do
@@ -152,7 +151,14 @@ describe Simpress::Plugin::Similarity do
 
     context "when index false entries included" do
       let(:hidden) do
-        build(:entry, id: "hidden", title: entries[0].title, markdown: entries[0].markdown, permalink: "/hidden.html", index: false)
+        build(
+          :entry,
+          id: "hidden",
+          title: entries[0].title,
+          markdown: entries[0].markdown,
+          permalink: "/hidden.html",
+          index: false
+        )
       end
 
       it "excludes them" do
@@ -178,25 +184,23 @@ describe Simpress::Plugin::Similarity do
         entries.each {|entry| expect(entry.similarities).to be_empty }
       end
     end
+  end
 
-    context "when mode is json" do
-      before do
-        allow(Simpress::Config).to receive(:mode).and_return("json")
-      end
+  describe Simpress::Plugin::Similarity::EntryWithSimilarities do
+    let(:entry) do
+      described_class.new(build(:entry), [build(:entry, id: "similar").to_link])
+    end
 
+    describe "#to_h" do
       context "when keys include content" do
         it "includes similarities" do
-          described_class.run(entries)
-
-          expect(entries[0].to_h(keys: [:title, :content])).to include(:similarities)
+          expect(entry.to_h(keys: [:title, :content])).to include(similarities: [have_attributes(id: "similar")])
         end
       end
 
       context "when keys don't include content" do
         it "doesn't include similarities" do
-          described_class.run(entries)
-
-          expect(entries[0].to_h(keys: [:title])).not_to include(:similarities)
+          expect(entry.to_h(keys: [:title])).not_to include(:similarities)
         end
       end
     end
@@ -211,7 +215,7 @@ describe Simpress::Plugin::Similarity do
       described_class.clear
     end
 
-    describe ".fetch" do
+    describe ".load" do
       context "when the cache file is broken" do
         before do
           allow(File).to receive(:exist?).and_return(true)
@@ -219,7 +223,7 @@ describe Simpress::Plugin::Similarity do
         end
 
         it "returns the computed value" do
-          result = described_class.fetch("key") { "value" } # rubocop:disable Style/RedundantFetchBlock
+          result = described_class.load("key") { "value" }
           expect(File).to have_received(:exist?).with("similarity.cache")
           expect(File).to have_received(:binread).with("similarity.cache")
           expect(result).to eq "value"

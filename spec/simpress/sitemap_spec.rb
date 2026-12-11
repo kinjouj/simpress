@@ -9,12 +9,6 @@ describe Simpress::Sitemap do
   end
 
   describe ".build" do
-    context "when no block is given" do
-      it "raises an error" do
-        expect { described_class.build("https://example.com") }.to raise_error("block is required")
-      end
-    end
-
     it "writes sitemap.xml from the block" do
       described_class.build("https://example.com") { url(file: "index.html", lastmod: "2026-01-01") }
 
@@ -22,6 +16,12 @@ describe Simpress::Sitemap do
         "sitemap.xml",
         include("<loc>https://example.com/index.html</loc>", "<lastmod>2026-01-01</lastmod>")
       )
+    end
+
+    context "when no block is given" do
+      it "raises an error" do
+        expect { described_class.build("https://example.com") }.to raise_error("block is required")
+      end
     end
   end
 

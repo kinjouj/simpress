@@ -54,7 +54,7 @@ module Simpress
         end
       end
 
-      def process(entries = [])
+      def process(entries)
         register_plugins.each {|klass| klass.run(entries) }
       end
 
