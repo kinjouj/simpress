@@ -15,7 +15,7 @@ class SimpressCLI < Thor
       Simpress::Logger.debug("MODE: #{Simpress::Config.mode}")
       GC.disable
       build_plugin_scss
-      Simpress.build { send(:"build_#{Simpress::Config.mode}") }
+      Simpress.build { send("build_#{Simpress::Config.mode}") }
     end
 
     Simpress::Logger.debug("build time: #{result}")
