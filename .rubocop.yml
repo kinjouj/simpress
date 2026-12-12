@@ -39,6 +39,7 @@ Layout/LineLength:
   Max: 140
   AllowedPatterns:
     - '%\(<'
+    - 'attr_reader'
 
 Layout/SpaceAroundOperators:
   EnforcedStyleForExponentOperator: space

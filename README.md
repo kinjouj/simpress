@@ -17,26 +17,6 @@ cp config.yaml.orig config.yaml
 ./simpress build
 ```
 
-## JSON Mode
-
-With `mode: json`, Simpress writes JSON files instead of HTML.
-A React frontend demo is on the [react-frontend-demo](https://github.com/kinjouj/simpress/tree/react-frontend-demo) branch.
-
-1. Entry: `/{permalink}.json` (keys: id, title, date, lastmod, permalink, taxonomies, cover, description, content, toc, prev, next)
-2. Entry list: `/archives/page/{n}.json`
-3. Category list: `/archives/categories/{key}/{n}.json`
-4. Monthly list: `/archives/{yyyy}/{mm}/{n}.json`
-
-Every list has the same shape.
-The entries have the keys id, title, date, permalink, taxonomies, cover and description.
-
-```json
-{
-  "total_pages": 2,
-  "entries": []
-}
-```
-
 ## Configuration(config.yaml)
 
 ```yaml
@@ -65,6 +45,12 @@ categories:
 
 TEST BODY
 ```
+
+## JSON Mode
+
+With `mode: json`, Simpress writes JSON files instead of HTML.
+A React frontend demo is on the [react-frontend-demo](https://github.com/kinjouj/simpress/tree/react-frontend-demo) branch.
+
 
 ## SEE ALSO
 

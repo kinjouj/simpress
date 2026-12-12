@@ -17,7 +17,7 @@ class SimpressCLI < Thor
     end
   end
 
-  desc "server", "Build and start server on public/"
+  desc "server", "Build and start server"
   def server
     invoke :build
     httpd = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: 4000)

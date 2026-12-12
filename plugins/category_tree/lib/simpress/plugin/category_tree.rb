@@ -35,10 +35,7 @@ module Simpress
         end
 
         def process_json(categories)
-          Simpress::Writer.write(
-            "categories.json",
-            Simpress::JSON.dump(categories, keys: Simpress::Taxonomy::Term::ALLOWED_JSON_KEYS)
-          )
+          Simpress::Writer.write("categories.json", Simpress::JSON.dump(categories, keys: Simpress::Taxonomy::Term::ALLOWED_JSON_KEYS))
         end
 
         def build_nested_categories
