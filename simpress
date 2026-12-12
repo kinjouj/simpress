@@ -22,6 +22,5 @@ end
 
 require "simpress"
 
-dirs = ["tasks", *Simpress::Plugin.dirs("tasks")]
-dirs.each {|dir| Dir.glob("#{dir}/**/*.rb").each {|f| require_relative f } }
+["tasks", *Simpress::Plugin.dirs("tasks")].each {|dir| Dir.glob("#{dir}/**/*.rb").each {|f| require_relative f } }
 SimpressCLI.start(ARGV)

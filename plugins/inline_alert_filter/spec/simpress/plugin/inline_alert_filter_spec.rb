@@ -12,15 +12,15 @@ describe Simpress::Plugin::InlineAlertFilter do
     end
 
     it "converts to HTML" do
-      markdown = "> [!NOTE] This is a note."
-      expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>This is a note.</span></div>' # rubocop:disable Layout/LineLength
+      markdown = "> [!NOTE] Note:abc"
+      expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>Note:abc</span></div>'
       expect(described_class.preprocess(markdown)).to eq expected
     end
 
     context "when spaces surround the marker" do
       it "converts to HTML" do
-        markdown = ">   [!NOTE]    Note with leading spaces."
-        expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>Note with leading spaces.</span></div>' # rubocop:disable Layout/LineLength
+        markdown = ">   [!NOTE]    Note:abc"
+        expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>Note:abc</span></div>'
         expect(described_class.preprocess(markdown)).to eq expected
       end
     end
