@@ -41,12 +41,10 @@ Layout/LineLength:
     - '%\(<'
 
 Layout/SpaceAroundOperators:
-  Enabled: true
   EnforcedStyleForExponentOperator: space
   AllowForAlignment: false
 
 Layout/SpaceInsideBlockBraces:
-  Enabled: true
   SpaceBeforeBlockParameters: false
 
 Lint/MixedRegexpCaptureTypes:
@@ -98,7 +96,6 @@ Style/NumericPredicate:
   EnforcedStyle: comparison
 
 Style/StringLiterals:
-  Enabled: true
   EnforcedStyle: double_quotes
 
 Style/SymbolArray:
@@ -108,24 +105,6 @@ Style/WordArray:
   EnforcedStyle: brackets
 
 Performance/ChainArrayAllocation:
-  Enabled: true
-
-Performance/ConstantRegexp:
-  Enabled: true
-
-Performance/Count:
-  Enabled: true
-
-Performance/Detect:
-  Enabled: true
-
-Performance/FixedSize:
-  Enabled: true
-
-Performance/MapCompact:
-  Enabled: true
-
-Performance/RedundantBlockCall:
   Enabled: true
 
 RSpec/ContextWording:
