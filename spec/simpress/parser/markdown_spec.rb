@@ -21,7 +21,6 @@ describe Simpress::Parser::Markdown do
 
     it "returns the header and body" do
       header, result_body = described_class.parse("test.markdown")
-
       expect(header[:title]).to eq "test"
       expect(header[:date]).to be_a(Time)
       expect(result_body.strip).to eq "TEST MARKDOWN"

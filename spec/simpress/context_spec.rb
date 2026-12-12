@@ -30,7 +30,6 @@ describe Simpress::Context do
   describe ".to_h" do
     it "returns a hash" do
       described_class[:key] = "val"
-
       expect(described_class.to_h).to eq({ key: "val" })
     end
   end
@@ -38,7 +37,6 @@ describe Simpress::Context do
   describe ".clear" do
     it "clears the data" do
       described_class[:key] = "val"
-
       expect { described_class.clear }.to change(described_class, :to_h).from({ key: "val" }).to({})
     end
   end

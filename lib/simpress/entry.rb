@@ -8,7 +8,7 @@ module Simpress
 
     ALLOWED_JSON_KEYS = [:id, :title, :date, :lastmod, :permalink, :taxonomies, :cover, :description, :content, :toc, :prev, :next].freeze
 
-    attr_reader :id, :title, :date, :lastmod, :permalink, :taxonomies, :content, :description, :cover, :toc, :layout, :index, :draft, :markdown, :params # rubocop:disable Layout/LineLength
+    attr_reader :id, :title, :date, :lastmod, :permalink, :taxonomies, :content, :description, :cover, :toc, :layout, :index, :draft, :markdown, :params
     attr_accessor :prev, :next
 
     def initialize(params)

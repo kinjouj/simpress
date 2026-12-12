@@ -10,17 +10,17 @@ describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
     allow(Simpress::Config).to receive(:logging).and_return(true)
   end
 
+  after do
+    Simpress::Taxonomy.clear
+    Simpress::Logger.clear
+  end
+
   let!(:entry) do
     build(:entry, categories: ["Ruby"]).tap {|e| Simpress::Taxonomy.register(e.taxonomies, e) }
   end
 
   let!(:taxonomies) do
     Simpress::Taxonomy.taxonomies
-  end
-
-  after do
-    Simpress::Taxonomy.clear
-    Simpress::Logger.clear
   end
 
   describe ".generate_html" do
