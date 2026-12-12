@@ -18,9 +18,8 @@ module Simpress
       def self.run(entries)
         indexes = entries.each_index.select {|i| entries[i].index }
         targets = entries.values_at(*indexes)
-        indexer = Indexer.new(targets)
-        indexer.each_similarity do |scores, i|
-          similarities = scores.max_by(LIMIT) {|score, _| score }.map {|_score, index| targets[index].to_link }
+        Indexer.new(targets).each_similarity do |top, i|
+          similarities = top.map {|index| targets[index].to_link }
           entries[indexes[i]] = EntryWithSimilarities.new(targets[i], similarities)
         end
 
@@ -117,14 +116,9 @@ module Simpress
             end
           end
 
-          result = Array.new(touched_count)
-          touched_count.times do |k|
-            j = @touched[k]
-            result[k] = [@accumulator[j], j]
-            @accumulator[j] = 0.0
-          end
-
-          result
+          top = @touched.first(touched_count).max_by(LIMIT) {|j| @accumulator[j] }
+          touched_count.times {|k| @accumulator[@touched[k]] = 0.0 }
+          top
         end
 
         class Cache

@@ -5,7 +5,6 @@ a simple static blog generator
 ## Requirement
 
 * Ruby >= 3.2
-* Node.js (optional, for the frontend)
 * MeCab (required by the `natto` gem for Japanese morphological analysis)
 
 ## Installation
@@ -14,15 +13,29 @@ a simple static blog generator
 git clone https://github.com/kinjouj/simpress.git blog
 cd blog
 bundle install
-npm install
 cp config.yaml.orig config.yaml
 ./simpress build
 ```
 
-> [!NOTE]
-> In `mode: json` the frontend uses `BrowserRouter`, so the host must serve `/index.html` for paths that don't exist. `npm run build` also writes `404.html` as a copy of `index.html`.
-> 1. `./simpress server` and GitHub Pages serve `404.html` for paths that don't exist.
-> 2. nginx: `try_files $uri /index.html;`
+## JSON Mode
+
+With `mode: json`, Simpress writes JSON files instead of HTML.
+A React frontend demo is on the [react-frontend-demo](https://github.com/kinjouj/simpress/tree/react-frontend-demo) branch.
+
+1. Entry: `/{permalink}.json` (keys: id, title, date, lastmod, permalink, taxonomies, cover, description, content, toc, prev, next)
+2. Entry list: `/archives/page/{n}.json`
+3. Category list: `/archives/categories/{key}/{n}.json`
+4. Monthly list: `/archives/{yyyy}/{mm}/{n}.json`
+
+Every list has the same shape.
+The entries have the keys id, title, date, permalink, taxonomies, cover and description.
+
+```json
+{
+  "total_pages": 2,
+  "entries": []
+}
+```
 
 ## Configuration(config.yaml)
 
