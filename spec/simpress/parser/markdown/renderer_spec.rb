@@ -56,86 +56,23 @@ describe Simpress::Parser::Markdown::Renderer do
         heading = renderer.toc.first
         expect(heading[:id]).to eq "section-1"
         expect(heading[:text]).to eq "SubTitle"
-        expect(heading[:children]).to eq []
+        expect(heading[:level]).to eq 2
       end
     end
 
-    context "when level 2 headings are consecutive" do
-      it "adds them at the top level" do
-        renderer.header("First", 2)
-        renderer.header("Second", 2)
+    context "when headings of several levels are given" do
+      it "lists them in order with their levels" do
+        renderer.header("A", 2)
+        renderer.header("B", 3)
+        renderer.header("C", 4)
+        renderer.header("D", 2)
 
-        expect(renderer.toc.map {|heading| heading[:text] }).to eq ["First", "Second"]
-      end
-    end
-
-    context "when level 3 follows level 2" do
-      it "nests it under the level 2 heading" do
-        renderer.header("First", 2)
-
-        result = renderer.header("Second", 3)
-        expect(result).to include('id="section-2"')
-        expect(renderer.toc.size).to eq 1
-
-        first = renderer.toc.first
-        expect(first[:text]).to eq "First"
-        expect(first[:children]).to eq [{ id: "section-2", text: "Second" }]
-      end
-    end
-
-    context "when deeper headings are consecutive" do
-      it "groups them under one parent" do
-        renderer.header("First", 2)
-        renderer.header("Second", 3)
-        renderer.header("Third", 4)
-
-        expect(renderer.toc.first[:children].map {|heading| heading[:text] }).to eq ["Second", "Third"]
-      end
-    end
-
-    context "when level 2 follows nested headings" do
-      it "starts a new top entry" do
-        renderer.header("First", 2)
-        renderer.header("Second", 3)
-        renderer.header("Third", 2)
-        renderer.header("Fourth", 3)
-
-        expect(renderer.toc.map {|heading| heading[:text] }).to eq ["First", "Third"]
-        expect(renderer.toc[0][:children].map {|heading| heading[:text] }).to eq ["Second"]
-        expect(renderer.toc[1][:children].map {|heading| heading[:text] }).to eq ["Fourth"]
-      end
-    end
-
-    context "when the first heading is level 3" do
-      it "makes it top-level" do
-        renderer.header("First", 3)
-
-        expect(renderer.toc.map {|heading| heading[:text] }).to eq ["First"]
-      end
-
-      context "when deeper headings follow" do
-        it "nests them under the first heading" do
-          renderer.header("First", 3)
-          renderer.header("Second", 4)
-          renderer.header("Third", 4)
-          renderer.header("Fourth", 3)
-
-          expect(renderer.toc.map {|heading| heading[:text] }).to eq ["First", "Fourth"]
-          expect(renderer.toc[0][:children].map {|heading| heading[:text] }).to eq ["Second", "Third"]
-          expect(renderer.toc[1][:children]).to eq []
-        end
-      end
-
-      context "when a level 2 heading follows" do
-        it "makes the level 2 heading top-level" do
-          renderer.header("A", 3)
-          renderer.header("B", 2)
-          renderer.header("C", 3)
-
-          expect(renderer.toc.map {|heading| heading[:text] }).to eq ["A", "B"]
-          expect(renderer.toc[0][:children]).to eq []
-          expect(renderer.toc[1][:children].map {|heading| heading[:text] }).to eq ["C"]
-        end
+        expect(renderer.toc).to eq [
+          { id: "section-1", text: "A", level: 2 },
+          { id: "section-2", text: "B", level: 3 },
+          { id: "section-3", text: "C", level: 4 },
+          { id: "section-4", text: "D", level: 2 }
+        ]
       end
     end
   end

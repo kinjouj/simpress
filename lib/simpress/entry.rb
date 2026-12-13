@@ -38,8 +38,6 @@ module Simpress
     end
 
     class Link
-      include Simpress::JSON::Serializable
-
       attr_reader :id, :title, :permalink, :cover
 
       def initialize(entry)
@@ -47,10 +45,6 @@ module Simpress
         @title = entry.title
         @permalink = entry.permalink
         @cover = entry.cover
-      end
-
-      def to_h(_options = {})
-        { id: id, title: title, permalink: permalink, cover: cover }
       end
     end
 

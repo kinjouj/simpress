@@ -25,7 +25,7 @@ describe Simpress::Entry do
       draft: false,
       markdown: "Main content here",
       content: "<p>Main content here</p>",
-      toc: [{ id: "section-1", text: "Heading", children: [] }],
+      toc: [{ id: "section-1", text: "Heading", level: 2 }],
       taxonomies: { "categories" => [] },
       og_image: "/images/og.png"
     }
@@ -43,7 +43,7 @@ describe Simpress::Entry do
       expect(entry.cover).to eq "cover.png"
       expect(entry.markdown).to eq "Main content here"
       expect(entry.content).to eq "<p>Main content here</p>"
-      expect(entry.toc).to eq [{ id: "section-1", text: "Heading", children: [] }]
+      expect(entry.toc).to eq [{ id: "section-1", text: "Heading", level: 2 }]
       expect(entry.taxonomies).to eq({ "categories" => [] })
       expect(entry.params).to eq params
       expect(entry.params[:og_image]).to eq "/images/og.png"
@@ -109,12 +109,6 @@ describe Simpress::Entry do
       expect(link.title).to eq entry.title
       expect(link.permalink).to eq entry.permalink
       expect(link.cover).to eq entry.cover
-    end
-
-    describe "#to_h" do
-      it "returns id, title, permalink, cover" do
-        expect(entry.to_link.to_h).to eq(id: "entry-123", title: "Sample Entry", permalink: "/sample-entry", cover: "cover.png")
-      end
     end
   end
 end
