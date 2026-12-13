@@ -56,37 +56,4 @@ describe Simpress::Plugin::ThemeHelper do
       expect(helper.uri("/test").to_s).to eq "/test.html"
     end
   end
-
-  describe "#flatten_toc" do
-    context "when headings is empty" do
-      it "returns an empty array" do
-        expect(helper.flatten_toc([])).to eq []
-      end
-    end
-
-    context "when there is one heading" do
-      it "returns it with depth 0" do
-        headings = [{ id: "section-1", text: "First", children: [] }]
-        result = helper.flatten_toc(headings)
-        expect(result).to eq [{ id: "section-1", text: "First", depth: 0 }]
-      end
-    end
-
-    context "when there are sibling headings" do
-      it "returns them in order" do
-        headings = [{ id: "section-1", text: "First", children: [] }, { id: "section-2", text: "Second", children: [] }]
-        result = helper.flatten_toc(headings)
-        expect(result).to eq [{ id: "section-1", text: "First", depth: 0 }, { id: "section-2", text: "Second", depth: 0 }]
-      end
-    end
-
-    context "when a heading has children" do
-      it "returns the children after the parent" do
-        child = { id: "section-2", text: "Child" }
-        parent = { id: "section-1", text: "Parent", children: [child] }
-        result = helper.flatten_toc([parent])
-        expect(result).to eq [{ id: "section-1", text: "Parent", depth: 0 }, { id: "section-2", text: "Child", depth: 1 }]
-      end
-    end
-  end
 end

@@ -1,8 +1,8 @@
 import type { EntryType, TocType } from '../../src/types';
 
 const toc: [TocType, TocType] = [
-  { id: 'section-1', text: 'toc-1', children: [] },
-  { id: 'section-2', text: 'toc-2', children: [] },
+  { id: 'section-1', text: 'toc-1', level: 2 },
+  { id: 'section-2', text: 'toc-2', level: 2 },
 ];
 
 export const testEntryData = {

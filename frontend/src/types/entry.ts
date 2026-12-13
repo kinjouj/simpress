@@ -15,7 +15,7 @@ export type EntryIndexType = Pick<EntryType, 'id' | 'title' | 'permalink' | 'dat
 export type TocType = {
   id: string
   text: string
-  children: Omit<TocType, 'children'>[]
+  level: number
 };
 
 export type EntryType = {

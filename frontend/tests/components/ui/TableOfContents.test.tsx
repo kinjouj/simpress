@@ -5,19 +5,11 @@ import { testEntryData } from '../../fixtures/testEntryData';
 import type { TocType } from '../../../src/types';
 
 describe('TableOfContents', () => {
-  it('hides single item without children', () => {
+  it('hides single item', () => {
     const toc: TocType[] = [testEntryData.toc[0]];
     const { container } = render(<TableOfContents toc={toc} />);
 
     expect(container).toBeEmptyDOMElement();
-  });
-
-  it('shows single item with children', () => {
-    const toc: TocType[] = [{ id: 'section-1', text: 'Intro', children: [{ id: 'section-1-1', text: 'Intro Detail' }] }];
-    render(<TableOfContents toc={toc} />);
-
-    expect(screen.getByText('Table of Contents')).toBeInTheDocument();
-    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Intro', 'Intro Detail']);
   });
 
   it('shows headings and links', () => {
@@ -35,20 +27,22 @@ describe('TableOfContents', () => {
     expect(screen.getByRole('link', { name: testEntryData.toc[1].text })).toHaveAttribute('href', `#${testEntryData.toc[1].id}`);
   });
 
-  it('flattens and indents children', () => {
+  it('indents by level from the shallowest heading', () => {
     const toc: TocType[] = [
-      { id: 'section-1', text: 'Intro', children: [{ id: 'section-1-1', text: 'Intro Detail' }] },
-      { id: 'section-2', text: 'Summary', children: [] },
+      { id: 'section-1', text: 'Intro', level: 3 },
+      { id: 'section-2', text: 'Detail', level: 4 },
+      { id: 'section-3', text: 'More Detail', level: 5 },
+      { id: 'section-4', text: 'Summary', level: 2 },
     ];
     render(<TableOfContents toc={toc} />);
 
     const links = screen.getAllByRole('link').map((link) => link.textContent);
-    expect(links).toEqual(['Intro', 'Intro Detail', 'Summary']);
+    expect(links).toEqual(['Intro', 'Detail', 'More Detail', 'Summary']);
 
-    expect(screen.getByRole('link', { name: 'Intro' })).toHaveClass('ms-0');
-    expect(screen.getByRole('link', { name: 'Intro Detail' })).toHaveClass('ms-1');
+    expect(screen.getByRole('link', { name: 'Intro' })).toHaveClass('ms-1');
+    expect(screen.getByRole('link', { name: 'Detail' })).toHaveClass('ms-2');
+    expect(screen.getByRole('link', { name: 'More Detail' })).toHaveClass('ms-3');
     expect(screen.getByRole('link', { name: 'Summary' })).toHaveClass('ms-0');
-    expect(screen.getByRole('link', { name: 'Intro Detail' })).toHaveAttribute('href', '#section-1-1');
   });
 
   describe('when a link is clicked', () => {
