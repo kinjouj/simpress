@@ -49,14 +49,9 @@ describe Simpress::JSON do
   end
 
   describe ".encode" do
-    before do
-      allow(Oj).to receive(:dump)
-    end
-
     it "converts to escaped JSON" do
-      described_class.encode({ html: "<script>" })
-
-      expect(Oj).to have_received(:dump).with({ html: "<script>" }, mode: :rails, escape_mode: :xss_safe)
+      result = described_class.encode({ html: "<script>" })
+      expect(result).to eq '{"html":"\u003cscript\u003e"}'
     end
   end
 end

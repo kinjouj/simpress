@@ -11,12 +11,12 @@ module Simpress
           hard_wrap: true
         }.freeze
 
-        attr_reader :primary_image
+        attr_reader :primary_image, :toc
 
         def initialize(options = RENDERER_OPTIONS)
           super
           @primary_image = nil
-          @headings = []
+          @toc = []
         end
 
         def preprocess(markdown)
@@ -31,8 +31,8 @@ module Simpress
           tag = "h#{header_level}"
           return "<#{tag}>#{text}</#{tag}>" if header_level == 1
 
-          id = "section-#{@headings.size + 1}"
-          @headings << { id: id, text: text, level: header_level }
+          id = "section-#{@toc.size + 1}"
+          @toc << { id: id, text: text, level: header_level }
           %(<#{tag} id="#{id}">#{text}</#{tag}>)
         end
 
@@ -44,18 +44,6 @@ module Simpress
         def image(path, title, alt)
           @primary_image ||= path
           %(<img src="#{path}" alt="#{alt}" title="#{title}" />)
-        end
-
-        def toc
-          current_level = nil
-          @headings.each_with_object([]) do |heading, result|
-            if current_level.nil? || heading[:level] <= current_level
-              result << { id: heading[:id], text: heading[:text], children: [] }
-              current_level = heading[:level]
-            else
-              result.last[:children] << { id: heading[:id], text: heading[:text] }
-            end
-          end
         end
       end
     end

@@ -12,7 +12,6 @@ Defines the methods of `Simpress::Plugin::ThemeHelper` in lib/simpress/plugin/th
 | encode_json(data) | Returns data as a JSON string that is safe to embed in HTML (escaped for XSS) |
 | absolute_url(path) | Returns the absolute URL of path, which is host in config.yaml followed by path as is. Use uri(path) to get the .html URL of an entry |
 | uri(path) | Returns path with the extension replaced by .html |
-| flatten_toc(toc) | Flattens Entry toc into an array of Hash with id, text and depth (0 for headings, 1 for their children) |
 
 ## Usage
 
