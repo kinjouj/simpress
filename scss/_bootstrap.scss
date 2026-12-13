@@ -1,8 +1,6 @@
 @use 'variables' as *;
 
 .navbar {
-  --bs-navbar-color: #{$accent-color};
-  --bs-navbar-hover-color: #{$accent-color};
   background-color: $header-footer-bgcolor;
   border-bottom: 1px solid $border-color;
 }

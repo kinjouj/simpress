@@ -9,8 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="<% if @key %><%= @key %> - <% end %>kinjouj.github.io" />
     <title><% if @key %><%= @key %> - <% end %>kinjouj.github.io</title>
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
-    <link rel="stylesheet" type="text/css" href="/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js" defer></script>
     <script type="module" src="/js/webcomponents.js"></script>
@@ -48,12 +48,12 @@
     <div class="container mt-5">
       <div class="row g-0">
         <div class="col col-lg-8 ms-auto">
-          <main id="content" role="main">
-            <% @entries.each do |entry| %>
+          <main id="content">
+            <% @entries.each_with_index do |entry, i| %>
             <div id="<%== entry.id %>" class="card position-relative rounded-4 mb-5 overflow-hidden">
               <div class="card-header py-3">
                 <time datetime="<%== entry.date.strftime('%Y-%m-%d') %>">
-                  <a href="/archives/<%== entry.date.year %>/<%== format('%02d', entry.date.month) %>">
+                  <a href="<%== entry.date.strftime('/archives/%Y/%m') %>">
                     <span class="entry-date-year"><%== entry.date.year %></span>
                     <span class="hyphen">-</span>
                     <span class="entry-date-month"><%== entry.date.month %></span>
@@ -62,7 +62,7 @@
                   </a>
                 </time>
               </div>
-              <img src="<%== entry.cover %>" class="card-img-top object-fit-cover rounded-0" alt="" loading="lazy" />
+              <img src="<%== entry.cover %>" class="card-img-top object-fit-cover rounded-0" alt="" <% if i > 0 %>loading="lazy"<% end %> />
               <div class="card-body">
                 <h3 class="card-title mb-4">
                   <a href="<%== uri(entry.permalink) %>" class="stretched-link fs-2 fw-bold"><%= entry.title %></a>
@@ -93,7 +93,7 @@
           </main>
         </div>
         <aside class="sidebar col-12 col-lg-4 ms-auto ps-5">
-          <% if @recent_entries && @recent_entries.size > 0 %>
+          <% if @recent_entries&.any? %>
           <div id="recent_entries">
             <h4>Recent Entries</h4>
             <div class="vstack gap-1 mb-3">

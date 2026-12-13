@@ -13,9 +13,9 @@
     <title><%= @entry.title %> - kinjouj.github.io</title>
     <link rel="author" href="https://www.hatena.ne.jp/kinjou__j/" />
     <link rel="canonical" href="<%== absolute_url(uri(@entry.permalink)) %>" />
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
-    <link rel="stylesheet" type="text/css" href="/css/style.css" />
-    <link rel="stylesheet" type="text/css" href="/css/prism.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js" defer></script>
     <script src="/js/prism.js" defer></script>
@@ -25,7 +25,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "<%== @entry.title %>",
+  "headline": <%== encode_json(@entry.title) %>,
   "datePublished": "<%== @entry.date.iso8601 %>",
   "author": {
     "@type": "Person",
@@ -67,11 +67,11 @@
     <div class="container mt-5">
       <div class="row g-0">
         <div class="col col-lg-8 ms-auto">
-          <main id="content" role="main">
+          <main id="content">
             <div class="entry">
               <div class="entry-date fs-4 fw-bold mb-2">
                 <time datetime="<%== @entry.date.strftime('%Y-%m-%d') %>">
-                  <a href="/archives/<%== @entry.date.year %>/<%== format('%02d', @entry.date.month) %>">
+                  <a href="<%== @entry.date.strftime('/archives/%Y/%m') %>">
                   <span class="entry-date-year"><%== @entry.date.year %></span>
                   <span class="hyphen">-</span>
                   <span class="entry-date-month"><%== @entry.date.month %></span>
@@ -95,12 +95,13 @@
               <% if @entry.toc.size > 1 %>
               <div class="entry-toc rounded-3 p-2">
                 <h6 class="text-center">Table of Contents</h6>
-                <% flatten_toc(@entry.toc).each do |toc| %>
-                <a href="#<%= toc[:id] %>" class="d-block p-1 overflow-hidden ms-<%= [toc[:depth], 5].min %>"><%= toc[:text] %></a>
+                <% base = @entry.toc.map {|heading| heading[:level] }.min %>
+                <% @entry.toc.each do |toc| %>
+                <a href="#<%= toc[:id] %>" class="d-block p-1 overflow-hidden ms-<%= toc[:level] - base %>"><%= toc[:text] %></a>
                 <% end %>
               </div>
               <% end %>
-              <% if @entry.respond_to?(:similarities) && (@entry.similarities || []).size > 0 %>
+              <% if @entry.respond_to?(:similarities) && @entry.similarities.any? %>
               <div class="entry-similarity">
                 <fieldset class="rounded-1 p-2 pb-0">
                   <legend>関連記事</legend>
@@ -128,7 +129,7 @@
           </main>
         </div>
         <aside class="sidebar col-12 col-lg-4 ms-auto ps-5">
-          <% if @recent_entries && @recent_entries.size > 0 %>
+          <% if @recent_entries&.any? %>
           <div id="recent_entries">
             <h4>Recent Entries</h4>
             <div class="vstack gap-1 mb-3">
@@ -147,7 +148,7 @@
     </div>
     <footer class="text-center mt-5 py-4">Powered by simpress(octopress like site generator)</footer>
     <a href="#" class="top-elevator btn btn-primary" aria-label="ページトップ">
-      <i class="fas fa-arrow-up"></i>
+      <i class="fa-solid fa-arrow-up"></i>
     </a>
   </body>
 </html>
