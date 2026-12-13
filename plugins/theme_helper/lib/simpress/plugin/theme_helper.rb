@@ -25,13 +25,6 @@ module Simpress
       def uri(path)
         Simpress::Path.wrap(path).with_ext("html")
       end
-
-      def flatten_toc(toc)
-        toc.flat_map do |heading|
-          children = heading[:children].map {|child| { id: child[:id], text: child[:text], depth: 1 } }
-          [{ id: heading[:id], text: heading[:text], depth: 0 }] + children
-        end
-      end
     end
   end
 end
