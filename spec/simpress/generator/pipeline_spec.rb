@@ -40,5 +40,20 @@ describe Simpress::Generator::Pipeline do
       expect(Simpress::Generator::Pipeline::Archive::EntryIndex).to have_received(:generate).with(entries)
       expect(Simpress::Generator::Pipeline::Archive::TaxonomyIndex).to have_received(:generate).with([taxonomy])
     end
+
+    context "when paginate is 0" do
+      before do
+        allow(Simpress::Config).to receive(:paginate).and_return(0)
+      end
+
+      it "generates only entry pages" do
+        described_class.generate([entry1])
+
+        expect(Simpress::Generator::Pipeline::Permalink).to have_received(:generate).with(entry1)
+        expect(Simpress::Generator::Pipeline::Archive::EntryIndex).not_to have_received(:generate)
+        expect(Simpress::Generator::Pipeline::Archive::MonthlyIndex).not_to have_received(:generate)
+        expect(Simpress::Generator::Pipeline::Archive::TaxonomyIndex).not_to have_received(:generate)
+      end
+    end
   end
 end
