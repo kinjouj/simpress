@@ -46,12 +46,6 @@ categories:
 TEST BODY
 ```
 
-## JSON Mode
-
-With `mode: json`, Simpress writes JSON files instead of HTML.
-A React frontend demo is on the [react-frontend-demo](https://github.com/kinjouj/simpress/tree/react-frontend-demo) branch.
-
-
 ## SEE ALSO
 
 - [Simpress::Entry Object Specification](docs/entry.md)
