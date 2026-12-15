@@ -36,14 +36,14 @@ describe Simpress::Plugin::CategoryTree do
       before do
         allow(Simpress::Config).to receive(:mode).and_return("html")
         allow(Simpress::Context).to receive(:update)
-        allow(Simpress::Theme).to receive(:render).and_return("<ul>categories</ul>")
+        allow(Simpress::Theme).to receive(:render_partial).and_return("<ul>categories</ul>")
         allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby })
       end
 
       it "binds data to the context" do
         described_class.run
 
-        expect(Simpress::Theme).to have_received(:render).with("sidebar_categories", categories: anything)
+        expect(Simpress::Theme).to have_received(:render_partial).with("sidebar_categories", categories: anything)
         expect(Simpress::Context).to have_received(:update).with(sidebar_categories_content: "<ul>categories</ul>")
       end
     end
@@ -82,7 +82,7 @@ describe Simpress::Plugin::CategoryTree do
       before do
         allow(File).to receive(:exist?).and_return(true)
         allow(Simpress::Config).to receive(:mode).and_return("html")
-        allow(Simpress::Theme).to receive(:render).and_return("")
+        allow(Simpress::Theme).to receive(:render_partial).and_return("")
         allow(Simpress::Context).to receive(:update)
       end
 
@@ -97,7 +97,7 @@ describe Simpress::Plugin::CategoryTree do
 
           expect(File).to have_received(:exist?).with("category_indexes.json")
           expect(Simpress::JSON).to have_received(:load_file).with("category_indexes.json")
-          expect(Simpress::Theme).to have_received(:render).with(
+          expect(Simpress::Theme).to have_received(:render_partial).with(
             "sidebar_categories",
             categories: match([have_attributes(key: "ruby", children: match([have_attributes(key: "rails")]))])
           )
@@ -113,7 +113,7 @@ describe Simpress::Plugin::CategoryTree do
         it "skips them" do
           described_class.run
 
-          expect(Simpress::Theme).to have_received(:render).with(
+          expect(Simpress::Theme).to have_received(:render_partial).with(
             "sidebar_categories",
             categories: match([have_attributes(key: "ruby", children: [])])
           )
@@ -129,7 +129,7 @@ describe Simpress::Plugin::CategoryTree do
         it "reorders the root categories" do
           described_class.run
 
-          expect(Simpress::Theme).to have_received(:render).with(
+          expect(Simpress::Theme).to have_received(:render_partial).with(
             "sidebar_categories",
             categories: match([have_attributes(key: "tech"), have_attributes(key: "life")])
           )
@@ -152,7 +152,7 @@ describe Simpress::Plugin::CategoryTree do
         it "reorders nested children" do
           described_class.run
 
-          expect(Simpress::Theme).to have_received(:render).with(
+          expect(Simpress::Theme).to have_received(:render_partial).with(
             "sidebar_categories",
             categories: match(
               [

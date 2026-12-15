@@ -19,11 +19,15 @@ describe Simpress::Theme do
       allow(tilt_template).to receive(:render).and_return("<html>My Blog</html>")
     end
 
-    it "renders with the right template" do
+    it "renders the template inside the layout" do
       result = described_class.render("page", { page_title: "Entry" })
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/page.erb", escape: true, default_encoding: "UTF-8")
       expect(result).to eq "<html>My Blog</html>"
+      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/page.erb", escape: true, default_encoding: "UTF-8")
+      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/layout.erb", escape: true, default_encoding: "UTF-8")
       expect(described_class.const_get(:Scope)).to have_received(:new).with({ site_title: "title", page_title: "Entry" })
+      expect(described_class.const_get(:Scope)).to have_received(:new).with(
+        { site_title: "title", page_title: "Entry", content: "<html>My Blog</html>" }
+      )
     end
   end
 
@@ -51,7 +55,7 @@ describe Simpress::Theme do
       described_class.clear
       described_class.render("test", {})
 
-      expect(Tilt::ErubiTemplate).to have_received(:new).twice
+      expect(Tilt::ErubiTemplate).to have_received(:new).exactly(4).times
     end
   end
 

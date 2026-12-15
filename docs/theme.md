@@ -1,5 +1,13 @@
 # Theme Variables
 
+## layout.erb
+
+Wraps index.erb and the entry templates. Receives the same variables as the wrapped template.
+
+| variable | Description |
+| -------- | ----------- |
+| @content | Rendered template |
+
 ## index.erb
 
 | variable   | Description   |

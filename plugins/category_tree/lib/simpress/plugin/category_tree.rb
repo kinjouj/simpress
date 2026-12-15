@@ -31,7 +31,7 @@ module Simpress
         private
 
         def process_html(categories)
-          bind_context(sidebar_categories_content: Simpress::Theme.render("sidebar_categories", categories: categories))
+          bind_context(sidebar_categories_content: Simpress::Theme.render_partial("sidebar_categories", categories: categories))
         end
 
         def process_json(categories)
