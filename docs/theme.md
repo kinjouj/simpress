@@ -6,7 +6,8 @@ Wraps index.erb and the entry templates. Receives the same variables as the wrap
 
 | variable | Description |
 | -------- | ----------- |
-| @content | Rendered template |
+| @content | Rendered template. Output with <%== |
+| @key     | String optional. Page name (entry title, month or term name) |
 
 ## index.erb
 
@@ -14,7 +15,6 @@ Wraps index.erb and the entry templates. Receives the same variables as the wrap
 | ---------- | ------------- |
 | @entries   | Array[Simpress::Entry] |
 | @paginator | Simpress::Paginator |
-| @key       | String optional |
 
 ## page.erb
 

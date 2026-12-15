@@ -25,7 +25,7 @@ describe Simpress::Generator::Pipeline::Permalink do
 
     it "outputs the HTML and sets its mtime" do
       expect { described_class.generate_html(entry) }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.html}).to_stdout
-      expect(Simpress::Theme).to have_received(:render).with("page", entry: entry)
+      expect(Simpress::Theme).to have_received(:render).with("page", key: entry.title, entry: entry)
       expect(Simpress::Writer).to have_received(:write).with("my-entry.html", "<html>content</html>")
       expect(File).to have_received(:utime).with(entry.lastmod, entry.lastmod, "public/my-entry.html")
     end
