@@ -72,7 +72,7 @@ describe Simpress::Paginator do
     end
 
     context "when on page 2 with the default prefix" do
-      it "returns the root" do
+      it "returns /" do
         paginator = described_class.new(page: 2, maxpage: 3)
         expect(paginator.previous_page).to eq "/"
       end

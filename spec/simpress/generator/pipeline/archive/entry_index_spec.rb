@@ -19,11 +19,11 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
   describe ".generate_html" do
     before do
       allow(Simpress::Theme).to receive(:render).and_return("<html>content</html>")
-      allow(Simpress::Writer).to receive(:write).and_yield("public/index.html")
+      allow(Simpress::Writer).to receive(:write).and_yield("public/archives/page/index.html")
     end
 
-    it "outputs /index.html" do
-      expect { described_class.generate_html([entry]) }.to output(%r{\[BUILD ARCHIVE\]: public/index\.html}).to_stdout
+    it "outputs /archives/page/index.html" do
+      expect { described_class.generate_html([entry]) }.to output(%r{\[BUILD ARCHIVE\]: public/archives/page/index\.html}).to_stdout
       expect(Simpress::Theme).to have_received(:render).with(
         "index",
         {
@@ -31,7 +31,7 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
           paginator: have_attributes(page: 1, maxpage: 1, prefix: "/archives/page")
         }
       )
-      expect(Simpress::Writer).to have_received(:write).with("/index.html", "<html>content</html>")
+      expect(Simpress::Writer).to have_received(:write).with("/archives/page/index.html", "<html>content</html>")
     end
   end
 

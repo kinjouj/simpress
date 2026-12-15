@@ -25,7 +25,13 @@ module Simpress
     def previous_page
       raise "Not Found previous page" unless previous_page_exist?
 
-      @page - 1 > 1 ? page_path(@page - 1) : File.dirname(page_path(1))
+      if @page > 2
+        page_path(@page - 1)
+      elsif @prefix == DEFAULT_PREFIX
+        "/"
+      else
+        File.dirname(page_path(1))
+      end
     end
 
     def next_page
@@ -41,9 +47,7 @@ module Simpress
     private
 
     def page_path(page)
-      return "#{@prefix}/#{page}.html" unless page == 1
-
-      @prefix == DEFAULT_PREFIX ? "/index.html" : "#{@prefix}/index.html"
+      page == 1 ? "#{@prefix}/index.html" : "#{@prefix}/#{page}.html"
     end
   end
 end

@@ -37,6 +37,7 @@ describe Simpress do
     expect(File).to exist(create_filepath("public/test.html"))
     expect(File).to exist(create_filepath("public/test2.html"))
     expect(File).to exist(create_filepath("public/index.html"))
+    expect(File).to exist(create_filepath("public/archives/page/index.html"))
     expect(File).to exist(create_filepath("public/archives/page/2.html"))
     expect(File).to exist(create_filepath("public/archives/2000/01/index.html"))
     expect(File).to exist(create_filepath("public/archives/2000/01/2.html"))
