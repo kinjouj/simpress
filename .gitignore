@@ -6,9 +6,10 @@ scss/*
 source/*
 !source/testdata-momotaro.markdown
 theme/*
-!theme/layout.erb
-!theme/index.erb
 !theme/page.erb
+!theme/index.erb
+!theme/home.erb
+!theme/layout.erb
 static/*
 static/images/*
 !static/images
