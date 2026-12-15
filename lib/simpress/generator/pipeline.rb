@@ -20,7 +20,7 @@ module Simpress
           monthly_entries[[entry.date.year, entry.date.month]] << entry
         end
 
-        return if Simpress::Config.paginate.zero?
+        return if Simpress::Config.paginate == 0
 
         Simpress::Generator::Pipeline::Archive::EntryIndex.generate(index_entries)
         Simpress::Generator::Pipeline::Archive::MonthlyIndex.generate(monthly_entries)
