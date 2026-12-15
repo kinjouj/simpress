@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "simpress/config"
 require "simpress/generator/pipeline/permalink"
 require "simpress/generator/pipeline/archive/entry_index"
 require "simpress/generator/pipeline/archive/monthly_index"
@@ -18,6 +19,8 @@ module Simpress
           index_entries << entry
           monthly_entries[[entry.date.year, entry.date.month]] << entry
         end
+
+        return if Simpress::Config.paginate == 0
 
         Simpress::Generator::Pipeline::Archive::EntryIndex.generate(index_entries)
         Simpress::Generator::Pipeline::Archive::MonthlyIndex.generate(monthly_entries)

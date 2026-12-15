@@ -1,12 +1,20 @@
 # Theme Variables
 
+## layout.erb
+
+Wraps index.erb and the entry templates. Receives the same variables as the wrapped template.
+
+| variable | Description |
+| -------- | ----------- |
+| @content | Rendered template. Output with <%== |
+| @key     | String optional. Page name (entry title, month or term name) |
+
 ## index.erb
 
 | variable   | Description   |
 | ---------- | ------------- |
 | @entries   | Array[Simpress::Entry] |
 | @paginator | Simpress::Paginator |
-| @key       | String optional |
 
 ## page.erb
 

@@ -6,11 +6,11 @@ scss/*
 source/*
 !source/testdata-momotaro.markdown
 theme/*
-!theme/page.erb
+!theme/layout.erb
 !theme/index.erb
+!theme/page.erb
 static/*
 static/images/*
-!static/images
 !static/images/no_image.webp
 config.yaml
 category_indexes.json

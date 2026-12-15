@@ -8,7 +8,8 @@ module Simpress
     class << self
       def render(template, data)
         hash = Simpress::Context.to_h.merge(data)
-        render_internal(template, Scope.new(hash))
+        content = render_internal(template, Scope.new(hash))
+        render_internal("layout", Scope.new(hash.merge(content: content)))
       end
 
       def render_partial(template, data)
