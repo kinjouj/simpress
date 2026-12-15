@@ -8,7 +8,7 @@ module Simpress
     module Pipeline
       class Permalink < Simpress::Generator::Pipeline::Base
         def self.generate_html(entry)
-          write_html(entry.permalink, template: entry.layout, entry: entry) do |file|
+          write_html(entry.permalink, template: entry.layout, key: entry.title, entry: entry) do |file|
             File.utime(entry.lastmod, entry.lastmod, file)
             Simpress::Logger.verbose { "[BUILD PAGE]: #{entry.title} #{file}" }
           end
