@@ -25,6 +25,8 @@ describe Simpress::Config do
       expect(config.paginate).to eq 10
       expect(config.plugins).to eq ["test_plugin"]
       expect(config.taxonomies).to eq taxonomies
+      expect(Psych).to have_received(:load_file).with(described_class::CONFIG_FILE, permitted_classes: [], symbolize_names: true, freeze: true)
+      expect(Psych).to have_received(:load_file).with(described_class::TAXONOMIES_FILE, permitted_classes: [], symbolize_names: true, freeze: true)
     end
 
     context "when settings are omitted" do

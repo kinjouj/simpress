@@ -14,7 +14,7 @@ module Simpress
               prefix = "/archives/#{year}/#{month.to_s.rjust(2, '0')}"
               each_page(entries_by_monthly, prefix) do |slice, paginator|
                 write_html(paginator.current_page, template: "index", key: key, entries: slice, paginator: paginator) do |file|
-                  Simpress::Logger.verbose { "[BUILD ARCHIVE]: #{file}" }
+                  Simpress::Logger.verbose { "[MONTHLY_INDEX]: #{file}" }
                 end
               end
             end
@@ -26,7 +26,7 @@ module Simpress
               each_page(entries_by_monthly, prefix) do |entries, paginator|
                 data = { total_pages: paginator.maxpage, entries: entries }
                 write_json(path(paginator.prefix).path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
-                  Simpress::Logger.verbose { "[BUILD ARCHIVE]: #{file}" }
+                  Simpress::Logger.verbose { "[MONTHLY_INDEX]: #{file}" }
                 end
               end
             end

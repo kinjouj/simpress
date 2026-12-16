@@ -19,12 +19,12 @@ describe Simpress::Generator::Pipeline::Permalink do
   describe ".generate_html" do
     before do
       allow(Simpress::Theme).to receive(:render).and_return("<html>content</html>")
-      allow(Simpress::Writer).to receive(:write).and_yield("public/my-entry.html")
+      allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
       allow(File).to receive(:utime)
     end
 
     it "outputs the HTML and sets its mtime" do
-      expect { described_class.generate_html(entry) }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.html}).to_stdout
+      expect { described_class.generate_html(entry) }.to output(%r{\[PAGE\]: My Entry public/my-entry\.html}).to_stdout
       expect(Simpress::Theme).to have_received(:render).with("page", key: entry.title, entry: entry)
       expect(Simpress::Writer).to have_received(:write).with("my-entry.html", "<html>content</html>")
       expect(File).to have_received(:utime).with(entry.lastmod, entry.lastmod, "public/my-entry.html")
@@ -33,11 +33,11 @@ describe Simpress::Generator::Pipeline::Permalink do
 
   describe ".generate_json" do
     before do
-      allow(Simpress::Writer).to receive(:write).and_yield("public/my-entry.json")
+      allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
     end
 
     it "outputs the entry JSON" do
-      expect { described_class.generate_json(entry) }.to output(%r{\[BUILD PAGE\]: My Entry public/my-entry\.json}).to_stdout
+      expect { described_class.generate_json(entry) }.to output(%r{\[PAGE\]: My Entry public/my-entry\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
         expect(path).to eq "my-entry.json"
 

@@ -15,26 +15,50 @@ describe Simpress::Parser::Markdown::Renderer do
   end
 
   describe "#preprocess" do
+    let(:filter) do
+      Class.new do
+        extend Simpress::Parser::Markdown::Filter
+
+        def self.preprocess(data)
+          "#{data} + enhanced"
+        end
+      end
+    end
+
     before do
-      allow(Simpress::Parser::Markdown::Filter).to receive(:apply_preprocess).and_return("enhanced")
+      Simpress::Parser::Markdown::Filter.register_filters << filter
+    end
+
+    after do
+      Simpress::Parser::Markdown::Filter.clear
     end
 
     it "returns the preprocessed result" do
-      result = renderer.preprocess("# Hello")
-      expect(result).to eq "enhanced"
-      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_preprocess).with("# Hello")
+      expect(renderer.preprocess("# Hello")).to eq "# Hello + enhanced"
     end
   end
 
   describe "#postprocess" do
+    let(:filter) do
+      Class.new do
+        extend Simpress::Parser::Markdown::Filter
+
+        def self.postprocess(data)
+          "#{data} + processed"
+        end
+      end
+    end
+
     before do
-      allow(Simpress::Parser::Markdown::Filter).to receive(:apply_postprocess).and_return("processed")
+      Simpress::Parser::Markdown::Filter.register_filters << filter
+    end
+
+    after do
+      Simpress::Parser::Markdown::Filter.clear
     end
 
     it "returns the postprocessed result" do
-      result = renderer.postprocess("<p>Hello</p>")
-      expect(result).to eq "processed"
-      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_postprocess).with("<p>Hello</p>")
+      expect(renderer.postprocess("<p>Hello</p>")).to eq "<p>Hello</p> + processed"
     end
   end
 

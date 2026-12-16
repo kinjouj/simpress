@@ -151,7 +151,7 @@ describe Simpress::Plugin do
       it "runs the plugin" do
         described_class.process([])
 
-        expect(Simpress::Plugin::Test).to have_received(:run)
+        expect(Simpress::Plugin::Test).to have_received(:run).with([])
       end
     end
 
