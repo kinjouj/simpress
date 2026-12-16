@@ -5,6 +5,6 @@ require "simpress/config"
 class SimpressCLI < Thor
   desc "clean", "Clean output directory"
   def clean
-    Dir.glob("#{Simpress::Config.output_dir}/*").each {|f| FileUtils.rm_rf(f) }
+    FileUtils.rm_r(Dir.glob("#{Simpress::Config.output_dir}/*"))
   end
 end

@@ -28,6 +28,8 @@ describe Simpress::Generator do
       expect(Simpress::Plugin).to have_received(:process).with([entry2, entry1]).ordered
       expect(Simpress::Generator::Pipeline).to have_received(:generate).ordered
       expect(Simpress::Theme).to have_received(:clear).ordered
+      expect(Simpress::Generator::Pipeline).to have_received(:generate).with([entry2, entry1])
+      expect(Dir).to have_received(:glob).with("**/*.{markdown,md}", base: "source")
     end
   end
 

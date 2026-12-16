@@ -11,7 +11,7 @@ module Simpress
   module JSON
     class << self
       def load_file(data, options = {})
-        Oj.load_file(data, **options)
+        Oj.load(File.read(data), **options)
       end
 
       def load(data, options = {})

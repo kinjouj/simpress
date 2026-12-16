@@ -7,6 +7,7 @@ describe Simpress::Plugin::Similarity do
   before do
     allow(File).to receive(:exist?).and_return(false)
     allow(File).to receive(:binwrite)
+    allow(Simpress::Config).to receive(:taxonomies).and_return({})
   end
 
   after do

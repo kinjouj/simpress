@@ -11,7 +11,7 @@ module Simpress
           def self.generate_html(entries)
             each_page(entries) do |slice, paginator|
               write_html(paginator.current_page, template: "index", entries: slice, paginator: paginator) do |file|
-                Simpress::Logger.verbose { "[BUILD ARCHIVE]: #{file}" }
+                Simpress::Logger.verbose { "[ENTRY_INDEX]: #{file}" }
               end
             end
           end
@@ -20,7 +20,7 @@ module Simpress
             each_page(entries) do |slice, paginator|
               data = { total_pages: paginator.maxpage, entries: slice }
               write_json(path(paginator.prefix).path(paginator.page), data, keys: DATA_JSON_KEYS) do |file|
-                Simpress::Logger.verbose { "[BUILD ARCHIVE]: #{file}" }
+                Simpress::Logger.verbose { "[ENTRY_INDEX]: #{file}" }
               end
             end
           end

@@ -59,6 +59,7 @@ describe Simpress::Parser do
       expect(entry.description).to eq "This is the description."
       expect(entry.cover).to eq "cover.jpg"
       expect(File).to have_received(:read).with("source/#{file}", any_args)
+      expect(XXhash).to have_received(:xxh64).with("/2026-01-01-test-entry")
       expect(Simpress::Parser::Markdown::Processor).to have_received(:render).with(body)
     end
 

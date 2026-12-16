@@ -43,5 +43,8 @@ describe Simpress do
     expect(File).to exist(create_filepath("public/archives/categories/test/index.html"))
     expect(File).to exist(create_filepath("public/archives/categories/test/2.html"))
     expect(File).to exist(create_filepath("public/archives/tags/test/index.html"))
+    expect(File.read(create_filepath("public/test.html"))).to match(%r{\A<html>test\s*</html>\s*\z})
+    expect(File.read(create_filepath("public/test_page.html"))).to match(%r{\A<html>test page\s*</html>\s*\z})
+    expect(File.read(create_filepath("public/index.html"))).to match(%r{\A<html>\s*test( page|2)?\s*</html>\s*\z})
   end
 end

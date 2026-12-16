@@ -9,13 +9,15 @@ describe Simpress::Plugin::ThemeHelper do
 
   describe "#render_partial" do
     before do
-      allow(Simpress::Theme).to receive(:render_partial).and_return("<div>partial</div>")
+      allow(File).to receive(:binread).with("theme/part.erb").and_return(+"<%= @item %>")
     end
 
-    it "returns the render result of the partial" do
-      result = helper.render_partial("part", { item: "value" })
-      expect(Simpress::Theme).to have_received(:render_partial).with("part", { item: "value" })
-      expect(result).to eq "<div>partial</div>"
+    after do
+      Simpress::Theme.clear
+    end
+
+    it "returns the rendered partial" do
+      expect(helper.render_partial("part", { item: "value" })).to eq "value"
     end
   end
 

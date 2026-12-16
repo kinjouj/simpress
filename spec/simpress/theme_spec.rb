@@ -7,55 +7,41 @@ describe Simpress::Theme do
     Simpress::Theme.clear # rubocop:disable RSpec/DescribedClass
   end
 
-  let(:tilt_template) do
-    instance_double(Tilt::ErubiTemplate)
-  end
-
   describe ".render" do
     before do
-      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "title", page_title: "Default" })
-      allow(described_class.const_get(:Scope)).to receive(:new).and_call_original
-      allow(Tilt::ErubiTemplate).to receive(:new).and_return(tilt_template)
-      allow(tilt_template).to receive(:render).and_return("<html>My Blog</html>")
+      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "Site", page_title: "Default" })
+      allow(File).to receive(:binread).with("theme/page.erb").and_return(+"<p><%= @page_title %></p>")
+      allow(File).to receive(:binread).with("theme/layout.erb").and_return(
+        +"<html><title><%= @site_title %></title><main><%== @content %></main></html>"
+      )
     end
 
-    it "renders the template inside the layout" do
+    it "returns the template rendered inside the layout" do
       result = described_class.render("page", { page_title: "Entry" })
-      expect(result).to eq "<html>My Blog</html>"
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/page.erb", escape: true, default_encoding: "UTF-8")
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/layout.erb", escape: true, default_encoding: "UTF-8")
-      expect(described_class.const_get(:Scope)).to have_received(:new).with({ site_title: "title", page_title: "Entry" })
-      expect(described_class.const_get(:Scope)).to have_received(:new).with(
-        { site_title: "title", page_title: "Entry", content: "<html>My Blog</html>" }
-      )
+      expect(result).to eq "<html><title>Site</title><main><p>Entry</p></main></html>"
     end
   end
 
   describe ".render_partial" do
     before do
-      allow(Tilt::ErubiTemplate).to receive(:new).and_return(tilt_template)
-      allow(tilt_template).to receive(:render).and_return("<div>partial</div>")
+      allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "Site" })
+      allow(File).to receive(:binread).with("theme/part.erb").and_return(+"<%= @item %>:<%= @site_title.inspect %>")
     end
 
-    it "returns the render result" do
-      result = described_class.render_partial("part", { item: "value" })
-      expect(Tilt::ErubiTemplate).to have_received(:new).with("theme/part.erb", any_args)
-      expect(result).to eq "<div>partial</div>"
+    it "returns the partial rendered with only the given data" do
+      expect(described_class.render_partial("part", { item: "value" })).to eq "value:nil"
     end
   end
 
   describe ".clear" do
     before do
-      allow(Tilt::ErubiTemplate).to receive(:new).and_return(tilt_template)
-      allow(tilt_template).to receive(:render).and_return("content")
+      allow(File).to receive(:binread).with("theme/part.erb").and_return(+"first", +"second")
     end
 
-    it "resets the cache" do
-      described_class.render("test", {})
-      described_class.clear
-      described_class.render("test", {})
+    it "reloads the template files" do
+      described_class.render_partial("part", {})
 
-      expect(Tilt::ErubiTemplate).to have_received(:new).exactly(4).times
+      expect { described_class.clear }.to change { described_class.render_partial("part", {}) }.from("first").to("second")
     end
   end
 
