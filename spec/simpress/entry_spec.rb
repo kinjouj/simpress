@@ -46,7 +46,6 @@ describe Simpress::Entry do
       expect(entry.toc).to eq [{ id: "section-1", text: "Heading", level: 2 }]
       expect(entry.taxonomies).to eq({ "categories" => [] })
       expect(entry.params).to eq params
-      expect(entry.params[:og_image]).to eq "/images/og.png"
       expect(entry.prev).to be_nil
       expect(entry.next).to be_nil
     end

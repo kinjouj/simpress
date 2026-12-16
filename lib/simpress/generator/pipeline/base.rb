@@ -59,7 +59,7 @@ module Simpress
           end
 
           def write(dest, data, ext, &)
-            file_path = path(dest).with_ext(ext).build
+            file_path = path(dest).with_ext(ext).to_s
             Simpress::Writer.write(file_path, data, &)
           end
         end

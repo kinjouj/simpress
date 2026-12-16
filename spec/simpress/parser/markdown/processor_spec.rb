@@ -39,9 +39,7 @@ describe Simpress::Parser::Markdown::Processor do
       result = described_class.render(markdown2)
       expect(result.content).to include("World")
       expect(result.cover).to be_nil
-      expect(result.toc.size).to eq 1
-      expect(result.toc.first[:id]).to eq "section-1"
-      expect(result.toc.first[:text]).to eq "World"
+      expect(result.toc).to eq [{ id: "section-1", text: "World", level: 2 }]
     end
   end
 end

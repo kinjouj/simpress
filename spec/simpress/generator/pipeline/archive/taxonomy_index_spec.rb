@@ -6,13 +6,14 @@ require "simpress/generator/pipeline/archive/taxonomy_index"
 
 describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
   before do
-    allow(Simpress::Config).to receive(:taxonomies).and_return({ types: ["categories"] })
     allow(Simpress::Config).to receive(:logging).and_return(true)
+    allow(Simpress::Config).to receive(:taxonomies).and_return({ types: ["categories"] })
+    allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
   end
 
   after do
-    Simpress::Taxonomy.clear
     Simpress::Logger.clear
+    Simpress::Taxonomy.clear
   end
 
   let!(:entry) do
@@ -26,7 +27,6 @@ describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
   describe ".generate_html" do
     before do
       allow(Simpress::Theme).to receive(:render).and_return("<html>content</html>")
-      allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
     end
 
     it "outputs /archives/categories/ruby/index.html" do
@@ -44,10 +44,6 @@ describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
   end
 
   describe ".generate_json" do
-    before do
-      allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
-    end
-
     it "outputs /archives/categories/ruby/1.json" do
       expect { described_class.generate_json(taxonomies) }.to output(%r{\[TAXONOMY\]: public/archives/categories/ruby/1\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
