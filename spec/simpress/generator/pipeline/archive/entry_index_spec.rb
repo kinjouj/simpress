@@ -10,6 +10,7 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
 
   before do
     allow(Simpress::Config).to receive(:logging).and_return(true)
+    allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
   end
 
   after do
@@ -19,7 +20,6 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
   describe ".generate_html" do
     before do
       allow(Simpress::Theme).to receive(:render).and_return("<html>content</html>")
-      allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
     end
 
     it "outputs /index.html" do
@@ -36,10 +36,6 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
   end
 
   describe ".generate_json" do
-    before do
-      allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
-    end
-
     it "outputs /archives/page/1.json" do
       expect { described_class.generate_json([entry]) }.to output(%r{\[ENTRY_INDEX\]: public/archives/page/1\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|

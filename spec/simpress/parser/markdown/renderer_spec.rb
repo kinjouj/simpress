@@ -75,12 +75,7 @@ describe Simpress::Parser::Markdown::Renderer do
       it "returns the heading with an id" do
         result = renderer.header("SubTitle", 2)
         expect(result).to eq '<h2 id="section-1">SubTitle</h2>'
-        expect(renderer.toc.size).to eq 1
-
-        heading = renderer.toc.first
-        expect(heading[:id]).to eq "section-1"
-        expect(heading[:text]).to eq "SubTitle"
-        expect(heading[:level]).to eq 2
+        expect(renderer.toc).to eq [{ id: "section-1", text: "SubTitle", level: 2 }]
       end
     end
 

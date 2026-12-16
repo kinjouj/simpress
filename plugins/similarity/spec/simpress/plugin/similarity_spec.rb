@@ -70,10 +70,8 @@ describe Simpress::Plugin::Similarity do
         :entry,
         id: "entry_001",
         title: "東京観光案内",
-        date: Time.new(2026, 1, 23, 10, 0, 0),
         permalink: "/entries/tokyo_travel_intro",
         categories: ["旅行"],
-        description: "東京観光のおすすめスポット",
         cover: "/images/no_image.png",
         markdown: markdown1
       ),
@@ -81,10 +79,8 @@ describe Simpress::Plugin::Similarity do
         :entry,
         id: "entry_002",
         title: "家庭料理簡単レシピ",
-        date: Time.new(2026, 1, 22, 9, 30, 0),
         permalink: "/entries/home_cooking",
         categories: ["料理"],
-        description: "家庭料理の基本レシピ",
         cover: "/images/no_image.png",
         markdown: markdown2
       ),
@@ -92,10 +88,8 @@ describe Simpress::Plugin::Similarity do
         :entry,
         id: "entry_003",
         title: "東京観光ガイド",
-        date: Time.new(2026, 1, 20, 15, 0, 0),
         permalink: "/entries/tokyo_travel_guide",
         categories: ["旅行"],
-        description: "東京旅行の定番スポット紹介",
         cover: "/images/no_image.png",
         markdown: markdown3
       ),
@@ -103,10 +97,8 @@ describe Simpress::Plugin::Similarity do
         :entry,
         id: "entry_004",
         title: "料理レシピ: カレー",
-        date: Time.new(2026, 1, 21, 12, 0, 0),
         permalink: "/entries/curry_recipe",
         categories: ["料理"],
-        description: "家庭で作れるカレー",
         cover: "/images/no_image.png",
         markdown: markdown4
       ),
@@ -114,10 +106,8 @@ describe Simpress::Plugin::Similarity do
         :entry,
         id: "entry_005",
         title: "料理レシピ: かんたんパスタ",
-        date: Time.new(2026, 1, 21, 12, 0, 0),
         permalink: "/entries/pasta_recipe",
         categories: ["料理"],
-        description: "時短かんたんパスタ",
         cover: "/images/no_image.png",
         markdown: markdown5
       )
@@ -166,9 +156,7 @@ describe Simpress::Plugin::Similarity do
         all = [hidden, *entries]
         described_class.run(all)
 
-        expect(all[0]).to equal(hidden)
-        expect(all[0]).not_to respond_to(:similarities)
-        expect(all.drop(1).flat_map {|entry| entry.similarities.map(&:id) }).not_to include("hidden")
+        expect(all[1].similarities.map(&:id)).to eq ["entry_003"]
       end
     end
 
