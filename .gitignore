@@ -12,7 +12,6 @@ theme/*
 !theme/layout.erb
 static/*
 static/images/*
-!static/images
 !static/images/no_image.webp
 config.yaml
 category_indexes.json

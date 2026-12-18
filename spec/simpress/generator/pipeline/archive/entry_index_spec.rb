@@ -10,6 +10,8 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
 
   before do
     allow(Simpress::Config).to receive(:logging).and_return(true)
+    allow(Simpress::Config).to receive(:paginate).and_return(10)
+    allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
   end
 
   after do
@@ -19,11 +21,10 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
   describe ".generate_html" do
     before do
       allow(Simpress::Theme).to receive(:render).and_return("<html>content</html>")
-      allow(Simpress::Writer).to receive(:write).and_yield("public/archives/page/index.html")
     end
 
-    it "outputs /archives/page/index.html" do
-      expect { described_class.generate_html([entry]) }.to output(%r{\[BUILD ARCHIVE\]: public/archives/page/index\.html}).to_stdout
+    it "outputs /index.html" do
+      expect { described_class.generate_html([entry]) }.to output(%r{\[ENTRY_INDEX\]: public/archives/page/index\.html}).to_stdout
       expect(Simpress::Theme).to have_received(:render).with(
         "index",
         {
@@ -36,12 +37,8 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
   end
 
   describe ".generate_json" do
-    before do
-      allow(Simpress::Writer).to receive(:write).and_yield("public/archives/page/1.json")
-    end
-
     it "outputs /archives/page/1.json" do
-      expect { described_class.generate_json([entry]) }.to output(%r{\[BUILD ARCHIVE\]: public/archives/page/1\.json}).to_stdout
+      expect { described_class.generate_json([entry]) }.to output(%r{\[ENTRY_INDEX\]: public/archives/page/1\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
         expect(path).to eq "/archives/page/1.json"
 

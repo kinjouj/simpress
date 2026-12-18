@@ -50,15 +50,18 @@ describe Simpress::Parser do
   describe ".parse" do
     it "returns an entry" do
       entry = described_class.parse(file)
-      expect(entry.id).to eq "999"
-      expect(entry.title).to eq "Test Title"
-      expect(entry.date).to eq Time.new(2026, 1, 1)
-      expect(entry.permalink).to eq "/2026/01/test-entry"
-      expect(entry.content).to eq html
-      expect(entry.toc).to eq []
-      expect(entry.description).to eq "This is the description."
-      expect(entry.cover).to eq "cover.jpg"
+      expect(entry).to have_attributes(
+        id: "999",
+        title: "Test Title",
+        date: Time.new(2026, 1, 1),
+        permalink: "/2026/01/test-entry",
+        content: html,
+        toc: [],
+        description: "This is the description.",
+        cover: "cover.jpg"
+      )
       expect(File).to have_received(:read).with("source/#{file}", any_args)
+      expect(XXhash).to have_received(:xxh64).with("/2026-01-01-test-entry")
       expect(Simpress::Parser::Markdown::Processor).to have_received(:render).with(body)
     end
 
@@ -76,8 +79,7 @@ describe Simpress::Parser do
 
       it "exposes custom keys in params" do
         entry = described_class.parse(file)
-        expect(entry.params[:og_image]).to eq "/images/og.png"
-        expect(entry.params[:title]).to eq "Test Title"
+        expect(entry.params).to include(og_image: "/images/og.png", title: "Test Title")
       end
     end
 
@@ -96,8 +98,7 @@ describe Simpress::Parser do
 
       it "prefers front matter values" do
         entry = described_class.parse(file)
-        expect(entry.cover).to eq "front.png"
-        expect(entry.description).to eq "Front description"
+        expect(entry).to have_attributes(cover: "front.png", description: "Front description")
       end
     end
 
@@ -109,8 +110,7 @@ describe Simpress::Parser do
 
       it "falls back to defaults" do
         entry = described_class.parse(file)
-        expect(entry.cover).to eq described_class::DEFAULT_COVER
-        expect(entry.description).to eq "This is the description."
+        expect(entry).to have_attributes(cover: described_class::DEFAULT_COVER, description: "This is the description.")
       end
     end
 
@@ -128,8 +128,7 @@ describe Simpress::Parser do
 
       it "doesn't render the Markdown" do
         entry = described_class.parse(file)
-        expect(entry.draft).to be true
-        expect(entry.content).to be_nil
+        expect(entry).to have_attributes(draft: true, content: nil)
         expect(Simpress::Parser::Markdown::Processor).not_to have_received(:render)
       end
     end
@@ -148,8 +147,7 @@ describe Simpress::Parser do
 
         it "returns nil date and index false" do
           entry = described_class.parse("no-date.md")
-          expect(entry.date).to be_nil
-          expect(entry.index).to be false
+          expect(entry).to have_attributes(date: nil, index: false)
         end
       end
 
@@ -165,8 +163,7 @@ describe Simpress::Parser do
 
         it "ignores the date in the file name" do
           entry = described_class.parse("2026-01-01-from-filename.md")
-          expect(entry.date).to be_nil
-          expect(entry.index).to be false
+          expect(entry).to have_attributes(date: nil, index: false)
         end
       end
     end
@@ -190,7 +187,7 @@ describe Simpress::Parser do
 
       it "has the taxonomies terms" do
         entry = described_class.parse(file)
-        expect(entry.taxonomies["categories"].map(&:name)).to eq ["Ruby"]
+        expect(entry.taxonomies["categories"]).to match([have_attributes(name: "Ruby")])
         expect(entry.taxonomies["categories"].first.entries).not_to include(entry)
       end
 
@@ -376,8 +373,7 @@ describe Simpress::Parser do
 
         it "returns nil date and index false" do
           entry = described_class.parse(file)
-          expect(entry.date).to be_nil
-          expect(entry.index).to be false
+          expect(entry).to have_attributes(date: nil, index: false)
         end
       end
     end

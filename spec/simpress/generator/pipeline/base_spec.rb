@@ -54,7 +54,10 @@ describe Simpress::Generator::Pipeline::Base do
     it "returns the entries for each page" do
       expect {|b|
         described_class.each_page([1, 2, 3], "blog", &b)
-      }.to yield_successive_args([[1, 2], have_attributes(page: 1)], [[3], have_attributes(page: 2)])
+      }.to yield_successive_args(
+        [[1, 2], have_attributes(page: 1, prefix: "blog")],
+        [[3], have_attributes(page: 2, prefix: "blog")]
+      )
     end
 
     context "when no block is given" do
@@ -66,9 +69,7 @@ describe Simpress::Generator::Pipeline::Base do
 
   describe ".path" do
     it "returns a Path" do
-      result = described_class.path("test")
-      expect(result).to be_a(Simpress::Path)
-      expect(result.to_s).to eq "test"
+      expect(described_class.path("test")).to be_a(Simpress::Path).and have_attributes(to_s: "test")
     end
   end
 
@@ -87,7 +88,7 @@ describe Simpress::Generator::Pipeline::Base do
 
       expect(Simpress::Writer).to have_received(:write) do |path, json|
         expect(path).to eq "api/data.json"
-        expect(Simpress::JSON.load(json)).to eq({ "key" => "value" })
+        expect(Simpress::JSON.load(json, symbol_keys: true)).to eq({ key: "value" })
       end
     end
   end

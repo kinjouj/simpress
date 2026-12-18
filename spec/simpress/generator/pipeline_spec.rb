@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "simpress/entry"
-require "simpress/taxonomy"
 require "simpress/generator/pipeline"
 
 describe Simpress::Generator::Pipeline do

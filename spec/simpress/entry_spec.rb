@@ -34,21 +34,22 @@ describe Simpress::Entry do
   describe "#initialize" do
     it "sets the properties" do
       entry = described_class.new(params)
-      expect(entry.id).to eq "entry-123"
-      expect(entry.title).to eq "Sample Entry"
-      expect(entry.date).to eq date
-      expect(entry.lastmod).to eq lastmod
-      expect(entry.permalink).to eq "/sample-entry"
-      expect(entry.description).to eq "Short description"
-      expect(entry.cover).to eq "cover.png"
-      expect(entry.markdown).to eq "Main content here"
-      expect(entry.content).to eq "<p>Main content here</p>"
-      expect(entry.toc).to eq [{ id: "section-1", text: "Heading", level: 2 }]
-      expect(entry.taxonomies).to eq({ "categories" => [] })
-      expect(entry.params).to eq params
-      expect(entry.params[:og_image]).to eq "/images/og.png"
-      expect(entry.prev).to be_nil
-      expect(entry.next).to be_nil
+      expect(entry).to have_attributes(
+        id: "entry-123",
+        title: "Sample Entry",
+        date: date,
+        lastmod: lastmod,
+        permalink: "/sample-entry",
+        description: "Short description",
+        cover: "cover.png",
+        markdown: "Main content here",
+        content: "<p>Main content here</p>",
+        toc: [{ id: "section-1", text: "Heading", level: 2 }],
+        taxonomies: { "categories" => [] },
+        params: params,
+        prev: nil,
+        next: nil
+      )
     end
   end
 
@@ -57,9 +58,7 @@ describe Simpress::Entry do
       entry = described_class.new(params)
       result = entry.to_h
       expect(result.keys).to match_array(described_class::ALLOWED_JSON_KEYS)
-      expect(result[:id]).to eq "entry-123"
-      expect(result[:prev]).to be_nil
-      expect(result[:next]).to be_nil
+      expect(result).to include(id: "entry-123", prev: nil, next: nil)
     end
 
     context "when specific keys are requested" do
@@ -92,9 +91,9 @@ describe Simpress::Entry do
   end
 
   describe "#as_json" do
-    it "returns the #to_h hash" do
+    it "returns the hash for the given keys" do
       entry = described_class.new(params)
-      expect(entry.as_json).to eq entry.to_h
+      expect(entry.as_json(keys: [:title, :permalink]).keys).to contain_exactly(:title, :permalink)
     end
   end
 
@@ -104,11 +103,7 @@ describe Simpress::Entry do
     end
 
     it "returns a link to the entry" do
-      link = entry.to_link
-      expect(link.id).to eq entry.id
-      expect(link.title).to eq entry.title
-      expect(link.permalink).to eq entry.permalink
-      expect(link.cover).to eq entry.cover
+      expect(entry.to_link).to have_attributes(id: "entry-123", title: "Sample Entry", permalink: "/sample-entry", cover: "cover.png")
     end
   end
 end

@@ -28,6 +28,8 @@ describe Simpress::Generator do
       expect(Simpress::Plugin).to have_received(:process).with([entry2, entry1]).ordered
       expect(Simpress::Generator::Pipeline).to have_received(:generate).ordered
       expect(Simpress::Theme).to have_received(:clear).ordered
+      expect(Simpress::Generator::Pipeline).to have_received(:generate).with([entry2, entry1])
+      expect(Dir).to have_received(:glob).with("**/*.{markdown,md}", base: "source")
     end
   end
 
@@ -48,12 +50,12 @@ describe Simpress::Generator do
       it "sets prev and next" do
         described_class.send(:build_entry_relations!, [entry_a, entry_b, entry_c])
 
-        expect(entry_a.prev.permalink).to eq "/entry-b.html"
-        expect(entry_a.next).to be_nil
-        expect(entry_b.prev.permalink).to eq "/entry-c.html"
-        expect(entry_b.next.permalink).to eq "/entry-a.html"
-        expect(entry_c.prev).to be_nil
-        expect(entry_c.next.permalink).to eq "/entry-b.html"
+        expect(entry_a).to have_attributes(prev: have_attributes(permalink: "/entry-b.html"), next: nil)
+        expect(entry_b).to have_attributes(
+          prev: have_attributes(permalink: "/entry-c.html"),
+          next: have_attributes(permalink: "/entry-a.html")
+        )
+        expect(entry_c).to have_attributes(prev: nil, next: have_attributes(permalink: "/entry-b.html"))
       end
     end
 
@@ -73,10 +75,9 @@ describe Simpress::Generator do
       it "skips the entry" do
         described_class.send(:build_entry_relations!, [newer, hidden, older])
 
-        expect(newer.prev.permalink).to eq "/older.html"
-        expect(older.next.permalink).to eq "/newer.html"
-        expect(hidden.prev).to be_nil
-        expect(hidden.next).to be_nil
+        expect(newer).to have_attributes(prev: have_attributes(permalink: "/older.html"))
+        expect(older).to have_attributes(next: have_attributes(permalink: "/newer.html"))
+        expect(hidden).to have_attributes(prev: nil, next: nil)
       end
     end
   end

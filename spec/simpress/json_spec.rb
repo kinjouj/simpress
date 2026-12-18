@@ -5,38 +5,24 @@ require "simpress/json"
 describe Simpress::JSON do
   describe ".load_file" do
     before do
-      allow(Oj).to receive(:load_file)
+      allow(File).to receive(:read).with("test.json").and_return('{"a":1}')
     end
 
     it "loads a file" do
-      described_class.load_file("test.json", symbolize_names: true)
-
-      expect(Oj).to have_received(:load_file).with("test.json", symbolize_names: true)
+      expect(described_class.load_file("test.json", symbol_keys: true)).to eq({ a: 1 })
     end
   end
 
   describe ".load" do
-    before do
-      allow(Oj).to receive(:load)
-    end
-
     it "loads a string" do
-      described_class.load('{"a":1}', mode: :strict)
-
-      expect(Oj).to have_received(:load).with('{"a":1}', mode: :strict)
+      expect(described_class.load('{"a":1}', symbol_keys: true)).to eq({ a: 1 })
     end
   end
 
   describe ".dump" do
     context "when options are given" do
-      before do
-        allow(Oj).to receive(:dump)
-      end
-
       it "converts to a JSON string" do
-        described_class.dump({ a: 1 }, indent: 2)
-
-        expect(Oj).to have_received(:dump).with({ a: 1 }, indent: 2)
+        expect(described_class.dump({ a: nil }, omit_nil: true)).to eq "{}"
       end
     end
 

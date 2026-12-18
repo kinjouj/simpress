@@ -11,10 +11,8 @@ describe Simpress::Plugin::InlineAlertFilter do
       end
     end
 
-    it "converts to HTML" do
-      markdown = "> [!NOTE] Note:abc"
-      expected = '<div class="inline-alert" data-type="note"><i class="fa-solid fa-circle-exclamation"></i><span>Note:abc</span></div>'
-      expect(described_class.preprocess(markdown)).to eq expected
+    context "when the marker is NOTE" do
+      it_behaves_like "converts inline alert", "NOTE"
     end
 
     context "when spaces surround the marker" do

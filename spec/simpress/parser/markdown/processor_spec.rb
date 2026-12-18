@@ -28,20 +28,18 @@ describe Simpress::Parser::Markdown::Processor do
   describe ".render" do
     it "returns content, toc and cover" do
       result = described_class.render(markdown1)
-      expect(result.content).to include("Hello")
-      expect(result.cover).to eq "cover.png"
-      expect(result.toc).to eq [{ id: "section-1", text: "Hello", level: 2 }, { id: "section-2", text: "Sub", level: 3 }]
+      expect(result).to have_attributes(
+        content: include("Hello"),
+        cover: "cover.png",
+        toc: [{ id: "section-1", text: "Hello", level: 2 }, { id: "section-2", text: "Sub", level: 3 }]
+      )
     end
 
     it "doesn't keep previous state" do
       described_class.render(markdown1)
 
       result = described_class.render(markdown2)
-      expect(result.content).to include("World")
-      expect(result.cover).to be_nil
-      expect(result.toc.size).to eq 1
-      expect(result.toc.first[:id]).to eq "section-1"
-      expect(result.toc.first[:text]).to eq "World"
+      expect(result).to have_attributes(content: include("World"), cover: nil, toc: [{ id: "section-1", text: "World", level: 2 }])
     end
   end
 end

@@ -6,9 +6,7 @@ describe Simpress::Paginator do
   describe "#initialize" do
     it "sets page and maxpage" do
       paginator = described_class.new(page: 1, maxpage: 5)
-      expect(paginator.page).to eq 1
-      expect(paginator.maxpage).to eq 5
-      expect(paginator.prefix).to eq "/archives/page"
+      expect(paginator).to have_attributes(page: 1, maxpage: 5, prefix: "/archives/page")
     end
 
     context "when prefix is given" do

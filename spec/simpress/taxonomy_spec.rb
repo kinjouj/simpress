@@ -15,7 +15,6 @@ describe Simpress::Taxonomy do
   describe ".fetch" do
     it "returns an instance" do
       tags = described_class.fetch("tags")
-      expect(tags).to be_a(described_class)
       expect(tags.name).to eq "tags"
       expect(tags).to equal(described_class.fetch("tags"))
     end
@@ -23,8 +22,7 @@ describe Simpress::Taxonomy do
 
   describe ".taxonomies" do
     it "returns the Taxonomies in types" do
-      names = described_class.taxonomies.map(&:name)
-      expect(names).to eq ["categories", "tags"]
+      expect(described_class.taxonomies).to match([have_attributes(name: "categories"), have_attributes(name: "tags")])
     end
 
     context "when types is not set" do
@@ -42,16 +40,19 @@ describe Simpress::Taxonomy do
     it "resolves terms from params" do
       params = { categories: ["Ruby"], tags: ["oss", "gem"] }
       result = described_class.resolve(params)
-      expect(result.keys).to match_array(described_class.taxonomies.map(&:name))
-      expect(result["categories"].map(&:name)).to eq ["Ruby"]
-      expect(result["tags"].map(&:name)).to eq ["oss", "gem"]
+      expect(result).to match(
+        "categories" => [have_attributes(name: "Ruby")],
+        "tags" => [have_attributes(name: "oss"), have_attributes(name: "gem")]
+      )
     end
 
     context "when a name is duplicated" do
       it "merges them into one" do
         result = described_class.resolve({ categories: ["Ruby", "Ruby"], tags: ["oss", "gem", "oss"] })
-        expect(result["categories"].map(&:name)).to eq ["Ruby"]
-        expect(result["tags"].map(&:name)).to eq ["oss", "gem"]
+        expect(result).to match(
+          "categories" => [have_attributes(name: "Ruby")],
+          "tags" => [have_attributes(name: "oss"), have_attributes(name: "gem")]
+        )
       end
     end
 
@@ -105,9 +106,7 @@ describe Simpress::Taxonomy do
     it "returns the same Term" do
       taxonomy = described_class.fetch("categories")
       term = taxonomy.term("Ruby")
-      expect(term).to be_a(Simpress::Taxonomy::Term)
-      expect(term.name).to eq "Ruby"
-      expect(term.key).to eq "ruby"
+      expect(term).to have_attributes(name: "Ruby", key: "ruby")
       expect(taxonomy.term("Ruby")).to equal(term)
     end
 
