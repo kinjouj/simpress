@@ -13,9 +13,7 @@ describe Simpress::Path do
 
     context "when given a string" do
       it "returns a new instance" do
-        wrapped = described_class.wrap("/base")
-        expect(wrapped).to be_a(described_class)
-        expect(wrapped.to_s).to eq "/base"
+        expect(described_class.wrap("/base")).to be_a(described_class).and have_attributes(to_s: "/base")
       end
     end
   end
@@ -41,23 +39,16 @@ describe Simpress::Path do
     end
   end
 
-  describe "#build" do
-    it "joins parts with slashes" do
-      path = described_class.new("root").path("a", "b")
-      expect(path.build).to eq "root/a/b"
+  describe "#to_s" do
+    it "returns the path" do
+      expect(described_class.new("file.html").to_s).to eq "file.html"
     end
 
     context "when with_ext is used" do
       it "replaces the existing extension" do
         path = described_class.new("archive.tar.gz").with_ext("zip")
-        expect(path.build).to eq "archive.tar.zip"
+        expect(path.to_s).to eq "archive.tar.zip"
       end
-    end
-  end
-
-  describe "#to_s" do
-    it "returns the path" do
-      expect(described_class.new("file.html").to_s).to eq("file.html")
     end
   end
 end

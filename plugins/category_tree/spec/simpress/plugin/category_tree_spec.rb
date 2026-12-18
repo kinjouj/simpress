@@ -24,7 +24,8 @@ describe Simpress::Plugin::CategoryTree do
   end
 
   before do
-    allow(File).to receive(:exist?).and_return(false)
+    allow(File).to receive(:exist?).and_call_original
+    allow(File).to receive(:exist?).with("category_indexes.json").and_return(false)
   end
 
   after do
@@ -35,16 +36,19 @@ describe Simpress::Plugin::CategoryTree do
     context "when mode is html" do
       before do
         allow(Simpress::Config).to receive(:mode).and_return("html")
-        allow(Simpress::Context).to receive(:update)
-        allow(Simpress::Theme).to receive(:render_partial).and_return("<ul>categories</ul>")
         allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby })
+        allow(File).to receive(:binread).with("theme/sidebar_categories.erb").and_return(
+          +"<% @categories.each do |category| %><%= category.name %><% end %>"
+        )
+      end
+
+      after do
+        Simpress::Theme.clear
+        Simpress::Context.clear
       end
 
       it "binds data to the context" do
-        described_class.run
-
-        expect(Simpress::Theme).to have_received(:render_partial).with("sidebar_categories", categories: anything)
-        expect(Simpress::Context).to have_received(:update).with(sidebar_categories_content: "<ul>categories</ul>")
+        expect { described_class.run }.to change(Simpress::Context, :to_h).to({ sidebar_categories_content: "Ruby" })
       end
     end
 
@@ -62,7 +66,7 @@ describe Simpress::Plugin::CategoryTree do
           expect(path).to eq "categories.json"
 
           data = Simpress::JSON.load(json)
-          expect(data.map {|category| category["key"] }).to eq ["ruby"]
+          expect(data).to match([include("key" => "ruby")])
           expect(data.first.keys).to match_array(Simpress::Taxonomy::Term::ALLOWED_JSON_KEYS.map(&:to_s))
         end
       end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "oj"
+
 Oj.default_options = {
   mode: :custom,
   use_to_json: false,
@@ -10,20 +12,20 @@ Oj.default_options = {
 module Simpress
   module JSON
     class << self
-      def load_file(data, options = {})
-        Oj.load_file(data, **options)
+      def dump(obj, options = {})
+        Oj.dump(obj, **options)
+      end
+
+      def encode(data)
+        dump(data, mode: :rails, escape_mode: :xss_safe)
       end
 
       def load(data, options = {})
         Oj.load(data, **options)
       end
 
-      def dump(obj, options = {})
-        Oj.dump(obj, **options)
-      end
-
-      def encode(data)
-        Oj.dump(data, mode: :rails, escape_mode: :xss_safe)
+      def load_file(data, options = {})
+        load(File.read(data), options)
       end
     end
 

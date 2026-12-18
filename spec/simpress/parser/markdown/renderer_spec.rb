@@ -9,32 +9,55 @@ describe Simpress::Parser::Markdown::Renderer do
 
   describe "#initialize" do
     it "initializes empty" do
-      expect(renderer.primary_image).to be_nil
-      expect(renderer.toc).to eq []
+      expect(renderer).to have_attributes(primary_image: nil, toc: [])
     end
   end
 
   describe "#preprocess" do
+    let(:filter) do
+      Class.new do
+        extend Simpress::Parser::Markdown::Filter
+
+        def self.preprocess(data)
+          "#{data} + enhanced"
+        end
+      end
+    end
+
     before do
-      allow(Simpress::Parser::Markdown::Filter).to receive(:apply_preprocess).and_return("enhanced")
+      Simpress::Parser::Markdown::Filter.register_filters << filter
+    end
+
+    after do
+      Simpress::Parser::Markdown::Filter.clear
     end
 
     it "returns the preprocessed result" do
-      result = renderer.preprocess("# Hello")
-      expect(result).to eq "enhanced"
-      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_preprocess).with("# Hello")
+      expect(renderer.preprocess("# Hello")).to eq "# Hello + enhanced"
     end
   end
 
   describe "#postprocess" do
+    let(:filter) do
+      Class.new do
+        extend Simpress::Parser::Markdown::Filter
+
+        def self.postprocess(data)
+          "#{data} + processed"
+        end
+      end
+    end
+
     before do
-      allow(Simpress::Parser::Markdown::Filter).to receive(:apply_postprocess).and_return("processed")
+      Simpress::Parser::Markdown::Filter.register_filters << filter
+    end
+
+    after do
+      Simpress::Parser::Markdown::Filter.clear
     end
 
     it "returns the postprocessed result" do
-      result = renderer.postprocess("<p>Hello</p>")
-      expect(result).to eq "processed"
-      expect(Simpress::Parser::Markdown::Filter).to have_received(:apply_postprocess).with("<p>Hello</p>")
+      expect(renderer.postprocess("<p>Hello</p>")).to eq "<p>Hello</p> + processed"
     end
   end
 
@@ -51,12 +74,7 @@ describe Simpress::Parser::Markdown::Renderer do
       it "returns the heading with an id" do
         result = renderer.header("SubTitle", 2)
         expect(result).to eq '<h2 id="section-1">SubTitle</h2>'
-        expect(renderer.toc.size).to eq 1
-
-        heading = renderer.toc.first
-        expect(heading[:id]).to eq "section-1"
-        expect(heading[:text]).to eq "SubTitle"
-        expect(heading[:level]).to eq 2
+        expect(renderer.toc).to eq [{ id: "section-1", text: "SubTitle", level: 2 }]
       end
     end
 
@@ -103,8 +121,7 @@ describe Simpress::Parser::Markdown::Renderer do
   describe "#block_code" do
     it "returns an escaped code block" do
       result = renderer.block_code('puts "Hello" < & >', "ruby")
-      expect(result).to include('class="language-ruby"')
-      expect(result).to include("puts &quot;Hello&quot; &lt; &amp; &gt;")
+      expect(result).to include('class="language-ruby"', "puts &quot;Hello&quot; &lt; &amp; &gt;")
     end
 
     context "when lang is nil" do

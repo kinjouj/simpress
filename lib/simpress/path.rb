@@ -24,7 +24,7 @@ module Simpress
       self
     end
 
-    def build
+    def to_s
       parts = [@base, *@parts]
 
       if @ext
@@ -34,10 +34,6 @@ module Simpress
       end
 
       parts.join("/")
-    end
-
-    def to_s
-      build
     end
   end
 end

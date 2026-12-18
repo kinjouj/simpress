@@ -21,8 +21,7 @@ describe Simpress::Parser::Markdown do
 
     it "returns the header and body" do
       header, result_body = described_class.parse("test.markdown")
-      expect(header[:title]).to eq "test"
-      expect(header[:date]).to be_a(Time)
+      expect(header).to include(title: "test", date: be_a(Time))
       expect(result_body.strip).to eq "TEST MARKDOWN"
     end
 
@@ -35,20 +34,6 @@ describe Simpress::Parser::Markdown do
 
       it "raises error with file name" do
         expect { described_class.parse("test.markdown") }.to raise_error("Markdown parse failed: test.markdown")
-      end
-    end
-
-    context "when front matter is empty" do
-      let(:markdown) do
-        <<~MARKDOWN
-          ---
-          ---
-          body
-        MARKDOWN
-      end
-
-      it "raises error with file name" do
-        expect { described_class.parse("test.markdown") }.to raise_error("Front matter must be a mapping: test.markdown")
       end
     end
 

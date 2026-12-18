@@ -10,10 +10,7 @@ describe Simpress::Taxonomy::Term do
 
   describe "#initialize" do
     it "sets the properties" do
-      expect(term.key).to eq "ruby-on-rails"
-      expect(term.name).to eq "Ruby on Rails"
-      expect(term.entries).to eq []
-      expect(term.children).to eq []
+      expect(term).to have_attributes(key: "ruby-on-rails", name: "Ruby on Rails", entries: [], children: [])
     end
   end
 
@@ -22,8 +19,8 @@ describe Simpress::Taxonomy::Term do
       child_term = described_class.new("Child")
       term.children << child_term
       copy = term.dup
+      expect(copy.children).to match([have_attributes(name: "Child")])
       expect(copy.children.first).not_to equal(child_term)
-      expect(copy.children.first.name).to eq "Child"
     end
   end
 

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "simpress/config"
 require "simpress/json"
 require "simpress/plugin"
 require "simpress/writer"
