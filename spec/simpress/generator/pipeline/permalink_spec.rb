@@ -5,7 +5,7 @@ require "simpress/generator/pipeline/permalink"
 
 describe Simpress::Generator::Pipeline::Permalink do
   let(:entry) do
-    build(:entry, title: "My Entry", permalink: "my-entry", layout: "page", date: Time.new(2026, 1, 1))
+    build(:entry, title: "My Entry", permalink: "/my-entry", layout: "page", date: Time.new(2026, 1, 1))
   end
 
   before do
@@ -27,7 +27,7 @@ describe Simpress::Generator::Pipeline::Permalink do
       expect { described_class.generate_html(entry) }.to output(%r{\[PAGE\]: My Entry public/my-entry\.html}).to_stdout
       expect(File).to have_received(:utime).with(entry.lastmod, entry.lastmod, "public/my-entry.html")
       expect(Simpress::Theme).to have_received(:render).with("page", key: entry.title, entry: entry)
-      expect(Simpress::Writer).to have_received(:write).with("my-entry.html", "<html>content</html>")
+      expect(Simpress::Writer).to have_received(:write).with("/my-entry.html", "<html>content</html>")
     end
   end
 
@@ -35,11 +35,10 @@ describe Simpress::Generator::Pipeline::Permalink do
     it "outputs the entry JSON" do
       expect { described_class.generate_json(entry) }.to output(%r{\[PAGE\]: My Entry public/my-entry\.json}).to_stdout
       expect(Simpress::Writer).to have_received(:write) do |path, json|
-        expect(path).to eq "my-entry.json"
+        expect(path).to eq "/my-entry.json"
 
-        data = Simpress::JSON.load(json)
-        expect(data["title"]).to eq "My Entry"
-        expect(data["permalink"]).to eq "my-entry"
+        data = Simpress::JSON.load(json, symbol_keys: true)
+        expect(data).to include(title: "My Entry", permalink: "/my-entry")
       end
     end
   end

@@ -2,7 +2,6 @@
 
 require "tmpdir"
 require "simpress/plugin"
-require "simpress/theme"
 
 describe Simpress::Plugin do
   before do
@@ -14,9 +13,9 @@ describe Simpress::Plugin do
     Simpress::Context.clear
   end
 
-  describe ".path" do
+  describe ".dir" do
     it "returns the path under the plugin directory" do
-      expect(described_class.path("test1", "scss", "_test1.scss")).to eq "plugins/test1/scss/_test1.scss"
+      expect(described_class.dir("test1", "scss")).to eq "plugins/test1/scss"
     end
   end
 

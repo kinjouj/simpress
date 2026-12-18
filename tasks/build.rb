@@ -38,7 +38,7 @@ class SimpressCLI < Thor
 
   def build_plugin_scss
     lines = Simpress::Config.plugins.filter_map do |name|
-      dir = Simpress::Plugin.path(name, "scss")
+      dir = Simpress::Plugin.dir(name, "scss")
       %(@forward "../#{dir}/#{name}";\n) if File.exist?("#{dir}/_#{name}.scss")
     end
 

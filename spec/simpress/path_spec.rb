@@ -13,9 +13,7 @@ describe Simpress::Path do
 
     context "when given a string" do
       it "returns a new instance" do
-        wrapped = described_class.wrap("/base")
-        expect(wrapped).to be_a(described_class)
-        expect(wrapped.to_s).to eq "/base"
+        expect(described_class.wrap("/base")).to be_a(described_class).and have_attributes(to_s: "/base")
       end
     end
   end

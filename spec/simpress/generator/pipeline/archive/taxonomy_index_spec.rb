@@ -7,6 +7,7 @@ require "simpress/generator/pipeline/archive/taxonomy_index"
 describe Simpress::Generator::Pipeline::Archive::TaxonomyIndex do
   before do
     allow(Simpress::Config).to receive(:logging).and_return(true)
+    allow(Simpress::Config).to receive(:paginate).and_return(10)
     allow(Simpress::Config).to receive(:taxonomies).and_return({ types: ["categories"] })
     allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
   end
