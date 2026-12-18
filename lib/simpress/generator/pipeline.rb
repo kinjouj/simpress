@@ -5,6 +5,7 @@ require "simpress/generator/pipeline/permalink"
 require "simpress/generator/pipeline/archive/entry_index"
 require "simpress/generator/pipeline/archive/monthly_index"
 require "simpress/generator/pipeline/archive/taxonomy_index"
+require "simpress/taxonomy"
 
 module Simpress
   module Generator

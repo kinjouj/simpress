@@ -14,6 +14,11 @@ describe Simpress::Context do
   end
 
   describe ".[]" do
+    it "returns the value" do
+      described_class[:key] = "val"
+      expect(described_class[:key]).to eq "val"
+    end
+
     context "when the key doesn't exist" do
       it "raises KeyError" do
         expect { described_class[:missing] }.to raise_error(KeyError, "key not found: missing")

@@ -10,6 +10,7 @@ describe Simpress::Generator::Pipeline::Archive::EntryIndex do
 
   before do
     allow(Simpress::Config).to receive(:logging).and_return(true)
+    allow(Simpress::Config).to receive(:paginate).and_return(10)
     allow(Simpress::Writer).to receive(:write) {|file, _data, &block| block.call(File.join("public", file)) }
   end
 

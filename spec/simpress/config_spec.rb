@@ -19,12 +19,14 @@ describe Simpress::Config do
   describe ".instance" do
     it "loads the config file" do
       config = described_class.instance
-      expect(config.mode).to eq "html"
-      expect(config.host).to eq "https://example.com"
-      expect(config.logging).to be true
-      expect(config.paginate).to eq 10
-      expect(config.plugins).to eq ["test_plugin"]
-      expect(config.taxonomies).to eq taxonomies
+      expect(config).to have_attributes(
+        mode: "html",
+        host: "https://example.com",
+        logging: true,
+        paginate: 10,
+        plugins: ["test_plugin"],
+        taxonomies: taxonomies
+      )
     end
 
     context "when settings are omitted" do
@@ -36,11 +38,7 @@ describe Simpress::Config do
 
       it "returns the default values" do
         config = described_class.instance
-        expect(config.mode).to eq "html"
-        expect(config.host).to eq "https://example.com"
-        expect(config.logging).to be false
-        expect(config.paginate).to eq 10
-        expect(config.plugins).to eq []
+        expect(config).to have_attributes(mode: "html", host: "https://example.com", logging: false, paginate: 10, plugins: [])
       end
     end
   end

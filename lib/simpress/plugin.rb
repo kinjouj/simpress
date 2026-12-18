@@ -20,14 +20,14 @@ module Simpress
         @register_plugins ||= Set.new
       end
 
-      def path(name, *sub)
-        File.join(Simpress::Config.plugin_dir, name, *sub)
+      def dir(name, sub)
+        File.join(Simpress::Config.plugin_dir, name, sub)
       end
 
       def dirs(sub)
         Simpress::Config.plugins.filter_map do |name|
-          dir = path(name, sub)
-          dir if Dir.exist?(dir)
+          path = dir(name, sub)
+          path if Dir.exist?(path)
         end
       end
 

@@ -9,8 +9,7 @@ describe Simpress::Parser::Markdown::Renderer do
 
   describe "#initialize" do
     it "initializes empty" do
-      expect(renderer.primary_image).to be_nil
-      expect(renderer.toc).to eq []
+      expect(renderer).to have_attributes(primary_image: nil, toc: [])
     end
   end
 
@@ -122,8 +121,7 @@ describe Simpress::Parser::Markdown::Renderer do
   describe "#block_code" do
     it "returns an escaped code block" do
       result = renderer.block_code('puts "Hello" < & >', "ruby")
-      expect(result).to include('class="language-ruby"')
-      expect(result).to include("puts &quot;Hello&quot; &lt; &amp; &gt;")
+      expect(result).to include('class="language-ruby"', "puts &quot;Hello&quot; &lt; &amp; &gt;")
     end
 
     context "when lang is nil" do

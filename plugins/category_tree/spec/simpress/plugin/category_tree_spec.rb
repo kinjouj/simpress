@@ -66,7 +66,7 @@ describe Simpress::Plugin::CategoryTree do
           expect(path).to eq "categories.json"
 
           data = Simpress::JSON.load(json)
-          expect(data.map {|category| category["key"] }).to eq ["ruby"]
+          expect(data).to match([include("key" => "ruby")])
           expect(data.first.keys).to match_array(Simpress::Taxonomy::Term::ALLOWED_JSON_KEYS.map(&:to_s))
         end
       end
