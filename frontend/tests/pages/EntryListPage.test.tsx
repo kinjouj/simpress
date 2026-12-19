@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import EntryListPage from '../../src/pages/EntryListPage';
 import Simpress from '../../src/api/Simpress';
 import { testEntryData } from '../fixtures/testEntryData';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 import type { RenderResult } from '@testing-library/react';
 
 vi.mock('../../src/api/Simpress');
@@ -10,11 +11,13 @@ const SimpressMock = vi.mocked(Simpress);
 
 const renderEntryListPage = (): RenderResult => {
   return render(
-    <MemoryRouter initialEntries={['/page/1']}>
-      <Routes>
-        <Route path="/page/:page" element={<EntryListPage />} />
-      </Routes>
-    </MemoryRouter>
+    <QueryWrapper>
+      <MemoryRouter initialEntries={['/page/1']}>
+        <Routes>
+          <Route path="/page/:page" element={<EntryListPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryWrapper>
   );
 };
 

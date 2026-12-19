@@ -37,9 +37,9 @@ module Simpress
             raise "block is required" unless block_given?
 
             per_page = Simpress::Config.paginate
-            page_size = entries.size.ceildiv(per_page)
+            maxpage = entries.size.ceildiv(per_page)
             entries.each_slice(per_page).with_index(1) do |slice, page|
-              paginator = Simpress::Paginator.new(page: page, maxpage: page_size, prefix: prefix)
+              paginator = Simpress::Paginator.new(page: page, maxpage: maxpage, prefix: prefix)
               yield slice, paginator
             end
           end

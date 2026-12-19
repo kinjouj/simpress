@@ -20,7 +20,7 @@ module Simpress
     end
 
     def update(obj)
-      obj.each {|k, v| self[k] = v }
+      @data.update(obj)
     end
 
     def to_h

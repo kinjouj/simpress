@@ -1,7 +1,6 @@
-import { useCallback } from 'react';
 import { Stack } from 'react-bootstrap';
 import { Link } from 'react-router';
-import { useFetchData } from '../hooks';
+import { useQuery } from '@tanstack/react-query';
 import Simpress from '../api/Simpress';
 import type { CategoryNodeType } from '../types';
 
@@ -23,22 +22,14 @@ const SidebarCategoriesContent = ({ categories }: { categories: CategoryNodeType
 };
 
 const SidebarCategories = (): React.JSX.Element => {
-  const fetcher = useCallback(() => {
-    return Simpress.getCategories();
-  }, []);
-
-  const { data, isLoading, isError } = useFetchData(fetcher);
+  const { data, isPending, isError } = useQuery({ queryKey: ['categories'], queryFn: () => Simpress.getCategories() });
 
   if (isError) {
     return <div>Error</div>;
   }
 
-  if (isLoading) {
+  if (isPending) {
     return <div>loading...</div>;
-  }
-
-  if (data === null) {
-    return <div>Error</div>;
   }
 
   return (

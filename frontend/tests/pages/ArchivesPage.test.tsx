@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import ArchivesPage from '../../src/pages/ArchivesPage';
 import Simpress from '../../src/api/Simpress';
 import { testEntryData } from '../fixtures/testEntryData';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 import type { RenderResult } from '@testing-library/react';
 
 vi.mock('../../src/api/Simpress');
@@ -10,11 +11,13 @@ const SimpressMock = vi.mocked(Simpress);
 
 const renderArchives = (): RenderResult => {
   return render(
-    <MemoryRouter initialEntries={['/archives/1234/01/1']}>
-      <Routes>
-        <Route path="/archives/:year/:month/:page" element={<ArchivesPage />} />
-      </Routes>
-    </MemoryRouter>
+    <QueryWrapper>
+      <MemoryRouter initialEntries={['/archives/1234/01/1']}>
+        <Routes>
+          <Route path="/archives/:year/:month/:page" element={<ArchivesPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryWrapper>
   );
 };
 
@@ -42,9 +45,11 @@ describe('ArchivesPage', () => {
 
   it('shows Not Found if null', async () => {
     render(
-      <MemoryRouter>
-        <ArchivesPage />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <ArchivesPage />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(await screen.findByText('Not Found')).toBeInTheDocument();
