@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import CategoryPage from '../../src/pages/CategoryPage';
 import Simpress from '../../src/api/Simpress';
 import { testEntryData } from '../fixtures/testEntryData';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 import type { RenderResult } from '@testing-library/react';
 
 vi.mock('../../src/api/Simpress');
@@ -10,11 +11,13 @@ const SimpressMock = vi.mocked(Simpress);
 
 const renderCategoryEntryListPage = (): RenderResult => {
   return render(
-    <MemoryRouter initialEntries={['/archives/categories/test/1']}>
-      <Routes>
-        <Route path="/archives/categories/:category/:page" element={<CategoryPage />} />
-      </Routes>
-    </MemoryRouter>
+    <QueryWrapper>
+      <MemoryRouter initialEntries={['/archives/categories/test/1']}>
+        <Routes>
+          <Route path="/archives/categories/:category/:page" element={<CategoryPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryWrapper>
   );
 };
 
@@ -41,9 +44,11 @@ describe('CategoryPage', () => {
 
   it('shows Not Found if null', async () => {
     render(
-      <MemoryRouter>
-        <CategoryPage />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <CategoryPage />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(await screen.findByText('Not Found')).toBeInTheDocument();

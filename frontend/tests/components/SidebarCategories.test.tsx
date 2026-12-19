@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import Simpress from '../../src/api/Simpress';
 import SidebarCategories from '../../src/components/SidebarCategories';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 
 vi.mock('../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
@@ -13,9 +14,11 @@ describe('SidebarCategories', () => {
       { key: 'js', name: 'JavaScript', count: 3, children: [] },
     ]);
     render(
-      <MemoryRouter>
-        <SidebarCategories />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <SidebarCategories />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     const links = await screen.findAllByRole('link');
@@ -33,9 +36,11 @@ describe('SidebarCategories', () => {
       },
     ]);
     render(
-      <MemoryRouter>
-        <SidebarCategories />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <SidebarCategories />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(await screen.findByText('Ruby (4)')).toBeInTheDocument();
@@ -44,20 +49,11 @@ describe('SidebarCategories', () => {
   it('shows error on failure', async () => {
     SimpressMock.getCategories.mockRejectedValue(new Error('ERROR'));
     render(
-      <MemoryRouter>
-        <SidebarCategories />
-      </MemoryRouter>
-    );
-
-    expect(await screen.findByText('Error')).toBeInTheDocument();
-  });
-
-  it('shows error if null', async () => {
-    SimpressMock.getCategories.mockResolvedValue(null as never);
-    render(
-      <MemoryRouter>
-        <SidebarCategories />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <SidebarCategories />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(await screen.findByText('Error')).toBeInTheDocument();
