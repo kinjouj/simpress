@@ -9,6 +9,7 @@ import checkFile from "eslint-plugin-check-file";
 import importPlugin from "eslint-plugin-import";
 import perfectionist from "eslint-plugin-perfectionist";
 import vitest from "@vitest/eslint-plugin";
+import pluginQuery from "@tanstack/eslint-plugin-query";
 
 export default defineConfig(
   { ignores: ["**/*.js"] },
@@ -18,6 +19,7 @@ export default defineConfig(
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
   reactHooks.configs.flat.recommended,
+  ...pluginQuery.configs["flat/recommended"],
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
