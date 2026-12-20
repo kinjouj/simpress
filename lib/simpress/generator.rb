@@ -4,7 +4,6 @@ require "simpress/config"
 require "simpress/generator/pipeline"
 require "simpress/parser"
 require "simpress/plugin"
-require "simpress/entry"
 require "simpress/taxonomy"
 require "simpress/theme"
 

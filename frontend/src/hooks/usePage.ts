@@ -1,8 +1,5 @@
 import { useParams } from 'react-router';
+import { z } from 'zod';
 
-export const usePage = (): number => {
-  const { page = '1' } = useParams();
-  const parsed = parseInt(page, 10);
-
-  return Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
-};
+const pageSchema = z.coerce.number().int().min(1).catch(1);
+export const usePage = (): number => pageSchema.parse(useParams().page);

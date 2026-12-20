@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import Simpress from '../../../src/api/Simpress';
 import Layout from '../../../src/components/layout/Layout';
 import { testEntryData } from '../../fixtures/testEntryData';
+import { QueryWrapper } from '../../helpers/QueryWrapper';
 
 vi.mock('../../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
@@ -11,13 +12,15 @@ describe('Layout', () => {
   it('shows layout and recent entries', async () => {
     SimpressMock.getRecentEntries.mockResolvedValueOnce([testEntryData]);
     render(
-      <MemoryRouter initialEntries={['/']}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<div>page content</div>} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<div>page content</div>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(screen.getByText('page content')).toBeInTheDocument();

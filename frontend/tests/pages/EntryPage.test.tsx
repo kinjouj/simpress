@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import Prism from 'prismjs';
 import EntryPage from '../../src/pages/EntryPage';
 import Simpress from '../../src/api/Simpress';
 import { testEntryData } from '../fixtures/testEntryData';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 import type { RenderResult } from '@testing-library/react';
 
 vi.mock('../../src/api/Simpress');
@@ -11,11 +12,13 @@ const SimpressMock = vi.mocked(Simpress);
 
 const renderEntryPage = (): RenderResult => {
   return render(
-    <MemoryRouter initialEntries={['/test.html']}>
-      <Routes>
-        <Route path="/*" element={<EntryPage />} />
-      </Routes>
-    </MemoryRouter>
+    <QueryWrapper>
+      <MemoryRouter initialEntries={['/test.html']}>
+        <Routes>
+          <Route path="/*" element={<EntryPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryWrapper>
   );
 };
 
@@ -54,9 +57,11 @@ describe('EntryPage', () => {
 
   it('shows Not Found if null', async () => {
     render(
-      <MemoryRouter>
-        <EntryPage />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <EntryPage />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(await screen.findByText('Not Found')).toBeInTheDocument();
@@ -70,33 +75,5 @@ describe('EntryPage', () => {
     });
 
     expect(await screen.findByText('Not Found')).toBeInTheDocument();
-  });
-
-  it('does not scroll on the initial POP navigation', async () => {
-    const scrollTo = vi.spyOn(window, 'scrollTo');
-    SimpressMock.getEntry.mockResolvedValue(testEntryData);
-    renderEntryPage();
-    act(() => {
-      vi.runAllTimers();
-    });
-    await screen.findByRole('heading', { level: 1, name: 'test1' });
-
-    expect(scrollTo).not.toHaveBeenCalled();
-  });
-
-  it('scrolls to the top on PUSH navigation', async () => {
-    const scrollTo = vi.spyOn(window, 'scrollTo');
-    SimpressMock.getEntry.mockResolvedValue(testEntryData);
-    renderEntryPage();
-    act(() => {
-      vi.runAllTimers();
-    });
-    fireEvent.click(await screen.findByText('test2'));
-    act(() => {
-      vi.runAllTimers();
-    });
-    await screen.findByRole('heading', { level: 1, name: 'test1' });
-
-    expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });

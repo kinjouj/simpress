@@ -11,6 +11,12 @@ module Simpress
           hard_wrap: true
         }.freeze
 
+        CELL_ATTRIBUTES = {
+          left: ' class="nowrap"',
+          center: ' style="text-align: center"',
+          right: ' style="text-align: right"'
+        }.freeze
+
         attr_reader :primary_image, :toc
 
         def initialize(options = RENDERER_OPTIONS)
@@ -44,6 +50,10 @@ module Simpress
         def image(path, title, alt)
           @primary_image ||= path
           %(<img src="#{path}" alt="#{alt}" title="#{title}" />)
+        end
+
+        def table_cell(content, alignment)
+          "<td#{CELL_ATTRIBUTES[alignment]}>#{content}</td>\n"
         end
       end
     end

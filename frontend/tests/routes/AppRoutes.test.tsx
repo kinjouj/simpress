@@ -3,15 +3,18 @@ import { MemoryRouter } from 'react-router';
 import Simpress from '../../src/api/Simpress';
 import AppRoutes from '../../src/routes/AppRoutes';
 import { testEntryData } from '../fixtures/testEntryData';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 
 vi.mock('../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
 
 const renderRoutes = (path: string): void => {
   render(
-    <MemoryRouter initialEntries={[path]}>
-      <AppRoutes />
-    </MemoryRouter>
+    <QueryWrapper>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </QueryWrapper>
   );
   act(() => {
     vi.runAllTimers();

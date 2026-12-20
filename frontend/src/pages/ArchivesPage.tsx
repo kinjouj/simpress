@@ -1,20 +1,24 @@
-import { useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import Simpress from '../api/Simpress';
 import { EntryList, NotFound, Paginator } from '../components';
 import { usePage, useYearOfMonth } from '../hooks';
 
 const ArchivesEntryList = ({ year, month }: { year: number, month: number }): React.JSX.Element => {
   const page = usePage();
-  const fetcher = useCallback(async () => {
-    await new Promise((r) => setTimeout(r, 3000));
-    return Simpress.getEntriesByArchive(year, month, page);
-  }, [year, month, page]);
+  const { data, isError } = useQuery({
+    queryKey: ['archives', year, month, page],
+    queryFn: async () => {
+      await new Promise((r) => setTimeout(r, 3000));
+      return Simpress.getEntriesByArchive(year, month, page);
+    },
+  });
 
   return (
     <EntryList
       page={page}
-      fetcher={fetcher}
-      paginator={<Paginator basePath={`/archives/${year}/${String(month).padStart(2, '0')}`} />}
+      data={data}
+      isError={isError}
+      paginator={<Paginator prefix={`/archives/${year}/${String(month).padStart(2, '0')}`} />}
     />
   );
 };

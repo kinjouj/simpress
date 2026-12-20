@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect } from 'react';
-import { NavigationType, useLocation, useNavigationType } from 'react-router';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
 import Prism from 'prismjs';
 import Simpress from '../api/Simpress';
 import EntryPageSkeleton from '../components/EntryPageSkeleton';
 import { AdjacentEntries, CreatedAt, NotFound, EntryCategories, RelatedEntries, TableOfContents } from '../components';
-import { useFetchData, usePermalink } from '../hooks';
+import { usePermalink, useScrollToTop } from '../hooks';
 
 import 'prismjs/themes/prism-tomorrow.css';
 import 'prismjs/plugins/autoloader/prism-autoloader';
@@ -13,33 +14,20 @@ import 'prismjs/plugins/line-numbers/prism-line-numbers.css';
 
 Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/'; // eslint-disable-line @typescript-eslint/no-unsafe-member-access
 
-const EntryPage = (): React.JSX.Element => {
+const EntryContent = ({ permalink }: { permalink: string }): React.JSX.Element => {
   const location = useLocation();
-  const navigationType = useNavigationType();
-  const permalink = usePermalink();
+  const { data: entry, isError } = useQuery({
+    queryKey: ['entry', permalink],
+    queryFn: async () => {
+      await new Promise((r) => setTimeout(r, 3000));
+      return Simpress.getEntry(permalink);
+    },
+  });
 
-  const fetcher = useCallback(async () => {
-    if (permalink === null) {
-      throw new Error('permalink is null');
-    }
-
-    await new Promise((r) => setTimeout(r, 3000));
-
-    return Simpress.getEntry(permalink);
-  }, [permalink]);
-
-  const { data: entry, isError } = useFetchData(fetcher);
-
-  useLayoutEffect(() => {
-    if (entry === null || navigationType === NavigationType.Pop) {
-      return;
-    }
-
-    window.scrollTo(0, 0);
-  }, [entry, navigationType]);
+  useScrollToTop(entry !== undefined);
 
   useEffect(() => {
-    if (entry === null) {
+    if (entry === undefined) {
       return;
     }
 
@@ -52,7 +40,7 @@ const EntryPage = (): React.JSX.Element => {
     return <NotFound />;
   }
 
-  if (entry === null) {
+  if (entry === undefined) {
     return <EntryPageSkeleton />;
   }
 
@@ -73,6 +61,16 @@ const EntryPage = (): React.JSX.Element => {
       </div>
     </article>
   );
+};
+
+const EntryPage = (): React.JSX.Element => {
+  const permalink = usePermalink();
+
+  if (permalink === null) {
+    return <NotFound />;
+  }
+
+  return <EntryContent permalink={permalink} />;
 };
 
 export default EntryPage;

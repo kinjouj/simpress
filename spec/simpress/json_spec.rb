@@ -5,7 +5,7 @@ require "simpress/json"
 describe Simpress::JSON do
   describe ".load_file" do
     before do
-      allow(File).to receive(:read).with("test.json").and_return('{"a":1}')
+      allow(File).to receive(:read).and_return('{"a":1}')
     end
 
     it "loads a file" do

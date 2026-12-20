@@ -7,7 +7,7 @@ const renderWithContext = (value: { page: number, totalPages: number }): RenderR
   return render(
     <MemoryRouter>
       <PaginateProvider value={value}>
-        <Paginator basePath="/page" />
+        <Paginator prefix="/page" />
       </PaginateProvider>
     </MemoryRouter>
   );

@@ -1,20 +1,24 @@
-import { useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import Simpress from '../api/Simpress';
 import { EntryList, NotFound, Paginator } from '../components';
 import { useCategory, usePage } from '../hooks';
 
 const CategoryEntryList = ({ category }: { category: string }): React.JSX.Element => {
   const page = usePage();
-  const fetcher = useCallback(async () => {
-    await new Promise((r) => setTimeout(r, 3000));
-    return Simpress.getEntriesByCategory(category, page);
-  }, [category, page]);
+  const { data, isError } = useQuery({
+    queryKey: ['categories', category, page],
+    queryFn: async () => {
+      await new Promise((r) => setTimeout(r, 3000));
+      return Simpress.getEntriesByCategory(category, page);
+    },
+  });
 
   return (
     <EntryList
       page={page}
-      fetcher={fetcher}
-      paginator={<Paginator basePath={`/archives/categories/${category}`} />}
+      data={data}
+      isError={isError}
+      paginator={<Paginator prefix={`/archives/categories/${category}`} />}
     />
   );
 };
