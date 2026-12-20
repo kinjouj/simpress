@@ -7,6 +7,7 @@
     ".dockerignore",
     ".rspec",
     ".npmrc",
+    ".ruby-lsp",
     ".simplecov",
     "similarity.cache",
     "stackprof.dump",

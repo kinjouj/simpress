@@ -118,6 +118,34 @@ describe Simpress::Parser::Markdown::Renderer do
     end
   end
 
+  describe "#table_cell" do
+    it "returns a td" do
+      result = renderer.table_cell("1", nil)
+      expect(result).to eq "<td>1</td>\n"
+    end
+
+    context "when alignment is left" do
+      it "returns a nowrap td" do
+        result = renderer.table_cell("1", :left)
+        expect(result).to eq %(<td class="nowrap">1</td>\n)
+      end
+    end
+
+    context "when alignment is center" do
+      it "returns a td with text-align" do
+        result = renderer.table_cell("1", :center)
+        expect(result).to eq %(<td style="text-align: center">1</td>\n)
+      end
+    end
+
+    context "when alignment is right" do
+      it "returns a td with text-align" do
+        result = renderer.table_cell("1", :right)
+        expect(result).to eq %(<td style="text-align: right">1</td>\n)
+      end
+    end
+  end
+
   describe "#block_code" do
     it "returns an escaped code block" do
       result = renderer.block_code('puts "Hello" < & >', "ruby")
