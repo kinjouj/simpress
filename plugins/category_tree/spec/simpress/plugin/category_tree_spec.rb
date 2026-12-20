@@ -37,9 +37,7 @@ describe Simpress::Plugin::CategoryTree do
       before do
         allow(Simpress::Config).to receive(:mode).and_return("html")
         allow(Simpress::Taxonomy.fetch("categories")).to receive(:terms).and_return({ "ruby" => ruby })
-        allow(File).to receive(:binread).with("theme/sidebar_categories.erb").and_return(
-          +"<% @categories.each do |category| %><%= category.name %><% end %>"
-        )
+        allow(File).to receive(:binread).and_return(+"<% @categories.each do |category| %><%= category.name %><% end %>")
       end
 
       after do

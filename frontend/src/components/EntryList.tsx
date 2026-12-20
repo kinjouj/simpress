@@ -1,35 +1,26 @@
-import { useLayoutEffect } from 'react';
-import { Link, NavigationType, useNavigationType } from 'react-router';
+import { Link } from 'react-router';
 import { Card } from 'react-bootstrap';
 import { PaginateProvider } from '../contexts/PaginateContext';
-import { useFetchData } from '../hooks';
+import { useScrollToTop } from '../hooks';
 import EntryListSkeleton from './EntryListSkeleton';
 import { CreatedAt, EntryCategories, NotFound } from './ui';
 import type { EntriesPageType } from '../types';
 
 type EntryListProps = {
   page: number
-  fetcher: () => Promise<EntriesPageType>
+  data?: EntriesPageType
+  isError: boolean
   paginator?: React.ReactNode
 };
 
-const EntryList = ({ page, fetcher, paginator }: EntryListProps): React.JSX.Element => {
-  const navigationType = useNavigationType();
-  const { data, isError } = useFetchData(fetcher);
-
-  useLayoutEffect(() => {
-    if (data === null || navigationType === NavigationType.Pop) {
-      return;
-    }
-
-    window.scrollTo(0, 0);
-  }, [data, navigationType]);
+const EntryList = ({ page, data, isError, paginator }: EntryListProps): React.JSX.Element => {
+  useScrollToTop(data !== undefined);
 
   if (isError) {
     return <NotFound />;
   }
 
-  if (data === null) {
+  if (data === undefined) {
     return <EntryListSkeleton />;
   }
 

@@ -6,6 +6,7 @@ Bundler.require(:default, :test)
 Dir[File.expand_path("../plugins/*/lib", __dir__)].each {|lib| $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib) }
 
 RSpec.configure do |config|
+  config.order = :random
   config.include FactoryBot::Syntax::Methods
   config.before(:suite) { FactoryBot.find_definitions }
   config.after { FactoryBot.rewind_sequences }

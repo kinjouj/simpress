@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import Simpress from '../../src/api/Simpress';
 import { RecentEntries } from '../../src/components';
 import { testEntryData } from '../fixtures/testEntryData';
+import { QueryWrapper } from '../helpers/QueryWrapper';
 
 vi.mock('../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
@@ -11,9 +12,11 @@ describe('RecentEntries', () => {
   it('shows recent entries', async () => {
     SimpressMock.getRecentEntries.mockResolvedValue([testEntryData]);
     render(
-      <MemoryRouter>
-        <RecentEntries />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <RecentEntries />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     const el = await screen.findAllByRole('listitem');
@@ -23,22 +26,13 @@ describe('RecentEntries', () => {
   it('shows error on failure', async () => {
     SimpressMock.getRecentEntries.mockRejectedValue(new Error('ERROR'));
     render(
-      <MemoryRouter>
-        <RecentEntries />
-      </MemoryRouter>
+      <QueryWrapper>
+        <MemoryRouter>
+          <RecentEntries />
+        </MemoryRouter>
+      </QueryWrapper>
     );
 
     expect(await screen.findByText('Error')).toBeInTheDocument();
-  });
-
-  it('shows Not Found if null', async () => {
-    SimpressMock.getRecentEntries.mockResolvedValue(null as never);
-    render(
-      <MemoryRouter>
-        <RecentEntries />
-      </MemoryRouter>
-    );
-
-    expect(await screen.findByText('Not Found')).toBeInTheDocument();
   });
 });

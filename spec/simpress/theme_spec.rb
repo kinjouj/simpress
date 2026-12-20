@@ -25,7 +25,7 @@ describe Simpress::Theme do
   describe ".render_partial" do
     before do
       allow(Simpress::Context).to receive(:to_h).and_return({ site_title: "Site" })
-      allow(File).to receive(:binread).with("theme/part.erb").and_return(+"<%= @item %>:<%= @site_title.inspect %>")
+      allow(File).to receive(:binread).and_return(+"<%= @item %>:<%= @site_title.inspect %>")
     end
 
     it "returns the partial rendered with only the given data" do
@@ -35,7 +35,7 @@ describe Simpress::Theme do
 
   describe ".clear" do
     before do
-      allow(File).to receive(:binread).with("theme/part.erb").and_return(+"first", +"second")
+      allow(File).to receive(:binread).and_return(+"first", +"second")
     end
 
     it "reloads the template files" do

@@ -1,27 +1,17 @@
-import { useCallback } from 'react';
 import { Link } from 'react-router';
 import { Stack } from 'react-bootstrap';
+import { useQuery } from '@tanstack/react-query';
 import Simpress from '../api/Simpress';
-import { useFetchData } from '../hooks';
-import { NotFound } from './ui';
 
 const RecentEntries = (): React.JSX.Element => {
-  const fetcher = useCallback(() => {
-    return Simpress.getRecentEntries();
-  }, []);
-
-  const { data, isLoading, isError } = useFetchData(fetcher);
+  const { data, isPending, isError } = useQuery({ queryKey: ['recent'], queryFn: () => Simpress.getRecentEntries() });
 
   if (isError) {
     return (<div>Error</div>);
   }
 
-  if (isLoading) {
+  if (isPending) {
     return (<div>loading...</div>);
-  }
-
-  if (data === null) {
-    return <NotFound />;
   }
 
   return (

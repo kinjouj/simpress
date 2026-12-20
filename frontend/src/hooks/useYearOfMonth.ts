@@ -1,13 +1,12 @@
 import { useParams } from 'react-router';
+import { z } from 'zod';
+
+const yearOfMonthSchema = z.object({
+  year: z.coerce.number().int(),
+  month: z.coerce.number().int().min(1).max(12),
+});
 
 export const useYearOfMonth = (): { year: number | null, month: number | null } => {
-  const { year, month } = useParams();
-  const parsedYear = parseInt(year ?? '', 10);
-  const parsedMonth = parseInt(month ?? '', 10);
-
-  if (Number.isNaN(parsedYear) || Number.isNaN(parsedMonth) || parsedMonth < 1 || parsedMonth > 12) {
-    return { year: null, month: null };
-  }
-
-  return { year: parsedYear, month: parsedMonth };
+  const result = yearOfMonthSchema.safeParse(useParams());
+  return result.success ? result.data : { year: null, month: null };
 };

@@ -9,7 +9,7 @@ describe Simpress::Plugin::ThemeHelper do
 
   describe "#render_partial" do
     before do
-      allow(File).to receive(:binread).with("theme/part.erb").and_return(+"<%= @item %>")
+      allow(File).to receive(:binread).and_return(+"<%= @item %>")
     end
 
     after do

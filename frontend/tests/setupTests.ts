@@ -1,3 +1,3 @@
 import '@testing-library/jest-dom/vitest';
 
-beforeEach(() => vi.spyOn(window, 'scrollTo').mockImplementation(() => {}));
+beforeEach(() => void vi.spyOn(window, 'scrollTo').mockImplementation(() => {}));

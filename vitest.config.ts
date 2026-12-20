@@ -10,8 +10,16 @@ export default defineConfig({
     globals: true,
     pool: 'vmThreads',
     environment: 'happy-dom',
+    environmentOptions: {
+      happyDOM: {
+        settings: {
+          handleDisabledFileLoadingAsSuccess: true,
+        },
+      },
+    },
     css: false,
     setupFiles: ['tests/setupTests.ts'],
+    sequence: { shuffle: true },
     mockReset: true,
     restoreMocks: true,
     unstubGlobals: true,
@@ -19,6 +27,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: 'coverage',
+      include: ['src/**/*.{ts,tsx}'],
     },
   },
 });
