@@ -30,7 +30,8 @@ module Simpress
     end
 
     def to_h(options = {})
-      [ALLOWED_JSON_KEYS & options.fetch(:keys, []), ALLOWED_JSON_KEYS].find(&:any?).to_h {|key| [key, public_send(key)] }
+      keys = [ALLOWED_JSON_KEYS & options.fetch(:keys, []), ALLOWED_JSON_KEYS].find(&:any?)
+      keys.each_with_object({}) {|key, hash| hash[key] = public_send(key) } # rubocop:disable Style/ReduceToHash
     end
 
     def to_link

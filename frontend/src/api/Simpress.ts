@@ -27,6 +27,10 @@ export default class Simpress {
   }
 
   private static async getData<T>(path: string): Promise<T> {
+    if (new URL(path, window.location.origin).origin !== window.location.origin) {
+      throw new Error('ERROR');
+    }
+
     const res = await fetch(path);
 
     if (!res.ok) {

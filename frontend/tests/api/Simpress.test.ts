@@ -77,4 +77,9 @@ describe('Simpress', () => {
 
     await expect(Simpress.getEntry('/test')).rejects.toThrow('ERROR');
   });
+
+  it('rejects a protocol-relative path', async () => {
+    await expect(Simpress.getEntry('//attacker.example/x.json')).rejects.toThrow('ERROR');
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
 });

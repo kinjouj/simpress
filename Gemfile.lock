@@ -1,3 +1,9 @@
+GIT
+  remote: https://github.com/kinjouj/markix.git
+  revision: 8f9e1eb263a0d75d8b8d91221091feb2ecb394a7
+  specs:
+    markix (0.1.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -197,6 +203,7 @@ DEPENDENCIES
   benchmark (~> 0.5)
   erubi (~> 1.13)
   factory_bot (~> 6.6)
+  markix!
   msgpack (~> 1.7)
   natto (~> 1.2)
   oj (~> 3.17)
@@ -254,6 +261,7 @@ CHECKSUMS
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  markix (0.1.0)
   minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
   msgpack (1.8.8) sha256=c7eab4ba08d2b272bf1d8bf1c2f9342b90d8e7a230efd2bf66389052f123320e
   natto (1.2.0) sha256=07bee10b7b305b34e87eb3b6cd23aa42140816b7088acc5e55b1fbbc35c010c3
@@ -318,4 +326,4 @@ RUBY VERSION
   ruby 3.3.14
 
 BUNDLED WITH
-  4.1.2
+  4.1.3
