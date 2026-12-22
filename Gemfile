@@ -6,7 +6,6 @@ ruby ">= 3.2"
 
 gem "benchmark", "~> 0.5"
 gem "erubi", "~> 1.13"
-gem "markix", github: "kinjouj/markix"
 gem "oj", "~> 3.17"
 gem "ox", "~> 2.14"
 gem "redcarpet", "~> 3.6"
