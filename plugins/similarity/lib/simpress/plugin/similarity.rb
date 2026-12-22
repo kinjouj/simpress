@@ -33,6 +33,7 @@ module Simpress
         TF_SCALE = K1 + 1.0
         MAX_DF_RATIO = 0.3
         MIN_DF_LIMIT = 10
+        MAX_DF_CAP = 100
 
         attr_reader :keywords
 
@@ -67,25 +68,23 @@ module Simpress
             end
           end
 
-          vector.select! {|_, v| v >= 2 }
           vector
         end
 
         def build_idf_and_inverted_index(norm)
           df = Hash.new(0)
-          index = Hash.new {|h, k| h[k] = {} }
+          @vectors.each {|v| v.each_key {|word| df[word] += 1 } }
 
+          max_df = [@size * MAX_DF_RATIO, MIN_DF_LIMIT].max.clamp(..MAX_DF_CAP)
+          index = Hash.new {|h, k| h[k] = {} }
           @vectors.each_with_index do |v, i|
             ni = norm[i]
             v.each do |word, weight|
-              df[word] += 1
-              term_score = (weight * TF_SCALE) / (weight + ni)
-              index[word][i] = term_score
+              next if df[word] > max_df
+
+              index[word][i] = (weight * TF_SCALE) / (weight + ni)
             end
           end
-
-          max_df = [@size * MAX_DF_RATIO, MIN_DF_LIMIT].max
-          index.delete_if {|word, _| df[word] > max_df }
 
           idf = Hash.new(0.0)
           df.each {|word, count| idf[word] = Math.log(((@size - count + 0.5) / (count + 0.5)) + 1.0) }
@@ -94,7 +93,10 @@ module Simpress
 
         def extract_keywords(entry)
           key = XXhash.xxh64("#{entry.title}\0#{entry.markdown}").to_s
-          Cache.load(key) { self.class.natto.parse("#{entry.title} #{entry.markdown}").scan(NATTO_REGEX).map!(&:first).tally }
+          Cache.load(key) do
+            nouns = self.class.natto.parse("#{entry.title} #{entry.markdown}").scan(NATTO_REGEX).map!(&:first)
+            nouns.tally.keep_if {|_, count| count >= 2 }
+          end
         end
 
         def scores_for(i)
@@ -116,7 +118,7 @@ module Simpress
             end
           end
 
-          top = @touched.first(touched_count).max_by(LIMIT) {|j| @accumulator[j] }
+          top = (0...touched_count).max_by(LIMIT) {|k| @accumulator[@touched[k]] }.map! {|k| @touched[k] }
           touched_count.times {|k| @accumulator[@touched[k]] = 0.0 }
           top
         end

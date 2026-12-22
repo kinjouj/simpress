@@ -52,8 +52,9 @@ module Simpress
           %(<img src="#{path}" alt="#{alt}" title="#{title}" />)
         end
 
-        def table_cell(content, alignment)
-          "<td#{CELL_ATTRIBUTES[alignment]}>#{content}</td>\n"
+        def table_cell(content, alignment, header)
+          tag = header ? "th" : "td"
+          "<#{tag}#{CELL_ATTRIBUTES[alignment]}>#{content}</#{tag}>\n"
         end
       end
     end
