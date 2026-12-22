@@ -30,10 +30,9 @@ module Simpress
 
       def to_h(options = {})
         keys = [ALLOWED_JSON_KEYS & options.fetch(:keys, []), DEFAULT_JSON_KEYS].find(&:any?)
-        keys.to_h do |key|
+        keys.each_with_object({}) do |key, hash|
           value = public_send(key)
-          value = value.map {|v| v.to_h(options) } if key == :children
-          [key, value]
+          hash[key] = key == :children ? value.map {|v| v.to_h(options) } : value
         end
       end
     end
