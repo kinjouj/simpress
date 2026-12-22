@@ -32,7 +32,7 @@ module Simpress
       class Filter
         extend Simpress::Parser::Markdown::Filter
 
-        LINK_REGEX = %r{^@\[\]\((/[^)\s"]*)\)$}
+        LINK_REGEX = %r{^@\[\]\((/[^)\s"]*)\)[^\S\n]*$}
 
         def self.preprocess(markdown)
           markdown.gsub(LINK_REGEX, %(<!--link-card:\\1-->))
