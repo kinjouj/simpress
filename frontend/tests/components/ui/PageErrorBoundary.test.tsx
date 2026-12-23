@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react';
-import ErrorBoundary from '../../../src/components/ui/ErrorBoundary';
+import PageErrorBoundary from '../../../src/components/ui/PageErrorBoundary';
 
 const Thrower = (): React.JSX.Element => {
   throw new Error('ERROR');
 };
 
-describe('ErrorBoundary', () => {
+describe('PageErrorBoundary', () => {
   it('shows the children', () => {
     render(
-      <ErrorBoundary>
+      <PageErrorBoundary>
         <div>content</div>
-      </ErrorBoundary>
+      </PageErrorBoundary>
     );
 
     expect(screen.getByText('content')).toBeInTheDocument();
@@ -19,9 +19,9 @@ describe('ErrorBoundary', () => {
   it('shows Not Found on error', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     render(
-      <ErrorBoundary>
+      <PageErrorBoundary>
         <Thrower />
-      </ErrorBoundary>
+      </PageErrorBoundary>
     );
 
     expect(screen.getByText('Not Found')).toBeInTheDocument();

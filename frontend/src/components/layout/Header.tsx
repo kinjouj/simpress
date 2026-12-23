@@ -33,7 +33,7 @@ const Header = (): React.JSX.Element => {
                     <Form action="https://www.google.com/search" method="GET" onSubmit={handleClose}>
                       <InputGroup>
                         <input type="hidden" name="hl" value="ja" />
-                        <input type="hidden" name="sitesearch" value="kinjouj.github.io" />
+                        <input type="hidden" name="sitesearch" value="example.com" />
                         <Form.Control type="search" name="q" placeholder="Search" className="rounded-2 py-4" autoFocus />
                       </InputGroup>
                     </Form>
