@@ -9,6 +9,7 @@ describe Simpress::Generator::Pipeline do
   end
 
   before do
+    allow(Simpress::Config).to receive(:paginate).and_return(10)
     allow(Simpress::Taxonomy).to receive(:taxonomies).and_return([taxonomy])
     allow(Simpress::Generator::Pipeline::Permalink).to receive(:generate)
     allow(Simpress::Generator::Pipeline::Archive::EntryIndex).to receive(:generate)
