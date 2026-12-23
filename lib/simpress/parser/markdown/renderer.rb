@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "cgi"
+require "simpress/logger"
 require "simpress/parser/markdown/filter"
 
 module Simpress
@@ -11,15 +12,10 @@ module Simpress
           hard_wrap: true
         }.freeze
 
-        CELL_ATTRIBUTES = {
-          left: ' class="nowrap"',
-          center: ' style="text-align: center"',
-          right: ' style="text-align: right"'
-        }.freeze
-
         attr_reader :primary_image, :toc
 
         def initialize(options = RENDERER_OPTIONS)
+          Extension.register_extensions.each {|mod| extend(mod) }
           super
           @primary_image = nil
           @toc = []
@@ -52,9 +48,16 @@ module Simpress
           %(<img src="#{path}" alt="#{alt}" title="#{title}" />)
         end
 
-        def table_cell(content, alignment, header)
-          tag = header ? "th" : "td"
-          "<#{tag}#{CELL_ATTRIBUTES[alignment]}>#{content}</#{tag}>\n"
+        module Extension
+          class << self
+            def register_extensions
+              @register_extensions ||= Set.new
+            end
+
+            def clear
+              register_extensions.clear
+            end
+          end
         end
       end
     end

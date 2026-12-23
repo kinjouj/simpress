@@ -4,6 +4,7 @@ require "simpress/config"
 require "simpress/context"
 require "simpress/logger"
 require "simpress/parser/markdown/filter"
+require "simpress/parser/markdown/renderer"
 
 module Simpress
   module Plugin
@@ -46,6 +47,8 @@ module Simpress
             register_plugins << klass
           when Simpress::Parser::Markdown::Filter
             Simpress::Parser::Markdown::Filter.register_filters << klass
+          when Simpress::Parser::Markdown::Renderer::Extension
+            Simpress::Parser::Markdown::Renderer::Extension.register_extensions << klass
           else
             next
           end
@@ -60,6 +63,7 @@ module Simpress
 
       def clear
         Simpress::Parser::Markdown::Filter.clear
+        Simpress::Parser::Markdown::Renderer::Extension.clear
         @loader&.unload
         @register_plugins&.clear
         @loader = nil

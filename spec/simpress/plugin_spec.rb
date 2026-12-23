@@ -104,6 +104,13 @@ describe Simpress::Plugin do
       end
     end
 
+    context "when a renderer extension" do
+      it "registers the renderer extension" do
+        klass = Module.new { extend Simpress::Parser::Markdown::Renderer::Extension }
+        expect { described_class.register(klass) }.to change { Simpress::Parser::Markdown::Renderer::Extension.register_extensions.to_a }.to([klass])
+      end
+    end
+
     context "when plugin contains a filter" do
       it "registers plugin and filter" do
         filter = Class.new { extend Simpress::Parser::Markdown::Filter }
@@ -135,6 +142,13 @@ describe Simpress::Plugin do
       Simpress::Parser::Markdown::Filter.register_filters << filter_class
 
       expect { described_class.clear }.to change { Simpress::Parser::Markdown::Filter.register_filters.to_a }.from([filter_class]).to([])
+    end
+
+    it "also clears the renderer extensions" do
+      extension = Module.new
+      Simpress::Parser::Markdown::Renderer::Extension.register_extensions << extension
+
+      expect { described_class.clear }.to change { Simpress::Parser::Markdown::Renderer::Extension.register_extensions.to_a }.from([extension]).to([])
     end
   end
 

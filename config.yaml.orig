@@ -4,5 +4,6 @@ default:
   host: http://example.com
   paginate: 10
   plugins:
+    - custom_renderer
     - theme_helper
     - inline_alert_filter

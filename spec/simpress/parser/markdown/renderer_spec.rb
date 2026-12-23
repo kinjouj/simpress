@@ -11,6 +11,29 @@ describe Simpress::Parser::Markdown::Renderer do
     it "initializes empty" do
       expect(renderer).to have_attributes(primary_image: nil, toc: [])
     end
+
+    context "when an extension is registered" do
+      let(:extension) do
+        Module.new do
+          def table_cell(content, _alignment, _header)
+            "<x>#{content}</x>"
+          end
+        end
+      end
+
+      before do
+        Simpress::Parser::Markdown::Renderer::Extension.clear
+        Simpress::Parser::Markdown::Renderer::Extension.register_extensions << extension
+      end
+
+      after do
+        Simpress::Parser::Markdown::Renderer::Extension.clear
+      end
+
+      it "extends the renderer with the extension" do
+        expect(renderer.table_cell("1", nil, false)).to eq "<x>1</x>"
+      end
+    end
   end
 
   describe "#preprocess" do
@@ -118,41 +141,6 @@ describe Simpress::Parser::Markdown::Renderer do
     end
   end
 
-  describe "#table_cell" do
-    it "returns a td" do
-      result = renderer.table_cell("1", nil, false)
-      expect(result).to eq "<td>1</td>\n"
-    end
-
-    context "when the cell is a header" do
-      it "returns a th" do
-        result = renderer.table_cell("1", nil, true)
-        expect(result).to eq "<th>1</th>\n"
-      end
-    end
-
-    context "when alignment is left" do
-      it "returns a nowrap td" do
-        result = renderer.table_cell("1", :left, false)
-        expect(result).to eq %(<td class="nowrap">1</td>\n)
-      end
-    end
-
-    context "when alignment is center" do
-      it "returns a td with text-align" do
-        result = renderer.table_cell("1", :center, false)
-        expect(result).to eq %(<td style="text-align: center">1</td>\n)
-      end
-    end
-
-    context "when alignment is right" do
-      it "returns a td with text-align" do
-        result = renderer.table_cell("1", :right, false)
-        expect(result).to eq %(<td style="text-align: right">1</td>\n)
-      end
-    end
-  end
-
   describe "#block_code" do
     it "returns an escaped code block" do
       result = renderer.block_code('puts "Hello" < & >', "ruby")
@@ -163,6 +151,20 @@ describe Simpress::Parser::Markdown::Renderer do
       it "falls back to text" do
         result = renderer.block_code("code", nil)
         expect(result).to include('class="language-text"')
+      end
+    end
+  end
+
+  describe Simpress::Parser::Markdown::Renderer::Extension do
+    after do
+      described_class.clear
+    end
+
+    describe ".clear" do
+      it "clears the extensions" do
+        described_class.register_extensions << Module.new
+
+        expect { described_class.clear }.to change { described_class.register_extensions.empty? }.from(false).to(true)
       end
     end
   end
