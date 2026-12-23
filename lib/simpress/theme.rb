@@ -22,17 +22,9 @@ module Simpress
 
       private
 
-      def tilt_caches
-        @tilt_caches ||= {}
-      end
-
-      def create_tilt(template)
-        filename = "#{Simpress::Config.theme_dir}/#{template}.erb"
-        tilt_caches[filename] ||= Tilt::ErubiTemplate.new(filename, escape: true, default_encoding: "UTF-8")
-      end
-
       def render_internal(template, scope)
-        tilt = create_tilt(template)
+        filename = "#{Simpress::Config.theme_dir}/#{template}.erb"
+        tilt = (@tilt_caches ||= {})[filename] ||= Tilt::ErubiTemplate.new(filename, escape: true, default_encoding: "UTF-8")
         tilt.render(scope)
       end
     end
