@@ -7,14 +7,8 @@ interface EntryCategoriesProps extends StackProps {
 }
 
 const EntryCategories = ({ taxonomies, ...rest }: EntryCategoriesProps): React.JSX.Element => {
-  const props: StackProps = {
-    direction: 'horizontal',
-    gap: 3,
-    ...rest,
-  };
-
   return (
-    <Stack {...props}>
+    <Stack direction="horizontal" gap={3} {...rest}>
       {Object.entries(taxonomies).map(([taxonomy, terms]) => {
         return terms.map((term) => (
           <div key={term.key}>

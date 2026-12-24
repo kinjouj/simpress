@@ -46,7 +46,7 @@ module Simpress
           category_indexes = Simpress::JSON.load_file(INDEX_FILE)
           order = category_indexes.delete(ORDER_KEY)
           categories = nested.except(*attach_children(nested, category_indexes)).values
-          order ? sort_categories(categories, order) : categories
+          order ? sort_categories(categories, order.each_with_index.to_h) : categories
         end
 
         def attach_children(nested, category_indexes)
@@ -60,10 +60,9 @@ module Simpress
           end
         end
 
-        def sort_categories(categories, order)
-          priority = order.each_with_index.to_h
-          sorted = categories.sort_by.with_index {|term, i| [priority[term.key] || order.size, i] }
-          sorted.each {|term| term.children.replace(sort_categories(term.children, order)) }
+        def sort_categories(categories, priority)
+          sorted = categories.sort_by.with_index {|term, i| [priority[term.key] || Float::INFINITY, i] }
+          sorted.each {|term| term.children.replace(sort_categories(term.children, priority)) }
         end
       end
     end
