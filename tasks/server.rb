@@ -11,7 +11,6 @@ class SimpressCLI < Thor
       page = File.join(@root, "404.html")
       raise unless File.file?(page)
 
-      res.status = 404
       res["Content-Type"] = "text/html"
       res.body = File.read(page)
     end

@@ -6,8 +6,6 @@ require "simpress/writer"
 module Simpress
   class Sitemap
     def self.build(hostname, &)
-      raise "block is required" unless block_given?
-
       sitemap = new(hostname)
       sitemap.instance_eval(&)
       sitemap.write

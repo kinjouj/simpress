@@ -59,12 +59,6 @@ describe Simpress::Generator::Pipeline::Base do
         [[3], have_attributes(page: 2, prefix: "blog")]
       )
     end
-
-    context "when no block is given" do
-      it "raises an error" do
-        expect { described_class.each_page([]) }.to raise_error("block is required")
-      end
-    end
   end
 
   describe ".path" do

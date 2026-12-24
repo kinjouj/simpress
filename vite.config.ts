@@ -14,13 +14,35 @@ export default defineConfig({
       },
     },
   ],
+  css: {
+    lightningcss: {
+      drafts: {
+        scrollNavigationControls: true,
+      },
+    },
+  },
   build: {
     outDir: '../public',
     emptyOutDir: false,
     copyPublicDir: false,
     rollupOptions: {
       output: {
-        entryFileNames: 'js/app-[hash].js',
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /node_modules[\\/]react/,
+            },
+            {
+              name: 'vendor',
+              test: /node_modules/,
+            },
+          ],
+        },
+        strictExecutionOrder: true,
+        hashCharacters: 'base36',
+        chunkFileNames: 'js/[hash:16].js',
+        entryFileNames: 'js/app-[hash:16].js',
         assetFileNames: (info): string => {
           return info.names.some((name) => name.endsWith('.css')) ? 'css/app-[hash][extname]' : 'assets/[name]-[hash][extname]';
         },

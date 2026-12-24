@@ -34,8 +34,6 @@ module Simpress
           # simplecov:enable
 
           def each_page(entries, prefix = nil)
-            raise "block is required" unless block_given?
-
             per_page = Simpress::Config.paginate
             maxpage = entries.size.ceildiv(per_page)
             entries.each_slice(per_page).with_index(1) do |slice, page|
