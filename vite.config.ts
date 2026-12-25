@@ -25,7 +25,7 @@ export default defineConfig({
     outDir: '../public',
     emptyOutDir: false,
     copyPublicDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [

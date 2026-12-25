@@ -21,7 +21,7 @@ module Simpress
 
       def initialize_copy(orig)
         super
-        @children = orig.children.map(&:dup)
+        @children = []
       end
 
       def count
