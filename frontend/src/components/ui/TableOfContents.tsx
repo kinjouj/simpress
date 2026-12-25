@@ -1,12 +1,11 @@
-import { useCallback } from 'react';
 import type { TocType } from '../../types';
 
-const TableOfContents = ({ toc }: { toc: TocType[] }): React.JSX.Element | null => {
-  const handleClick = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    document.getElementById(event.currentTarget.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-  }, []);
+const handleClick = (event: React.MouseEvent<HTMLAnchorElement>): void => {
+  event.preventDefault();
+  document.getElementById(event.currentTarget.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+};
 
+const TableOfContents = ({ toc }: { toc: TocType[] }): React.JSX.Element | null => {
   if (toc.length <= 1) {
     return null;
   }
