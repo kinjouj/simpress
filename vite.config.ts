@@ -25,17 +25,19 @@ export default defineConfig({
     outDir: '../public',
     emptyOutDir: false,
     copyPublicDir: false,
+    reportCompressedSize: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
             {
-              name: 'react',
-              test: /node_modules[\\/]react/,
-            },
-            {
               name: 'vendor',
               test: /node_modules/,
+            },
+            {
+              name: 'react',
+              test: /node_modules[\\/]react/,
+              priority: 1,
             },
           ],
         },

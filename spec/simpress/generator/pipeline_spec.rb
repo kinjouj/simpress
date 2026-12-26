@@ -41,6 +41,20 @@ describe Simpress::Generator::Pipeline do
       expect(Simpress::Generator::Pipeline::Archive::TaxonomyIndex).to have_received(:generate).with([taxonomy])
     end
 
+    context "when an entry isn't indexed" do
+      let(:unindexed_entry) do
+        build(:entry, index: false)
+      end
+
+      it "generates only its entry page" do
+        described_class.generate([unindexed_entry])
+
+        expect(Simpress::Generator::Pipeline::Permalink).to have_received(:generate).with(unindexed_entry)
+        expect(Simpress::Generator::Pipeline::Archive::EntryIndex).to have_received(:generate).with([])
+        expect(Simpress::Generator::Pipeline::Archive::MonthlyIndex).to have_received(:generate).with({})
+      end
+    end
+
     context "when paginate is 0" do
       before do
         allow(Simpress::Config).to receive(:paginate).and_return(0)

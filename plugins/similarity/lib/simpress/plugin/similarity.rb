@@ -31,7 +31,6 @@ module Simpress
         NATTO_REGEX = /^([[:alnum:]]{3,})\t名詞,(?:固有名詞|一般)/
         K1 = 1.2
         B = 0.75
-        TF_SCALE = K1 + 1.0
         MAX_DF_RATIO = 0.3
         MIN_DF_LIMIT = 10
         MAX_DF_CAP = 100
@@ -76,7 +75,7 @@ module Simpress
             v.each do |word, weight|
               next if df[word] > max_df
 
-              index[word][i] = (weight * TF_SCALE) / (weight + ni)
+              index[word][i] = weight / (weight + ni)
             end
           end
 

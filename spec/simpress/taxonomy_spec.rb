@@ -85,6 +85,16 @@ describe Simpress::Taxonomy do
     it "resets the cache" do
       expect { described_class.clear }.to(change { described_class.fetch("categories") })
     end
+
+    context "when nothing is cached" do
+      before do
+        described_class.instance_variable_set(:@cache, nil)
+      end
+
+      it "doesn't raise an error" do
+        expect { described_class.clear }.not_to raise_error
+      end
+    end
   end
 
   describe "#terms" do
