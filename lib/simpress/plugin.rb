@@ -4,6 +4,7 @@ require "simpress/config"
 require "simpress/context"
 require "simpress/logger"
 require "simpress/parser/markdown/filter"
+require "simpress/theme"
 
 module Simpress
   module Plugin
@@ -46,6 +47,8 @@ module Simpress
             register_plugins << klass
           when Simpress::Parser::Markdown::Filter
             Simpress::Parser::Markdown::Filter.register_filters << klass
+          when Simpress::Theme::Helper
+            Simpress::Theme::Helper.register_helper(klass)
           else
             next
           end
