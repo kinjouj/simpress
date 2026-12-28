@@ -1,6 +1,6 @@
 import { render, screen, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import Paginator from '../../../src/components/ui/Paginator';
+import Paginator from '../../../src/components/entry/Paginator';
 import { PaginateProvider } from '../../../src/contexts/PaginateContext';
 
 const renderWithContext = (value: { page: number, totalPages: number }): RenderResult => {

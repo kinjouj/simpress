@@ -2,9 +2,9 @@ import { Link } from 'react-router';
 import { Stack, type StackProps } from 'react-bootstrap';
 import type { TaxonomiesType } from '../../types';
 
-interface EntryCategoriesProps extends StackProps {
+type EntryCategoriesProps = StackProps & {
   taxonomies: TaxonomiesType
-}
+};
 
 const EntryCategories = ({ taxonomies, ...rest }: EntryCategoriesProps): React.JSX.Element => {
   return (

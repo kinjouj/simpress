@@ -1,10 +1,12 @@
 import { Link } from 'react-router';
 import { Card } from 'react-bootstrap';
-import { PaginateProvider } from '../contexts/PaginateContext';
-import { useScrollToTop } from '../hooks';
+import { PaginateProvider } from '../../contexts/PaginateContext';
+import { useScrollToTop } from '../../hooks';
+import { NotFound } from '../ui';
 import EntryListSkeleton from './EntryListSkeleton';
-import { CreatedAt, EntryCategories, NotFound } from './ui';
-import type { EntriesPageType } from '../types';
+import CreatedAt from './CreatedAt';
+import EntryCategories from './EntryCategories';
+import type { EntriesPageType } from '../../types';
 
 type EntryListProps = {
   page: number

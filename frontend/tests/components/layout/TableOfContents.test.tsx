@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import TableOfContents from '../../../src/components/ui/TableOfContents';
+import TableOfContents from '../../../src/components/layout/TableOfContents';
 import { testEntryData } from '../../fixtures/testEntryData';
 import type { TocType } from '../../../src/types';
 
@@ -18,6 +18,20 @@ describe('TableOfContents', () => {
     expect(screen.getByText('Table of Contents')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: testEntryData.toc[0].text })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: testEntryData.toc[1].text })).toBeInTheDocument();
+  });
+
+  it('has a button that shows the panel', () => {
+    render(<TableOfContents toc={testEntryData.toc} />);
+
+    expect(screen.getByRole('button', { name: 'Table of Contents' })).toHaveAttribute('popovertarget', 'toc-panel');
+  });
+
+  it('has a button that hides the panel', () => {
+    render(<TableOfContents toc={testEntryData.toc} />);
+
+    const button = screen.getByRole('button', { name: 'Close' });
+    expect(button).toHaveAttribute('popovertarget', 'toc-panel');
+    expect(button).toHaveAttribute('popovertargetaction', 'hide');
   });
 
   it('links to section anchors', () => {

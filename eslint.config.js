@@ -140,8 +140,7 @@ export default defineConfig(
           "type": "unsorted",
           "groups": [
             "almost-props",
-            "unknown",
-            "standard",
+            ["standard", "unknown"],
             "callback",
             "shorthand-prop",
           ],

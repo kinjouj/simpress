@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import CreatedAt from '../../../src/components/ui/CreatedAt';
+import CreatedAt from '../../../src/components/entry/CreatedAt';
 
 describe('CreatedAt Component', () => {
   it('shows linked YYYY-MM-DD date', () => {

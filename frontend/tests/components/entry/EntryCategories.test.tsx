@@ -1,6 +1,6 @@
 import { render, screen, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import EntryCategories from '../../../src/components/ui/EntryCategories';
+import EntryCategories from '../../../src/components/entry/EntryCategories';
 import type { TaxonomiesType } from '../../../src/types';
 
 const renderWithRouter = (taxonomies: TaxonomiesType): RenderResult => {

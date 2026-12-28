@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import Simpress from '../api/Simpress';
-import { EntryList, NotFound, Paginator } from '../components';
+import { EntryList, Paginator } from '../components/entry';
+import { NotFound } from '../components/ui';
 import { usePage, useYearOfMonth } from '../hooks';
 
 const ArchivesEntryList = ({ year, month }: { year: number, month: number }): React.JSX.Element => {
@@ -24,13 +25,13 @@ const ArchivesEntryList = ({ year, month }: { year: number, month: number }): Re
 };
 
 const ArchivesPage = (): React.JSX.Element => {
-  const { year, month } = useYearOfMonth();
+  const yearOfMonth = useYearOfMonth();
 
-  if (year === null || month === null) {
+  if (yearOfMonth === null) {
     return <NotFound />;
   }
 
-  return <ArchivesEntryList year={year} month={month} />;
+  return <ArchivesEntryList year={yearOfMonth.year} month={yearOfMonth.month} />;
 };
 
 export default ArchivesPage;

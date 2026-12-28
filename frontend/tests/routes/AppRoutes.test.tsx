@@ -25,6 +25,7 @@ describe('AppRoutes', () => {
   beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     SimpressMock.getRecentEntries.mockResolvedValue([testEntryData]);
+    SimpressMock.getMonthlyArchives.mockResolvedValue({});
   });
 
   afterEach(() => {
