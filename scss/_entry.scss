@@ -1,21 +1,43 @@
 @use 'variables' as *;
 
+@media (min-width: 992px) {
+  body:has(.entry-toc:popover-open) .sidebar {
+    visibility: hidden;
+  }
+}
+
 .entry {
   &-toc {
-    position: fixed;
-    top: 90px;
-    right: 20px;
-    width: 200px;
-    background: rgba(44, 40, 32, 0.9);
-    border: 1px solid $border-color;
-    z-index: 1000;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(280px, 80vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    background: $gray-bg-color;
+    color: $text-main;
+    border: 0;
+    border-left: 1px solid $border-color;
+    overscroll-behavior: contain;
     scroll-target-group: auto;
+    translate: 100% 0;
+    transition: translate 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+
+    &:popover-open {
+      translate: 0;
+
+      @starting-style {
+        translate: 100% 0;
+      }
+    }
+
+    h6 {
+      background: $gray-bg-color;
+    }
 
     a {
-      font-size: 12px;
+      font-size: 15px;
       color: $text-main;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      overflow-wrap: anywhere;
       border-left: 3px solid transparent;
       padding-left: 12px !important;
 
@@ -27,10 +49,6 @@
         color: $accent-color;
         border-left-color: $accent-color;
       }
-    }
-
-    @container (max-width: 780px) {
-      display: none;
     }
   }
 

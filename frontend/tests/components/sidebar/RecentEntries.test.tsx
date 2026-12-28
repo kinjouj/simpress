@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import Simpress from '../../src/api/Simpress';
-import { RecentEntries } from '../../src/components';
-import { testEntryData } from '../fixtures/testEntryData';
-import { QueryWrapper } from '../helpers/QueryWrapper';
+import Simpress from '../../../src/api/Simpress';
+import RecentEntries from '../../../src/components/sidebar/RecentEntries';
+import { testEntryData } from '../../fixtures/testEntryData';
+import { QueryWrapper } from '../../helpers/QueryWrapper';
 
-vi.mock('../../src/api/Simpress');
+vi.mock('../../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
 
 describe('RecentEntries', () => {

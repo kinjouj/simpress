@@ -5,6 +5,10 @@
   border-bottom: 1px solid $border-color;
 }
 
+.nav-item:empty {
+  display: none;
+}
+
 .sticky-top {
   z-index: 9999;
 }
@@ -38,4 +42,8 @@
 .card-footer {
   background-color: $gray-bg-color;
   border-top: 1px solid $border-color;
+}
+
+.btn-close {
+  font-size: 0.875em;
 }

@@ -118,6 +118,29 @@ describe Simpress::Plugin do
       end
     end
 
+    context "when a theme helper" do
+      before do
+        allow(Simpress::Theme::Helper).to receive(:register_helper)
+      end
+
+      it "registers the theme helper" do
+        helper = Module.new { include Simpress::Theme::Helper }
+        described_class.register(helper)
+
+        expect(Simpress::Theme::Helper).to have_received(:register_helper).with(helper)
+      end
+    end
+
+    context "when not a module" do
+      it "registers nothing" do
+        expect {
+          described_class.register("value")
+        }.not_to(
+          change { [described_class.register_plugins.to_a, Simpress::Parser::Markdown::Filter.register_filters.to_a] }
+        )
+      end
+    end
+
     context "when something else" do
       it "registers nothing" do
         expect {

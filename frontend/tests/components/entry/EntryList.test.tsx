@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import EntryList from '../../src/components/EntryList';
-import Paginator from '../../src/components/ui/Paginator';
-import { testEntryData } from '../fixtures/testEntryData';
-import type { EntriesPageType } from '../../src/types';
+import EntryList from '../../../src/components/entry/EntryList';
+import Paginator from '../../../src/components/entry/Paginator';
+import { testEntryData } from '../../fixtures/testEntryData';
+import type { EntriesPageType } from '../../../src/types';
 
 const renderEntryList = (data?: EntriesPageType, isError = false, paginator?: React.ReactNode): void => {
   render(

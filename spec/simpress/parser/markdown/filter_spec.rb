@@ -71,6 +71,20 @@ describe Simpress::Parser::Markdown::Filter do
     end
   end
 
+  describe "#preprocess" do
+    it "returns the data as is" do
+      filter = Class.new { extend Simpress::Parser::Markdown::Filter }
+      expect(filter.preprocess("Base")).to eq "Base"
+    end
+  end
+
+  describe "#postprocess" do
+    it "returns the data as is" do
+      filter = Class.new { extend Simpress::Parser::Markdown::Filter }
+      expect(filter.postprocess("Base")).to eq "Base"
+    end
+  end
+
   describe ".clear" do
     it "clears the registered filters" do
       filter = Class.new do

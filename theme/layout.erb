@@ -52,7 +52,22 @@
               </a>
             </li>
           </ul>
-          <ul class="navbar-nav ms-auto mx-2">
+          <ul class="navbar-nav ms-auto mx-2 gap-3">
+            <% if @entry && @entry.toc.size > 1 %>
+            <li class="nav-item">
+              <button type="button" class="btn btn-primary position-relative" popovertarget="toc-panel" aria-label="目次">
+                <i class="fa-solid fa-list"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-info"><%= @entry.toc.size %></span>
+              </button>
+            </li>
+            <% end %>
+            <% if @monthly_archives_content %>
+            <li class="nav-item">
+              <button type="button" class="btn btn-primary" popovertarget="archives-panel" aria-label="月別アーカイブ">
+                <i class="fa-solid fa-calendar-days"></i>
+              </button>
+            </li>
+            <% end %>
             <li class="nav-item">
               <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -77,6 +92,12 @@
         </div>
       </div>
     </nav>
+    <% if @monthly_archives_content %>
+    <div id="archives-panel" class="p-2" popover>
+      <h6 class="text-center">Archives</h6>
+      <%== @monthly_archives_content %>
+    </div>
+    <% end %>
     <header>
       <div class="logo text-center py-6">
         <a href="/" class="fw-bold">kinjouj.github.io</a>
@@ -90,19 +111,21 @@
           </main>
         </div>
         <aside class="sidebar col-12 col-lg-4 ms-auto ps-5">
-          <% if @recent_entries&.any? %>
-          <div id="recent_entries">
-            <h4>Recent Entries</h4>
-            <div class="vstack gap-1 mb-3">
-              <% @recent_entries.each do |recent_entry| %>
-              <a href="<%== uri(recent_entry.permalink) %>"><%= recent_entry.title %></a>
-              <% end %>
+          <div class="vstack gap-3">
+            <% if @recent_entries&.any? %>
+            <div id="recent_entries">
+              <h4>Recent Entries</h4>
+              <div class="vstack gap-1">
+                <% @recent_entries.each do |recent_entry| %>
+                <a href="<%== uri(recent_entry.permalink) %>"><%= recent_entry.title %></a>
+                <% end %>
+              </div>
             </div>
-          </div>
-          <% end %>
-          <div id="categories">
-            <h4>Categories</h4>
-            <%== @sidebar_categories_content %>
+            <% end %>
+            <div id="categories">
+              <h4>Categories</h4>
+              <%== @sidebar_categories_content %>
+            </div>
           </div>
         </aside>
       </div>

@@ -23,8 +23,11 @@
     <%== @entry.content %>
   </div>
   <% if @entry.toc.size > 1 %>
-  <div class="entry-toc rounded-3 p-2">
-    <h6 class="text-center">Table of Contents</h6>
+  <div id="toc-panel" class="entry-toc px-2 pb-2" popover="manual">
+    <h6 class="sticky-top text-center py-3">
+      Table of Contents
+      <button type="button" class="btn-close small position-absolute top-50 end-0 translate-middle-y" popovertarget="toc-panel" popovertargetaction="hide" aria-label="閉じる"></button>
+    </h6>
         <% @entry.toc.each do |toc| %>
     <a href="#<%= toc[:id] %>" class="d-block p-1 overflow-hidden ms-<%= toc[:level] - @entry.toc.map {|heading| heading[:level] }.min %>"><%= toc[:text] %></a>
     <% end %>

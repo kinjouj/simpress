@@ -6,7 +6,8 @@ default:
   plugins:
     - theme_helper
     - inline_alert_filter
-    - link_card
+    # - link_card
     - category_tree
+    - monthly_archives
     - recent_entries
     - similarity

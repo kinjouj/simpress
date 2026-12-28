@@ -38,3 +38,5 @@ export type EntriesPageType = {
   entries: EntryIndexType[]
   total_pages: number
 };
+
+export type MonthlyArchivesType = Record<string, Record<string, number>>;

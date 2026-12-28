@@ -5,7 +5,6 @@ source/*
 !source/testdata-momotaro.markdown
 static/images/*
 !static/images/no_image.webp
-config.yaml
 category_indexes.json
 similarity.cache
 stackprof.dump

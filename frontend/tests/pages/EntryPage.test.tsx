@@ -1,5 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Outlet, Route, Routes } from 'react-router';
 import Prism from 'prismjs';
 import EntryPage from '../../src/pages/EntryPage';
 import Simpress from '../../src/api/Simpress';
@@ -10,12 +10,14 @@ import type { RenderResult } from '@testing-library/react';
 vi.mock('../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
 
-const renderEntryPage = (): RenderResult => {
+const renderEntryPage = (setToc = vi.fn()): RenderResult => {
   return render(
     <QueryWrapper>
       <MemoryRouter initialEntries={['/test.html']}>
         <Routes>
-          <Route path="/*" element={<EntryPage />} />
+          <Route element={<Outlet context={setToc} />}>
+            <Route path="/*" element={<EntryPage />} />
+          </Route>
         </Routes>
       </MemoryRouter>
     </QueryWrapper>
@@ -42,6 +44,22 @@ describe('EntryPage', () => {
     const title = await screen.findByRole('heading', { level: 1, name: 'test1' });
     expect(title).toBeInTheDocument();
     expect(SimpressMock.getEntry).toHaveBeenCalledWith('/test.json');
+  });
+
+  it('passes the table of contents until unmounted', async () => {
+    SimpressMock.getEntry.mockResolvedValue(testEntryData);
+    const setToc = vi.fn();
+    const { unmount } = renderEntryPage(setToc);
+    act(() => {
+      vi.runAllTimers();
+    });
+
+    await screen.findByRole('heading', { level: 1, name: 'test1' });
+    expect(setToc).toHaveBeenLastCalledWith(testEntryData.toc);
+
+    unmount();
+
+    expect(setToc).toHaveBeenLastCalledWith(undefined);
   });
 
   it('shows the adjacent entries', async () => {

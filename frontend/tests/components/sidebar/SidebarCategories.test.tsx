@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import Simpress from '../../src/api/Simpress';
-import SidebarCategories from '../../src/components/SidebarCategories';
-import { QueryWrapper } from '../helpers/QueryWrapper';
+import Simpress from '../../../src/api/Simpress';
+import SidebarCategories from '../../../src/components/sidebar/SidebarCategories';
+import { QueryWrapper } from '../../helpers/QueryWrapper';
 
-vi.mock('../../src/api/Simpress');
+vi.mock('../../../src/api/Simpress');
 const SimpressMock = vi.mocked(Simpress);
 
 describe('SidebarCategories', () => {

@@ -38,6 +38,7 @@ describe Simpress::Parser do
   before do
     allow(File).to receive(:read).and_return(markdown)
     allow(XXhash).to receive(:xxh64).and_return(999)
+    allow(Simpress::Config).to receive(:taxonomies).and_return({})
     allow(Simpress::Parser::Markdown::Processor).to receive(:render).and_return(
       Simpress::Parser::Markdown::Processor::Result.new(html, "cover.jpg", [])
     )

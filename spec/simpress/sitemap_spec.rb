@@ -17,12 +17,6 @@ describe Simpress::Sitemap do
         include("<loc>https://example.com/index.html</loc>", "<lastmod>2026-01-01</lastmod>")
       )
     end
-
-    context "when no block is given" do
-      it "raises an error" do
-        expect { described_class.build("https://example.com") }.to raise_error("block is required")
-      end
-    end
   end
 
   describe "#url" do

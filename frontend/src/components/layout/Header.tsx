@@ -1,10 +1,12 @@
-import { useCallback, useState } from 'react';
-import { Button, Container, Form, InputGroup, Modal, Nav, Navbar } from 'react-bootstrap';
+import { Button, Container, Nav, Navbar } from 'react-bootstrap';
+import { useLocation } from 'react-router';
+import MonthlyArchives from './MonthlyArchives';
+import SearchButton from './SearchButton';
+import TableOfContents from './TableOfContents';
+import type { TocType } from '../../types';
 
-const Header = (): React.JSX.Element => {
-  const [show, setShow] = useState(false);
-  const handleClose = useCallback((): void => setShow(false), []);
-  const handleShow = useCallback((): void => setShow(true), []);
+const Header = ({ toc }: { toc?: TocType[] }): React.JSX.Element => {
+  const location = useLocation();
 
   return (
     <>
@@ -23,22 +25,15 @@ const Header = (): React.JSX.Element => {
                 </Button>
               </Nav.Item>
             </Nav>
-            <Nav className="ms-auto mx-2">
+            <Nav className="ms-auto mx-2 gap-3">
               <Nav.Item>
-                <Button variant="primary" aria-label="Search" onClick={handleShow}>
-                  <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-                </Button>
-                <Modal show={show} contentClassName="bg-transparent border-0" onHide={handleClose} centered>
-                  <Modal.Body>
-                    <Form action="https://www.google.com/search" method="GET" onSubmit={handleClose}>
-                      <InputGroup>
-                        <input type="hidden" name="hl" value="ja" />
-                        <input type="hidden" name="sitesearch" value="kinjouj.github.io" />
-                        <Form.Control type="search" name="q" placeholder="Search" className="rounded-2 py-4" autoFocus />
-                      </InputGroup>
-                    </Form>
-                  </Modal.Body>
-                </Modal>
+                <TableOfContents key={location.pathname} toc={toc} />
+              </Nav.Item>
+              <Nav.Item>
+                <MonthlyArchives key={location.pathname} />
+              </Nav.Item>
+              <Nav.Item>
+                <SearchButton />
               </Nav.Item>
             </Nav>
           </Navbar.Collapse>

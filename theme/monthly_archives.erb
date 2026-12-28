@@ -1,0 +1,13 @@
+<div class="monthly-archives">
+  <% @archives.each do |year, months| %>
+  <details>
+    <summary><%== year %></summary>
+    <ul class="ms-3">
+      <% months.each do |month, count| %>
+      <% mm = month.to_s.rjust(2, "0") %>
+      <li><a href="/archives/<%== year %>/<%== mm %>"><%== month %> (<%== count %>)</a></li>
+      <% end %>
+    </ul>
+  </details>
+  <% end %>
+</div>
