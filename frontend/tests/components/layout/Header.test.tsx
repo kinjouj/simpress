@@ -1,34 +1,46 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import Simpress from '../../../src/api/Simpress';
 import Header from '../../../src/components/layout/Header';
+import { testEntryData } from '../../fixtures/testEntryData';
+import { QueryWrapper } from '../../helpers/QueryWrapper';
+import type { TocType } from '../../../src/types';
+
+vi.mock('../../../src/api/Simpress');
+const SimpressMock = vi.mocked(Simpress);
+
+const renderHeader = (toc?: TocType[]): void => {
+  render(
+    <QueryWrapper>
+      <MemoryRouter>
+        <Header toc={toc} />
+      </MemoryRouter>
+    </QueryWrapper>
+  );
+};
 
 describe('Header', () => {
+  beforeEach(() => {
+    SimpressMock.getMonthlyArchives.mockResolvedValue({});
+  });
+
   it('shows the header', () => {
-    render(<Header />);
+    renderHeader();
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'frontend test' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument();
   });
 
-  describe('when the search button is clicked', () => {
-    beforeEach(() => {
-      render(<Header />);
-      fireEvent.click(screen.getByRole('button', { name: 'Search' }));
-    });
+  it('has a button for the table of contents', () => {
+    renderHeader(testEntryData.toc);
 
-    it('shows the search form', () => {
-      const input = screen.getByRole('searchbox');
+    expect(screen.getByRole('button', { name: 'Table of Contents' })).toHaveAttribute('popovertarget', 'toc-panel');
+  });
 
-      expect(input).toHaveAttribute('name', 'q');
-      expect(input.closest('form')).toHaveAttribute('action', 'https://www.google.com/search');
-    });
+  it('has a button for the monthly archives', async () => {
+    renderHeader();
 
-    it('closes the search form on submit', async () => {
-      fireEvent.submit(screen.getByRole('searchbox'));
-
-      await waitFor(() => {
-        expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
-      });
-    });
+    expect(await screen.findByRole('button', { name: 'Monthly Archives' })).toHaveAttribute('popovertarget', 'archives-panel');
   });
 });

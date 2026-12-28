@@ -11,6 +11,7 @@ const SimpressMock = vi.mocked(Simpress);
 describe('Layout', () => {
   it('shows layout and recent entries', async () => {
     SimpressMock.getRecentEntries.mockResolvedValueOnce([testEntryData]);
+    SimpressMock.getMonthlyArchives.mockResolvedValueOnce({});
     render(
       <QueryWrapper>
         <MemoryRouter initialEntries={['/']}>

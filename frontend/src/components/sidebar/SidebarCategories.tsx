@@ -1,8 +1,8 @@
 import { Stack } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import Simpress from '../api/Simpress';
-import type { CategoryNodeType } from '../types';
+import Simpress from '../../api/Simpress';
+import type { CategoryNodeType } from '../../types';
 
 const SidebarCategoriesContent = ({ categories }: { categories: CategoryNodeType[] }): React.JSX.Element => {
   return (

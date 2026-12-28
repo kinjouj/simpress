@@ -1,0 +1,32 @@
+.monthly-archives {
+  summary {
+    padding: 4px 0;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(var(--bs-link-hover-color-rgb));
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  a {
+    display: block;
+    padding: 4px 10px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+
+    &:hover {
+      border-color: rgb(var(--bs-link-hover-color-rgb));
+      color: rgb(var(--bs-link-hover-color-rgb));
+    }
+  }
+}

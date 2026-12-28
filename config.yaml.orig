@@ -6,3 +6,4 @@ default:
   plugins:
     - theme_helper
     - inline_alert_filter
+    - monthly_archives

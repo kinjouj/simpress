@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Stack } from 'react-bootstrap';
 import { useQuery } from '@tanstack/react-query';
-import Simpress from '../api/Simpress';
+import Simpress from '../../api/Simpress';
 
 const RecentEntries = (): React.JSX.Element => {
   const { data, isPending, isError } = useQuery({ queryKey: ['recent'], queryFn: () => Simpress.getRecentEntries() });
@@ -15,7 +15,7 @@ const RecentEntries = (): React.JSX.Element => {
   }
 
   return (
-    <Stack className="mb-3" role="list">
+    <Stack role="list">
       {data.map((entry) => (
         <div key={entry.id} role="listitem">
           <Link to={entry.permalink}>{entry.title}</Link>

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import EntryListSkeleton from '../../src/components/EntryListSkeleton';
+import EntryListSkeleton from '../../../src/components/entry/EntryListSkeleton';
 
 describe('EntryListSkeleton', () => {
   it('shows five skeletons', () => {

@@ -1,16 +1,17 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { ArchivesPage, CategoryPage, EntryListPage, EntryPage } from '../pages';
-import { Layout, NotFound } from '../components';
+import { Layout } from '../components/layout';
+import { NotFound } from '../components/ui';
 import { useYearOfMonth } from '../hooks';
 
 const ArchivePageRedirectRoute = (): React.JSX.Element => {
-  const { year, month } = useYearOfMonth();
+  const yearOfMonth = useYearOfMonth();
 
-  if (year === null || month === null) {
+  if (yearOfMonth === null) {
     return <Navigate to="/error" replace />;
   }
 
-  return <Navigate to={`/archives/${year}/${String(month).padStart(2, '0')}/1`} replace />;
+  return <Navigate to={`/archives/${yearOfMonth.year}/${String(yearOfMonth.month).padStart(2, '0')}/1`} replace />;
 };
 
 const AppRoutes = (): React.JSX.Element => {

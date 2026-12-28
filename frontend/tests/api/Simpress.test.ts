@@ -72,6 +72,16 @@ describe('Simpress', () => {
     expect(mockFetch).toHaveBeenCalledWith('/categories.json');
   });
 
+  it('fetches monthly archives', async () => {
+    mockFetch.mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ 2000: { 1: 2 } }),
+    });
+    const result = await Simpress.getMonthlyArchives();
+    expect(result).toEqual({ 2000: { 1: 2 } });
+    expect(mockFetch).toHaveBeenCalledWith('/monthly_archives.json');
+  });
+
   it('throws on error response', async () => {
     mockFetch.mockResolvedValue({ ok: false });
 
