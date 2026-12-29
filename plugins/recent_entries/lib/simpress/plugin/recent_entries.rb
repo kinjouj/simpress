@@ -7,9 +7,7 @@ require "simpress/writer"
 
 module Simpress
   module Plugin
-    class RecentEntries
-      extend Simpress::Plugin
-
+    class RecentEntries < Simpress::Plugin::Base
       LIMIT = 5
 
       def self.run(entries)

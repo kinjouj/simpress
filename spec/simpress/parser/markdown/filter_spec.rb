@@ -4,22 +4,18 @@ require "simpress/parser/markdown/filter"
 
 describe Simpress::Parser::Markdown::Filter do
   after do
-    described_class.clear
+    Simpress::Parser::Markdown::Filter.clear # rubocop:disable RSpec/DescribedClass
   end
 
   describe ".apply_preprocess" do
     it "returns the filtered string" do
-      filter1 = Class.new do
-        extend Simpress::Parser::Markdown::Filter
-
+      filter1 = Class.new(Simpress::Parser::Markdown::Filter::Base) do
         def self.preprocess(data)
           "#{data} + Filter1"
         end
       end
 
-      filter2 = Class.new do
-        extend Simpress::Parser::Markdown::Filter
-
+      filter2 = Class.new(Simpress::Parser::Markdown::Filter::Base) do
         def self.preprocess(data)
           "#{data} + Filter2"
         end
@@ -32,9 +28,7 @@ describe Simpress::Parser::Markdown::Filter do
 
     context "when a filter returns a non-string value" do
       it "returns the original string" do
-        filter = Class.new do
-          extend Simpress::Parser::Markdown::Filter
-
+        filter = Class.new(Simpress::Parser::Markdown::Filter::Base) do
           def self.preprocess(_data)
             {}
           end
@@ -49,17 +43,13 @@ describe Simpress::Parser::Markdown::Filter do
 
   describe ".apply_postprocess" do
     it "returns the filtered string" do
-      filter1 = Class.new do
-        extend Simpress::Parser::Markdown::Filter
-
+      filter1 = Class.new(Simpress::Parser::Markdown::Filter::Base) do
         def self.postprocess(data)
           "#{data} + Filter1"
         end
       end
 
-      filter2 = Class.new do
-        extend Simpress::Parser::Markdown::Filter
-
+      filter2 = Class.new(Simpress::Parser::Markdown::Filter::Base) do
         def self.postprocess(_data)
           nil
         end
@@ -71,29 +61,29 @@ describe Simpress::Parser::Markdown::Filter do
     end
   end
 
-  describe "#preprocess" do
-    it "returns the data as is" do
-      filter = Class.new { extend Simpress::Parser::Markdown::Filter }
-      expect(filter.preprocess("Base")).to eq "Base"
-    end
-  end
-
-  describe "#postprocess" do
-    it "returns the data as is" do
-      filter = Class.new { extend Simpress::Parser::Markdown::Filter }
-      expect(filter.postprocess("Base")).to eq "Base"
-    end
-  end
-
   describe ".clear" do
     it "clears the registered filters" do
-      filter = Class.new do
-        extend Simpress::Parser::Markdown::Filter
-      end
+      filter = Class.new(Simpress::Parser::Markdown::Filter::Base)
 
       described_class.register_filters << filter
 
       expect { described_class.clear }.to change { described_class.register_filters.to_a }.from([filter]).to([])
+    end
+  end
+
+  describe Simpress::Parser::Markdown::Filter::Base do
+    describe ".preprocess" do
+      it "returns the data as is" do
+        filter = Class.new(described_class)
+        expect(filter.preprocess("Base")).to eq "Base"
+      end
+    end
+
+    describe ".postprocess" do
+      it "returns the data as is" do
+        filter = Class.new(described_class)
+        expect(filter.postprocess("Base")).to eq "Base"
+      end
     end
   end
 end

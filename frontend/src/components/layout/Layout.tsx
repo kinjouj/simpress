@@ -1,41 +1,40 @@
-import { useState } from 'react';
-import { Col, Container, Row, Stack } from 'react-bootstrap';
+import { Component } from 'react';
+import { Col, Container, Row } from 'react-bootstrap';
 import { Outlet, useLocation } from 'react-router';
-import { PageErrorBoundary, PageToTopFloatingButton } from '../ui';
-import RecentEntries from '../sidebar/RecentEntries';
+import { NotFound, PageToTopFloatingButton } from '../ui';
 import Footer from './Footer';
 import Header from './Header';
-import type { TocType } from '../../types';
+
+type PageErrorBoundaryState = {
+  hasError: boolean
+};
+
+class PageErrorBoundary extends Component<{ children: React.ReactNode }, PageErrorBoundaryState> {
+  public state: PageErrorBoundaryState = { hasError: false };
+
+  public static getDerivedStateFromError(): PageErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  public render(): React.ReactNode {
+    return this.state.hasError ? <NotFound /> : this.props.children;
+  }
+}
 
 const Layout = (): React.JSX.Element => {
   const location = useLocation();
-  const [toc, setToc] = useState<TocType[]>();
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <Header toc={toc} />
+      <Header />
       <Container className="mt-5">
         <Row className="g-0">
-          <Col lg={8}>
+          <Col lg={8} className="mx-auto">
             <main className="flex-grow-1">
               <PageErrorBoundary key={location.pathname}>
-                <Outlet context={setToc} />
+                <Outlet />
               </PageErrorBoundary>
             </main>
-          </Col>
-          <Col xs={12} lg={4} as="aside" className="sidebar ms-auto ps-5">
-            <Stack gap={3}>
-              <div id="recent_entries">
-                <h4>Recent Entries</h4>
-                <RecentEntries />
-              </div>
-              {/*
-              <div id="categories">
-                <h4>Categories</h4>
-                <SidebarCategories />
-              </div>
-              */}
-            </Stack>
           </Col>
         </Row>
       </Container>

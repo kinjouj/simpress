@@ -14,9 +14,7 @@ default:
 ## Custom Plugin
 
 ```ruby
-class Sample
-  extend Simpress::Plugin
-
+class Sample < Simpress::Plugin::Base
   def self.run(entries)
     case Simpress::Config.mode
     when "html"
@@ -39,9 +37,7 @@ end
 ## Custom Markdown Filter
 
 ```ruby
-class SampleFilter
-  extend Simpress::Parser::Markdown::Filter
-
+class SampleFilter < Simpress::Parser::Markdown::Filter::Base
   def self.preprocess(markdown)
     # TODO
   end

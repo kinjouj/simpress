@@ -10,9 +10,7 @@ require "simpress/plugin"
 
 module Simpress
   module Plugin
-    class Similarity
-      extend Simpress::Plugin
-
+    class Similarity < Simpress::Plugin::Base
       LIMIT = 5
 
       def self.run(entries)

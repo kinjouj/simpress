@@ -6,9 +6,7 @@ require "simpress/parser/markdown/filter"
 
 module Simpress
   module Plugin
-    class LinkCard
-      extend Simpress::Plugin
-
+    class LinkCard < Simpress::Plugin::Base
       MARKER_REGEX = %r{<!--link-card:(/\S*?)-->}
 
       class << self
@@ -29,9 +27,7 @@ module Simpress
         end
       end
 
-      class Filter
-        extend Simpress::Parser::Markdown::Filter
-
+      class Filter < Simpress::Parser::Markdown::Filter::Base
         LINK_REGEX = %r{^@\[\]\((/[^)\s"]*)\)[^\S\n]*$}
 
         def self.preprocess(markdown)

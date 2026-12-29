@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
-import { useLocation, useOutletContext } from 'react-router';
+import { useLocation } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import Prism from 'prismjs';
 import Simpress from '../api/Simpress';
 import { AdjacentEntries, CreatedAt, EntryCategories, RelatedEntries, EntryPageSkeleton } from '../components/entry';
 import { NotFound } from '../components/ui';
 import { usePermalink, useScrollToTop } from '../hooks';
-import type { TocType } from '../types';
 
 import 'prismjs/themes/prism-tomorrow.css';
 import 'prismjs/plugins/autoloader/prism-autoloader';
@@ -17,7 +16,6 @@ Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/lib
 
 const EntryContent = ({ permalink }: { permalink: string }): React.JSX.Element => {
   const location = useLocation();
-  const setToc = useOutletContext<(toc?: TocType[]) => void>();
   const { data: entry, isPending, isError } = useQuery({
     queryKey: ['entry', permalink],
     queryFn: async () => {
@@ -37,13 +35,6 @@ const EntryContent = ({ permalink }: { permalink: string }): React.JSX.Element =
       Prism.highlightAll();
     });
   }, [entry, location.key]);
-
-  useEffect(() => {
-    setToc(entry?.toc);
-
-    // remove the previous TOC from the header when leaving this entry
-    return (): void => setToc(undefined);
-  }, [entry, setToc]);
 
   if (isPending) {
     return <EntryPageSkeleton />;

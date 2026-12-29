@@ -51,37 +51,6 @@ describe('Simpress', () => {
     expect(mockFetch).toHaveBeenCalledWith('/test');
   });
 
-  it('fetches recent entries', async () => {
-    mockFetch.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve([testEntryData]),
-    });
-    const entries = await Simpress.getRecentEntries();
-    expect(entries).toEqual([testEntryData]);
-    expect(mockFetch).toHaveBeenCalledWith('/recent_entries.json');
-  });
-
-  it('fetches categories', async () => {
-    const categories = [{ key: 'ruby', name: 'Ruby', count: 1, children: [] }];
-    mockFetch.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve(categories),
-    });
-    const result = await Simpress.getCategories();
-    expect(result).toEqual(categories);
-    expect(mockFetch).toHaveBeenCalledWith('/categories.json');
-  });
-
-  it('fetches monthly archives', async () => {
-    mockFetch.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ 2000: { 1: 2 } }),
-    });
-    const result = await Simpress.getMonthlyArchives();
-    expect(result).toEqual({ 2000: { 1: 2 } });
-    expect(mockFetch).toHaveBeenCalledWith('/monthly_archives.json');
-  });
-
   it('throws on error response', async () => {
     mockFetch.mockResolvedValue({ ok: false });
 
