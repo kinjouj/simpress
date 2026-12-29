@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { RelatedEntries } from '../../src/components';
-import { testEntryData } from '../fixtures/testEntryData';
+import { RelatedEntries } from '../../../src/components/entry';
+import { testEntryData } from '../../fixtures/testEntryData';
 
 describe('RelatedEntries', () => {
   it('shows related entries', async () => {

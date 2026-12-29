@@ -12,15 +12,12 @@ class SimpressCLI < Thor
     invoke :clean
     result = Benchmark.realtime do
       copy_static
-      Simpress::Logger.debug("MODE: #{Simpress::Config.mode}")
-      GC.disable
       build_plugin_scss
+      Simpress::Logger.debug("MODE: #{Simpress::Config.mode}")
       Simpress.build { send("build_#{Simpress::Config.mode}") }
     end
 
     Simpress::Logger.debug("build time: #{result}")
-  ensure
-    GC.enable
   end
 
   private

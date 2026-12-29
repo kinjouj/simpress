@@ -9,6 +9,7 @@ describe Simpress::Generator::Pipeline do
   end
 
   before do
+    allow(Simpress::Config).to receive(:paginate).and_return(10)
     allow(Simpress::Taxonomy).to receive(:taxonomies).and_return([taxonomy])
     allow(Simpress::Generator::Pipeline::Permalink).to receive(:generate)
     allow(Simpress::Generator::Pipeline::Home).to receive(:generate)
@@ -40,6 +41,21 @@ describe Simpress::Generator::Pipeline do
       expect(Simpress::Generator::Pipeline::Archive::MonthlyIndex).to have_received(:generate).with({ [2026, 1] => entries })
       expect(Simpress::Generator::Pipeline::Archive::EntryIndex).to have_received(:generate).with(entries)
       expect(Simpress::Generator::Pipeline::Archive::TaxonomyIndex).to have_received(:generate).with([taxonomy])
+    end
+
+    context "when an entry isn't indexed" do
+      let(:unindexed_entry) do
+        build(:entry, index: false)
+      end
+
+      it "generates only its entry page" do
+        described_class.generate([unindexed_entry])
+
+        expect(Simpress::Generator::Pipeline::Permalink).to have_received(:generate).with(unindexed_entry)
+        expect(Simpress::Generator::Pipeline::Home).to have_received(:generate).with([])
+        expect(Simpress::Generator::Pipeline::Archive::EntryIndex).to have_received(:generate).with([])
+        expect(Simpress::Generator::Pipeline::Archive::MonthlyIndex).to have_received(:generate).with({})
+      end
     end
   end
 end

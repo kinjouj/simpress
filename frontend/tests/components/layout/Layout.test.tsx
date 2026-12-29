@@ -1,32 +1,38 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import Simpress from '../../../src/api/Simpress';
 import Layout from '../../../src/components/layout/Layout';
-import { testEntryData } from '../../fixtures/testEntryData';
-import { QueryWrapper } from '../../helpers/QueryWrapper';
 
-vi.mock('../../../src/api/Simpress');
-const SimpressMock = vi.mocked(Simpress);
+const Thrower = (): React.JSX.Element => {
+  throw new Error('ERROR');
+};
 
 describe('Layout', () => {
-  it('shows layout and recent entries', async () => {
-    SimpressMock.getRecentEntries.mockResolvedValueOnce([testEntryData]);
+  it('shows the layout', () => {
     render(
-      <QueryWrapper>
-        <MemoryRouter initialEntries={['/']}>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<div>page content</div>} />
-            </Route>
-          </Routes>
-        </MemoryRouter>
-      </QueryWrapper>
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<div>page content</div>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>
     );
 
     expect(screen.getByText('page content')).toBeInTheDocument();
-    expect(screen.getByText('Recent Entries')).toBeInTheDocument();
+  });
 
-    const entries = await within(screen.getByRole('complementary')).findAllByRole('listitem');
-    expect(entries).toHaveLength(1);
+  it('shows Not Found on error', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Thrower />} />
+          </Route>
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Not Found')).toBeInTheDocument();
   });
 });

@@ -4,12 +4,20 @@ module Simpress
   module Parser
     module Markdown
       module Filter
-        def preprocess(data)
-          data
-        end
+        class Base
+          class << self
+            def ===(klass)
+              klass.is_a?(Class) && klass < self
+            end
 
-        def postprocess(data)
-          data
+            def preprocess(data)
+              data
+            end
+
+            def postprocess(data)
+              data
+            end
+          end
         end
 
         class << self

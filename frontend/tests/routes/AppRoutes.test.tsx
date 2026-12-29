@@ -24,7 +24,6 @@ const renderRoutes = (path: string): void => {
 describe('AppRoutes', () => {
   beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    SimpressMock.getRecentEntries.mockResolvedValue([testEntryData]);
   });
 
   afterEach(() => {

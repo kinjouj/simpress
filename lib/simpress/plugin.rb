@@ -4,15 +4,24 @@ require "simpress/config"
 require "simpress/context"
 require "simpress/logger"
 require "simpress/parser/markdown/filter"
+require "simpress/theme"
 
 module Simpress
   module Plugin
-    def run(entries = [])
-      raise NotImplementedError
-    end
+    class Base
+      class << self
+        def ===(klass)
+          klass.is_a?(Class) && klass < self
+        end
 
-    def bind_context(args)
-      Simpress::Context.update(args)
+        def run(entries = [])
+          raise NotImplementedError
+        end
+
+        def bind_context(args)
+          Simpress::Context.update(args)
+        end
+      end
     end
 
     class << self
@@ -40,17 +49,19 @@ module Simpress
       end
 
       def register(value)
-        values = [value]
-        value.constants(false).each {|name| values << value.const_get(name) unless value.autoload?(name) } if value.is_a?(Module)
-        values.each do |klass|
+        candidates(value).each do |klass|
           case klass
-          when Simpress::Plugin
-            Simpress::Logger.debug("REGISTER PLUGIN: #{klass}")
+          when Simpress::Plugin::Base
             register_plugins << klass
-          when Simpress::Parser::Markdown::Filter
-            Simpress::Logger.debug("REGISTER FILTER: #{klass}")
+          when Simpress::Parser::Markdown::Filter::Base
             Simpress::Parser::Markdown::Filter.register_filters << klass
+          when Simpress::Theme::Helper
+            Simpress::Theme::Helper.register_helper(klass)
+          else
+            next
           end
+
+          Simpress::Logger.debug("REGISTER PLUGIN: #{klass}")
         end
       end
 
@@ -63,6 +74,15 @@ module Simpress
         @loader&.unload
         @register_plugins&.clear
         @loader = nil
+      end
+
+      private
+
+      def candidates(value)
+        return [value] unless value.is_a?(Module)
+
+        names = value.constants(false).reject {|name| value.autoload?(name) }
+        [value, *names.map {|name| value.const_get(name) }]
       end
     end
   end

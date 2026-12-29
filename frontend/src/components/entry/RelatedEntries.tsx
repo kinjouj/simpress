@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Stack } from 'react-bootstrap';
-import type { EntryLinkType } from '../types';
+import type { EntryLinkType } from '../../types';
 
 const RelatedEntries = ({ similarities }: { similarities: EntryLinkType[] }): React.JSX.Element => {
   return (
