@@ -35,7 +35,7 @@ const EntryList = ({ page, data, isError, paginator }: EntryListProps): React.JS
               <Card.Header className="py-3">
                 <CreatedAt date={entry.date} />
               </Card.Header>
-              <Card.Img src={entry.cover} alt="" variant="top" className="object-fit-cover rounded-0" />
+              <Card.Img src={entry.cover} alt="" className="object-fit-cover rounded-0" variant="top" />
               <Card.Body>
                 <Card.Title as="h3" className="mb-4">
                   <Link to={entry.permalink} className="stretched-link fs-2 fw-bold">{entry.title}</Link>

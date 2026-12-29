@@ -40,6 +40,13 @@ module Simpress
         end
       end
 
+      def scss_files
+        Simpress::Config.plugins.filter_map do |name|
+          path = File.join(dir(name, "scss"), "_#{name}.scss")
+          path if File.exist?(path)
+        end
+      end
+
       def load
         @loader = Zeitwerk::Loader.new
         @loader.on_load {|_cpath, value, _abspath| register(value) }
