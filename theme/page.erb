@@ -25,8 +25,9 @@
   <% if @entry.toc.size > 1 %>
   <div id="toc-panel" class="entry-toc px-2 pb-2" popover>
     <h6 class="sticky-top text-center py-3">Table of Contents</h6>
+    <% min_level = @entry.toc.map {|heading| heading[:level] }.min %>
     <% @entry.toc.each do |toc| %>
-    <a href="#<%= toc[:id] %>" class="d-block p-1 overflow-hidden ms-<%= toc[:level] - @entry.toc.map {|heading| heading[:level] }.min %>"><%== toc[:text] %></a>
+    <a href="#<%= toc[:id] %>" class="d-block p-1 overflow-hidden ms-<%= toc[:level] - min_level %>"><%== toc[:text] %></a>
     <% end %>
   </div>
   <% end %>

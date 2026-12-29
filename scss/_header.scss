@@ -19,11 +19,12 @@ header {
 }
 
 @media (min-width: 992px) {
-  body:has(#archives-panel:popover-open) .sidebar {
+  body:has(.entry-toc:popover-open, #archives-panel:popover-open) .sidebar {
     visibility: hidden;
   }
 }
 
+.entry-toc,
 #archives-panel {
   inset: 0 0 0 auto;
   margin: 0;
@@ -45,8 +46,46 @@ header {
       translate: 100% 0;
     }
   }
+}
 
-  .monthly-archives {
-    padding-left: 8px;
+#archives-panel .monthly-archives {
+  padding-left: 8px;
+}
+
+body:has(#search-panel:popover-open) {
+  overflow: hidden;
+}
+
+#search-panel {
+  width: min(468px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  translate: 0 -50px;
+  transition: opacity 0.15s, translate 0.3s ease-out, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.15s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0;
+
+    &::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -50px;
+
+      &::backdrop {
+        opacity: 0;
+      }
+    }
   }
 }

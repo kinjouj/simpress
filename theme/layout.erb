@@ -32,8 +32,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.min.js" defer></script>
-    <script src="/js/search.js" defer></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3593764998780061" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -69,29 +67,19 @@
             </li>
             <% end %>
             <li class="nav-item">
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search">
+              <button type="button" class="btn btn-primary" popovertarget="search-panel" aria-label="Search">
                 <i class="fa-solid fa-magnifying-glass"></i>
               </button>
-              <div class="modal fade" id="searchModal" tabindex="-1" role="dialog" aria-modal="true">
-                <div class="modal-dialog modal-dialog-centered">
-                  <div class="modal-content bg-transparent border-0">
-                    <div class="modal-body">
-                      <form action="https://www.google.com/search" method="GET">
-                        <div class="input-group">
-                          <input type="hidden" name="hl" value="ja" />
-                          <input type="hidden" name="sitesearch" value="kinjouj.github.io" />
-                          <input type="search" name="q" class="form-control rounded-2 py-4" placeholder="Search" data-bs-theme="dark" />
-                        </div>
-                      </form>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </li>
           </ul>
         </div>
       </div>
     </nav>
+    <form id="search-panel" action="https://www.google.com/search" method="GET" onsubmit="this.hidePopover()" popover>
+      <input type="hidden" name="hl" value="ja" />
+      <input type="hidden" name="sitesearch" value="kinjouj.github.io" />
+      <input type="search" name="q" class="form-control rounded-2 py-4" placeholder="Search" data-bs-theme="dark" autofocus />
+    </form>
     <% if @monthly_archives_content %>
     <div id="archives-panel" class="p-2" popover>
       <h6 class="text-center">Archives</h6>
