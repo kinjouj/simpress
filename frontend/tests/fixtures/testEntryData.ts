@@ -1,9 +1,4 @@
-import type { EntryType, TocType } from '../../src/types';
-
-const toc: [TocType, TocType] = [
-  { id: 'section-1', text: 'toc-1', level: 2 },
-  { id: 'section-2', text: 'toc-2', level: 2 },
-];
+import type { EntryType } from '../../src/types';
 
 export const testEntryData = {
   id: '1',
@@ -17,7 +12,7 @@ export const testEntryData = {
   description: 'test1',
   prev: null,
   next: null,
-  toc,
+  toc: [],
   similarities: [
     { id: '2', title: 'test2', permalink: '/test2.html', cover: '/images/no_image.webp' },
     { id: '3', title: 'test3', permalink: '/test3.html', cover: '/images/no_image.webp' },

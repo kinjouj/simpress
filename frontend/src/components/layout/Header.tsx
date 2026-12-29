@@ -1,13 +1,7 @@
 import { Button, Container, Nav, Navbar } from 'react-bootstrap';
-import { useLocation } from 'react-router';
-import MonthlyArchives from './MonthlyArchives';
 import SearchButton from './SearchButton';
-import TableOfContents from './TableOfContents';
-import type { TocType } from '../../types';
 
-const Header = ({ toc }: { toc?: TocType[] }): React.JSX.Element => {
-  const location = useLocation();
-
+const Header = (): React.JSX.Element => {
   return (
     <>
       <Navbar className="p-0 sticky-top" expand>
@@ -26,12 +20,6 @@ const Header = ({ toc }: { toc?: TocType[] }): React.JSX.Element => {
               </Nav.Item>
             </Nav>
             <Nav className="ms-auto mx-2 gap-3">
-              <Nav.Item>
-                <TableOfContents key={location.pathname} toc={toc} />
-              </Nav.Item>
-              <Nav.Item>
-                <MonthlyArchives key={location.pathname} />
-              </Nav.Item>
               <Nav.Item>
                 <SearchButton />
               </Nav.Item>

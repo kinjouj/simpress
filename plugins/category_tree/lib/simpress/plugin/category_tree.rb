@@ -9,9 +9,7 @@ require "simpress/writer"
 
 module Simpress
   module Plugin
-    class CategoryTree
-      extend Simpress::Plugin
-
+    class CategoryTree < Simpress::Plugin::Base
       INDEX_FILE = "category_indexes.json"
       ORDER_KEY = "orders"
 

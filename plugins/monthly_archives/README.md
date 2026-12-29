@@ -28,3 +28,50 @@ Example
   <% end %>
 </div>
 ```
+
+## React Example (json mode)
+
+```tsx
+// src/components/MonthlyArchives.tsx
+import { Link } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+
+type MonthlyArchivesType = Record<string, Record<string, number>>;
+
+const fetchData = async (): Promise<MonthlyArchivesType> => {
+  const res = await fetch('/monthly_archives.json');
+
+  if (!res.ok) {
+    throw new Error('ERROR');
+  }
+
+  return await res.json() as MonthlyArchivesType;
+};
+
+const MonthlyArchives = (): React.JSX.Element | null => {
+  const { data } = useQuery({ queryKey: ['monthlyArchives'], queryFn: () => fetchData() });
+
+  if (data === undefined) {
+    return null;
+  }
+
+  return (
+    <>
+      {Object.entries(data).reverse().map(([year, months]) => (
+        <details key={year}>
+          <summary>{year}</summary>
+          <ul>
+            {Object.entries(months).map(([month, count]) => (
+              <li key={month}>
+                <Link to={`/archives/${year}/${month.padStart(2, '0')}`}>{month} ({count})</Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </>
+  );
+};
+
+export default MonthlyArchives;
+```

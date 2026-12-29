@@ -8,9 +8,7 @@ require "simpress/writer"
 
 module Simpress
   module Plugin
-    class MonthlyArchives
-      extend Simpress::Plugin
-
+    class MonthlyArchives < Simpress::Plugin::Base
       def self.run(entries)
         archives = entries.select(&:index).map!(&:date).group_by(&:year).transform_values! {|dates| dates.reverse!.map!(&:month).tally }
 
