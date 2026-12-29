@@ -17,7 +17,7 @@ const SearchButton = (): React.JSX.Element => {
             <InputGroup>
               <input type="hidden" name="hl" value="ja" />
               <input type="hidden" name="sitesearch" value="example.com" />
-              <Form.Control type="search" name="q" placeholder="Search" className="rounded-2 py-4" autoFocus />
+              <Form.Control type="search" name="q" className="rounded-2 py-4" placeholder="Search" autoFocus />
             </InputGroup>
           </Form>
         </Modal.Body>

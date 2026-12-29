@@ -38,6 +38,27 @@ describe Simpress::Plugin do
     end
   end
 
+  describe ".scss_files" do
+    let(:plugin_dir) do
+      Dir.mktmpdir
+    end
+
+    before do
+      allow(Simpress::Config).to receive_messages(plugin_dir: plugin_dir, plugins: ["test1", "test2"])
+      FileUtils.mkdir_p(File.join(plugin_dir, "test1", "scss"))
+      FileUtils.mkdir_p(File.join(plugin_dir, "test2", "scss"))
+      FileUtils.touch(File.join(plugin_dir, "test1", "scss", "_test1.scss"))
+    end
+
+    after do
+      FileUtils.remove_entry(plugin_dir)
+    end
+
+    it "returns only the existing SCSS files of the enabled plugins" do
+      expect(described_class.scss_files).to eq [File.join(plugin_dir, "test1", "scss", "_test1.scss")]
+    end
+  end
+
   describe ".load" do
     let(:plugin_dir) do
       Dir.mktmpdir
