@@ -7,3 +7,4 @@ default:
     - custom_renderer
     - theme_helper
     - inline_alert_filter
+    - recent_entries

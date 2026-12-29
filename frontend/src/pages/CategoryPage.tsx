@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import Simpress from '../api/Simpress';
-import { EntryList, NotFound, Paginator } from '../components';
+import { EntryList, Paginator } from '../components/entry';
+import { NotFound } from '../components/ui';
 import { useCategory, usePage } from '../hooks';
 
 const CategoryEntryList = ({ category }: { category: string }): React.JSX.Element => {

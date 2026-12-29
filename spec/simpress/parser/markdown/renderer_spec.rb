@@ -38,9 +38,7 @@ describe Simpress::Parser::Markdown::Renderer do
 
   describe "#preprocess" do
     let(:filter) do
-      Class.new do
-        extend Simpress::Parser::Markdown::Filter
-
+      Class.new(Simpress::Parser::Markdown::Filter::Base) do
         def self.preprocess(data)
           "#{data} + enhanced"
         end
@@ -62,9 +60,7 @@ describe Simpress::Parser::Markdown::Renderer do
 
   describe "#postprocess" do
     let(:filter) do
-      Class.new do
-        extend Simpress::Parser::Markdown::Filter
-
+      Class.new(Simpress::Parser::Markdown::Filter::Base) do
         def self.postprocess(data)
           "#{data} + processed"
         end

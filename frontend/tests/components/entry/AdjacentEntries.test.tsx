@@ -1,6 +1,6 @@
 import { render, screen, type RenderResult } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import AdjacentEntries from '../../../src/components/ui/AdjacentEntries';
+import AdjacentEntries from '../../../src/components/entry/AdjacentEntries';
 import type { EntryLinkType } from '../../../src/types';
 
 const renderWithRouter = ({ next, prev }: { next: EntryLinkType | null, prev: EntryLinkType | null }): RenderResult => {

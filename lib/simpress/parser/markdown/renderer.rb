@@ -50,6 +50,10 @@ module Simpress
 
         module Extension
           class << self
+            def ===(mod)
+              mod.instance_of?(Module) && mod < self
+            end
+
             def register_extensions
               @register_extensions ||= Set.new
             end

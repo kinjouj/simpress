@@ -46,19 +46,15 @@ describe Simpress::Theme do
   end
 
   describe Simpress::Theme::Helper do
-    describe ".included" do
-      context "when included in a module" do
-        it "makes the module methods available in templates" do
-          Module.new do
-            def test_helper
-              "test_helper"
-            end
-
-            include Simpress::Theme::Helper
+    describe ".register_helper" do
+      it "makes the module methods available in templates" do
+        helper = Module.new do
+          def test_helper
+            "test_helper"
           end
-
-          expect(Simpress::Theme.const_get(:Scope).new.test_helper).to eq "test_helper"
         end
+
+        expect { described_class.register_helper(helper) }.to change { Simpress::Theme.const_get(:Scope).new.respond_to?(:test_helper) }.to(true)
       end
     end
   end

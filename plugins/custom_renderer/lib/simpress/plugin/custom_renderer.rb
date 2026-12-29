@@ -5,7 +5,7 @@ require "simpress/parser/markdown/renderer"
 module Simpress
   module Plugin
     module CustomRenderer
-      extend Simpress::Parser::Markdown::Renderer::Extension
+      include Simpress::Parser::Markdown::Renderer::Extension
 
       CELL_ATTRIBUTES = {
         left: ' class="nowrap"',

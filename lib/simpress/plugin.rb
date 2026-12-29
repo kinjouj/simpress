@@ -5,15 +5,24 @@ require "simpress/context"
 require "simpress/logger"
 require "simpress/parser/markdown/filter"
 require "simpress/parser/markdown/renderer"
+require "simpress/theme"
 
 module Simpress
   module Plugin
-    def run(entries = [])
-      raise NotImplementedError
-    end
+    class Base
+      class << self
+        def ===(klass)
+          klass.is_a?(Class) && klass < self
+        end
 
-    def bind_context(args)
-      Simpress::Context.update(args)
+        def run(entries = [])
+          raise NotImplementedError
+        end
+
+        def bind_context(args)
+          Simpress::Context.update(args)
+        end
+      end
     end
 
     class << self
@@ -43,10 +52,12 @@ module Simpress
       def register(value)
         candidates(value).each do |klass|
           case klass
-          when Simpress::Plugin
+          when Simpress::Plugin::Base
             register_plugins << klass
-          when Simpress::Parser::Markdown::Filter
+          when Simpress::Parser::Markdown::Filter::Base
             Simpress::Parser::Markdown::Filter.register_filters << klass
+          when Simpress::Theme::Helper
+            Simpress::Theme::Helper.register_helper(klass)
           when Simpress::Parser::Markdown::Renderer::Extension
             Simpress::Parser::Markdown::Renderer::Extension.register_extensions << klass
           else

@@ -6,6 +6,7 @@ require "simpress/config"
 class SimpressCLI < Thor
   class FallbackFileHandler < WEBrick::HTTPServlet::FileHandler
     def service(req, res)
+      res["Cache-Control"] = "no-store"
       super
     rescue WEBrick::HTTPStatus::NotFound
       page = File.join(@root, "404.html")

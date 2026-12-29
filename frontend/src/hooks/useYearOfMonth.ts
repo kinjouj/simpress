@@ -6,7 +6,4 @@ const yearOfMonthSchema = z.object({
   month: z.coerce.number().int().min(1).max(12),
 });
 
-export const useYearOfMonth = (): { year: number | null, month: number | null } => {
-  const result = yearOfMonthSchema.safeParse(useParams());
-  return result.success ? result.data : { year: null, month: null };
-};
+export const useYearOfMonth = (): z.infer<typeof yearOfMonthSchema> | null => yearOfMonthSchema.safeParse(useParams()).data ?? null;

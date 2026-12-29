@@ -4,9 +4,7 @@ require "simpress/parser/markdown/filter"
 
 module Simpress
   module Plugin
-    class InlineAlertFilter
-      extend Simpress::Parser::Markdown::Filter
-
+    class InlineAlertFilter < Simpress::Parser::Markdown::Filter::Base
       INLINE_ALERT_REGEX = /^>[^\S\r\n]*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][^\S\r\n]+(\S[^\r\n]*)/
 
       def self.preprocess(markdown)

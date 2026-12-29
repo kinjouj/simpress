@@ -118,30 +118,11 @@ describe Simpress::Plugin::Similarity do
     it "sets similar entries" do
       described_class.run(entries)
 
-      expect(entries[0]).to respond_to(:similarities)
-      expect(entries[0]).to have_attributes(
-        similarities: [have_attributes(id: "entry_003", cover: "/images/no_image.png")]
-      )
-
-      expect(entries[1]).to respond_to(:similarities)
-      expect(entries[1]).to have_attributes(
-        similarities: contain_exactly(have_attributes(id: "entry_004"), have_attributes(id: "entry_005"))
-      )
-
-      expect(entries[2]).to respond_to(:similarities)
-      expect(entries[2]).to have_attributes(
-        similarities: [have_attributes(id: "entry_001")]
-      )
-
-      expect(entries[3]).to respond_to(:similarities)
-      expect(entries[3]).to have_attributes(
-        similarities: contain_exactly(have_attributes(id: "entry_002"), have_attributes(id: "entry_005"))
-      )
-
-      expect(entries[4]).to respond_to(:similarities)
-      expect(entries[4]).to have_attributes(
-        similarities: contain_exactly(have_attributes(id: "entry_004"), have_attributes(id: "entry_002"))
-      )
+      expect(entries[0]).to have_attributes(similarities: [have_attributes(id: "entry_003", cover: "/images/no_image.png")])
+      expect(entries[1]).to have_attributes(similarities: contain_exactly(have_attributes(id: "entry_004"), have_attributes(id: "entry_005")))
+      expect(entries[2]).to have_attributes(similarities: [have_attributes(id: "entry_001")])
+      expect(entries[3]).to have_attributes(similarities: contain_exactly(have_attributes(id: "entry_002"), have_attributes(id: "entry_005")))
+      expect(entries[4]).to have_attributes(similarities: contain_exactly(have_attributes(id: "entry_004"), have_attributes(id: "entry_002")))
     end
 
     context "when index false entries included" do

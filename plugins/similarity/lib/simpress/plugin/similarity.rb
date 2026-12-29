@@ -10,9 +10,7 @@ require "simpress/plugin"
 
 module Simpress
   module Plugin
-    class Similarity
-      extend Simpress::Plugin
-
+    class Similarity < Simpress::Plugin::Base
       LIMIT = 5
 
       def self.run(entries)
@@ -27,25 +25,18 @@ module Simpress
       end
 
       class Indexer
+        NATTO = Natto::MeCab.new
         NATTO_REGEX = /^([[:alnum:]]{3,})\t名詞,(?:固有名詞|一般)/
         K1 = 1.2
         B = 0.75
-        TF_SCALE = K1 + 1.0
         MAX_DF_RATIO = 0.3
         MIN_DF_LIMIT = 10
         MAX_DF_CAP = 100
-
-        attr_reader :keywords
-
-        def self.natto
-          @natto ||= Natto::MeCab.new
-        end
 
         def initialize(entries)
           @size = entries.size
           @accumulator = Array.new(@size, 0.0)
           @touched = Array.new(@size)
-          @keywords = {}
           @vectors = entries.map {|entry| build_vector(entry) }
           doc_lens = @vectors.map {|vector| vector.each_value.sum.to_f }
           avgdl = doc_lens.sum / @size
@@ -82,7 +73,7 @@ module Simpress
             v.each do |word, weight|
               next if df[word] > max_df
 
-              index[word][i] = (weight * TF_SCALE) / (weight + ni)
+              index[word][i] = weight / (weight + ni)
             end
           end
 
@@ -94,7 +85,7 @@ module Simpress
         def extract_keywords(entry)
           key = XXhash.xxh64("#{entry.title}\0#{entry.markdown}").to_s
           Cache.load(key) do
-            nouns = self.class.natto.parse("#{entry.title} #{entry.markdown}").scan(NATTO_REGEX).map!(&:first)
+            nouns = NATTO.parse("#{entry.title} #{entry.markdown}").scan(NATTO_REGEX).map!(&:first)
             nouns.tally.keep_if {|_, count| count >= 2 }
           end
         end

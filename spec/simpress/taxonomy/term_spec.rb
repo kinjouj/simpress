@@ -15,12 +15,12 @@ describe Simpress::Taxonomy::Term do
   end
 
   describe "#initialize_copy" do
-    it "deep copies the children array" do
-      child_term = described_class.new("Child")
-      term.children << child_term
+    it "returns a copy with its own empty children" do
+      term.children << described_class.new("Child")
+
       copy = term.dup
-      expect(copy.children).to match([have_attributes(name: "Child")])
-      expect(copy.children.first).not_to equal(child_term)
+      expect(copy.children).to eq []
+      expect { copy.children << described_class.new("Other") }.not_to change(term, :children)
     end
   end
 

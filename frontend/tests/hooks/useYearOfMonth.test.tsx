@@ -47,7 +47,7 @@ describe('useYearOfMonth', () => {
       </MemoryRouter>
     );
     const { result } = renderHook(() => useYearOfMonth(), { wrapper });
-    expect(result.current).toEqual({ year: null, month: null });
+    expect(result.current).toBeNull();
   });
 
   it('returns null for invalid year', () => {
@@ -59,7 +59,7 @@ describe('useYearOfMonth', () => {
       </MemoryRouter>
     );
     const { result } = renderHook(() => useYearOfMonth(), { wrapper });
-    expect(result.current).toEqual({ year: null, month: null });
+    expect(result.current).toBeNull();
   });
 
   it('returns null for missing month', () => {
@@ -71,7 +71,7 @@ describe('useYearOfMonth', () => {
       </MemoryRouter>
     );
     const { result } = renderHook(() => useYearOfMonth(), { wrapper });
-    expect(result.current).toEqual({ year: null, month: null });
+    expect(result.current).toBeNull();
   });
 
   it('returns null for invalid month', () => {
@@ -83,6 +83,6 @@ describe('useYearOfMonth', () => {
       </MemoryRouter>
     );
     const { result } = renderHook(() => useYearOfMonth(), { wrapper });
-    expect(result.current).toEqual({ year: null, month: null });
+    expect(result.current).toBeNull();
   });
 });

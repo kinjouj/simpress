@@ -1,9 +1,25 @@
+import { Component } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import { Outlet, useLocation } from 'react-router';
-import { PageErrorBoundary, PageToTopFloatingButton } from '../ui';
-import RecentEntries from '../RecentEntries';
+import { NotFound, PageToTopFloatingButton } from '../ui';
 import Footer from './Footer';
 import Header from './Header';
+
+type PageErrorBoundaryState = {
+  hasError: boolean
+};
+
+class PageErrorBoundary extends Component<{ children: React.ReactNode }, PageErrorBoundaryState> {
+  public state: PageErrorBoundaryState = { hasError: false };
+
+  public static getDerivedStateFromError(): PageErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  public render(): React.ReactNode {
+    return this.state.hasError ? <NotFound /> : this.props.children;
+  }
+}
 
 const Layout = (): React.JSX.Element => {
   const location = useLocation();
@@ -13,24 +29,12 @@ const Layout = (): React.JSX.Element => {
       <Header />
       <Container className="mt-5">
         <Row className="g-0">
-          <Col lg={8}>
+          <Col lg={8} className="mx-auto">
             <main className="flex-grow-1">
               <PageErrorBoundary key={location.pathname}>
                 <Outlet />
               </PageErrorBoundary>
             </main>
-          </Col>
-          <Col xs={12} lg={4} as="aside" className="sidebar ms-auto ps-5">
-            <div id="recent_entries">
-              <h4>Recent Entries</h4>
-              <RecentEntries />
-            </div>
-            {/*
-            <div id="categories">
-              <h4>Categories</h4>
-              <SidebarCategories />
-            </div>
-            */}
           </Col>
         </Row>
       </Container>
