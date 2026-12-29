@@ -50,3 +50,53 @@ Optional file that defines parent-child relations. Categories are nested only wh
 
 - `@categories` is already in the order of `orders`. Sorting it in the template discards that order
 - `render_partial` is provided by the theme_helper plugin. Add theme_helper to plugins in config.yaml
+
+## React Example (json mode)
+
+```tsx
+// src/components/Categories.tsx
+import { Link } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+
+type CategoryType = {
+  key: string
+  name: string
+  count: number
+  children: CategoryType[]
+};
+
+const fetchData = async (): Promise<CategoryType[]> => {
+  const res = await fetch('/categories.json');
+
+  if (!res.ok) {
+    throw new Error('ERROR');
+  }
+
+  return await res.json() as CategoryType[];
+};
+
+const CategoryList = ({ categories }: { categories: CategoryType[] }): React.JSX.Element => {
+  return (
+    <ul>
+      {categories.map((category) => (
+        <li key={category.key}>
+          <Link to={`/archives/categories/${category.key}`}>{category.name} ({category.count})</Link>
+          {category.children.length > 0 && <CategoryList categories={category.children} />}
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+const Categories = (): React.JSX.Element | null => {
+  const { data } = useQuery({ queryKey: ['categoryTree'], queryFn: () => fetchData() });
+
+  if (data === undefined) {
+    return null;
+  }
+
+  return <CategoryList categories={data} />;
+};
+
+export default Categories;
+```
