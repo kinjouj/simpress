@@ -3,8 +3,8 @@
 require "simpress/config"
 require "simpress/logger"
 require "simpress/plugin"
+require "simpress/sass"
 require "simpress/sitemap"
-require "simpress/writer"
 
 class SimpressCLI < Thor
   desc "build", "Build the site"
@@ -12,8 +12,8 @@ class SimpressCLI < Thor
     invoke :clean
     result = Benchmark.realtime do
       copy_static
-      build_plugin_scss
       Simpress::Logger.debug("MODE: #{Simpress::Config.mode}")
+      Simpress::Sass.build_plugins
       Simpress.build { send("build_#{Simpress::Config.mode}") }
     end
 
@@ -29,19 +29,8 @@ class SimpressCLI < Thor
   end
 
   def build_html
-    build_scss
+    Simpress::Sass.build
     build_sitemap
-  end
-
-  def build_plugin_scss
-    File.write("scss/_plugins.scss", Simpress::Plugin.scss_files.map {|path| %(@forward "../#{path}";\n) }.join)
-  end
-
-  def build_scss
-    css = Sass.compile("scss/style.scss", silence_deprecations: ["if-function"])
-    Simpress::Writer.write("css/style.css", css.css)
-  rescue Sass::CompileError => e
-    raise e.full_message, cause: nil
   end
 
   def build_sitemap

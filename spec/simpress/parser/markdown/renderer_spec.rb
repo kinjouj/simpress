@@ -23,7 +23,7 @@ describe Simpress::Parser::Markdown::Renderer do
     end
 
     before do
-      Simpress::Parser::Markdown::Filter.register_filters << filter
+      Simpress::Parser::Markdown::Filter.registered_filters << filter
     end
 
     after do
@@ -45,7 +45,7 @@ describe Simpress::Parser::Markdown::Renderer do
     end
 
     before do
-      Simpress::Parser::Markdown::Filter.register_filters << filter
+      Simpress::Parser::Markdown::Filter.registered_filters << filter
     end
 
     after do

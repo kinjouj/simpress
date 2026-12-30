@@ -14,7 +14,7 @@ Plugin that processes and outputs the category list. Converts a flat category st
 
 ## Output
 
-- html: template instance variable @sidebar_categories_content (String, the rendered sidebar_categories.erb)
+- html: template instance variable @sidebar_categories_content (String, the rendered category_tree.erb)
 - json: categories.json (array of key, name, count, children)
 
 ## category_indexes.json
@@ -33,7 +33,7 @@ Optional file that defines parent-child relations. Categories are nested only wh
 - Keys that don't exist are skipped
 - `orders` is an optional list of category keys that sets the display order. It applies to the root level and to each `children` list. Categories not listed come after the listed ones, in their original order. `orders` itself isn't treated as a category
 
-### sidebar_categories.erb
+### category_tree.erb
 
 ```erb
 <% @categories.each do |value| %>
@@ -41,7 +41,7 @@ Optional file that defines parent-child relations. Categories are nested only wh
   <a href="/archives/categories/<%== value.key %>"><%= value.name %> (<%== value.count %>)</a>
   <% if value.children.count > 0 %>
   <div>
-    <%== render_partial("sidebar_categories", categories: value.children) %>
+    <%== render_partial("category_tree", categories: value.children) %>
   </div>
   <% end %>
 </div>

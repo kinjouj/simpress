@@ -21,8 +21,8 @@ module Simpress
         end
 
         class << self
-          def register_filters
-            @register_filters ||= Set.new
+          def registered_filters
+            @registered_filters ||= Set.new
           end
 
           def apply_preprocess(body)
@@ -34,13 +34,13 @@ module Simpress
           end
 
           def clear
-            register_filters.clear
+            registered_filters.clear
           end
 
           private
 
           def apply(body)
-            register_filters.each do |klass|
+            registered_filters.each do |klass|
               res = yield(klass, body)
               body = res if res.is_a?(String)
             end

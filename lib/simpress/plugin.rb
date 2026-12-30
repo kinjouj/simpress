@@ -25,8 +25,8 @@ module Simpress
     end
 
     class << self
-      def register_plugins
-        @register_plugins ||= Set.new
+      def registered_plugins
+        @registered_plugins ||= Set.new
       end
 
       def dir(name, sub)
@@ -40,13 +40,6 @@ module Simpress
         end
       end
 
-      def scss_files
-        Simpress::Config.plugins.filter_map do |name|
-          path = File.join(dir(name, "scss"), "_#{name}.scss")
-          path if File.exist?(path)
-        end
-      end
-
       def load
         @loader = Zeitwerk::Loader.new
         @loader.on_load {|_cpath, value, _abspath| register(value) }
@@ -55,13 +48,26 @@ module Simpress
         @loader.eager_load
       end
 
+      def process(entries)
+        registered_plugins.each {|klass| klass.run(entries) }
+      end
+
+      def clear
+        Simpress::Parser::Markdown::Filter.clear
+        @loader&.unload
+        @registered_plugins&.clear
+        @loader = nil
+      end
+
+      private
+
       def register(value)
         candidates(value).each do |klass|
           case klass
           when Simpress::Plugin::Base
-            register_plugins << klass
+            registered_plugins << klass
           when Simpress::Parser::Markdown::Filter::Base
-            Simpress::Parser::Markdown::Filter.register_filters << klass
+            Simpress::Parser::Markdown::Filter.registered_filters << klass
           when Simpress::Theme::Helper
             Simpress::Theme::Helper.register_helper(klass)
           else
@@ -71,19 +77,6 @@ module Simpress
           Simpress::Logger.debug("REGISTER PLUGIN: #{klass}")
         end
       end
-
-      def process(entries)
-        register_plugins.each {|klass| klass.run(entries) }
-      end
-
-      def clear
-        Simpress::Parser::Markdown::Filter.clear
-        @loader&.unload
-        @register_plugins&.clear
-        @loader = nil
-      end
-
-      private
 
       def candidates(value)
         return [value] unless value.is_a?(Module)

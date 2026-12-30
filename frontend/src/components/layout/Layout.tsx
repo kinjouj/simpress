@@ -2,7 +2,6 @@ import { Component } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import { Outlet, useLocation } from 'react-router';
 import { NotFound, PageToTopFloatingButton } from '../ui';
-import Footer from './Footer';
 import Header from './Header';
 
 type PageErrorBoundaryState = {
@@ -27,10 +26,10 @@ const Layout = (): React.JSX.Element => {
   return (
     <div className="d-flex flex-column min-vh-100">
       <Header />
-      <Container className="mt-5">
+      <Container className="flex-grow-1 mt-5">
         <Row className="g-0">
           <Col lg={8} className="mx-auto">
-            <main className="flex-grow-1">
+            <main>
               <PageErrorBoundary key={location.pathname}>
                 <Outlet />
               </PageErrorBoundary>
@@ -38,7 +37,9 @@ const Layout = (): React.JSX.Element => {
           </Col>
         </Row>
       </Container>
-      <Footer />
+      <footer className="text-center mt-5 py-5">
+        Powered by simpress(octopress like site generator)
+      </footer>
       <PageToTopFloatingButton />
     </div>
   );
