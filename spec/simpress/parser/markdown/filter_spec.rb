@@ -21,7 +21,7 @@ describe Simpress::Parser::Markdown::Filter do
         end
       end
 
-      described_class.register_filters << filter1 << filter2
+      described_class.registered_filters << filter1 << filter2
 
       expect(described_class.apply_preprocess("Base")).to eq "Base + Filter1 + Filter2"
     end
@@ -34,7 +34,7 @@ describe Simpress::Parser::Markdown::Filter do
           end
         end
 
-        described_class.register_filters << filter
+        described_class.registered_filters << filter
 
         expect(described_class.apply_preprocess("Original")).to eq "Original"
       end
@@ -55,7 +55,7 @@ describe Simpress::Parser::Markdown::Filter do
         end
       end
 
-      described_class.register_filters << filter1 << filter2
+      described_class.registered_filters << filter1 << filter2
 
       expect(described_class.apply_postprocess("Base")).to eq "Base + Filter1"
     end
@@ -65,9 +65,9 @@ describe Simpress::Parser::Markdown::Filter do
     it "clears the registered filters" do
       filter = Class.new(Simpress::Parser::Markdown::Filter::Base)
 
-      described_class.register_filters << filter
+      described_class.registered_filters << filter
 
-      expect { described_class.clear }.to change { described_class.register_filters.to_a }.from([filter]).to([])
+      expect { described_class.clear }.to change { described_class.registered_filters.to_a }.from([filter]).to([])
     end
   end
 

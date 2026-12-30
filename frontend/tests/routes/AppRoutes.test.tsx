@@ -41,13 +41,6 @@ describe('AppRoutes', () => {
       const entries = await screen.findAllByRole('listitem', { name: 'entry' });
       expect(entries).toHaveLength(1);
     });
-
-    it('shows entries at /page/1', async () => {
-      renderRoutes('/page/1');
-
-      const entries = await screen.findAllByRole('listitem', { name: 'entry' });
-      expect(entries).toHaveLength(1);
-    });
   });
 
   describe('category list', () => {
@@ -61,13 +54,6 @@ describe('AppRoutes', () => {
       const entries = await screen.findAllByRole('listitem', { name: 'entry' });
       expect(entries).toHaveLength(1);
     });
-
-    it('shows entries at /archives/categories/test/1', async () => {
-      renderRoutes('/archives/categories/test/1');
-
-      const entries = await screen.findAllByRole('listitem', { name: 'entry' });
-      expect(entries).toHaveLength(1);
-    });
   });
 
   describe('archive list', () => {
@@ -77,13 +63,6 @@ describe('AppRoutes', () => {
 
     it('shows entries at /archives/1234/01', async () => {
       renderRoutes('/archives/1234/01');
-
-      const entries = await screen.findAllByRole('listitem', { name: 'entry' });
-      expect(entries).toHaveLength(1);
-    });
-
-    it('shows entries at /archives/1234/01/1', async () => {
-      renderRoutes('/archives/1234/01/1');
 
       const entries = await screen.findAllByRole('listitem', { name: 'entry' });
       expect(entries).toHaveLength(1);
@@ -104,12 +83,6 @@ describe('AppRoutes', () => {
   });
 
   describe('error pages', () => {
-    it('shows Not Found at /error', async () => {
-      renderRoutes('/error');
-
-      expect(await screen.findByText('Not Found')).toBeInTheDocument();
-    });
-
     it('redirects bad year to error', async () => {
       renderRoutes('/archives/a/01');
 

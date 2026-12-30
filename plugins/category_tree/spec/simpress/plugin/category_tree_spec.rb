@@ -100,7 +100,7 @@ describe Simpress::Plugin::CategoryTree do
           expect(File).to have_received(:exist?).with("category_indexes.json")
           expect(Simpress::JSON).to have_received(:load_file).with("category_indexes.json")
           expect(Simpress::Theme).to have_received(:render_partial).with(
-            "sidebar_categories",
+            "category_tree",
             categories: match([have_attributes(key: "ruby", children: match([have_attributes(key: "rails")]))])
           )
         end
@@ -116,7 +116,7 @@ describe Simpress::Plugin::CategoryTree do
           described_class.run
 
           expect(Simpress::Theme).to have_received(:render_partial).with(
-            "sidebar_categories",
+            "category_tree",
             categories: match([have_attributes(key: "ruby", children: [])])
           )
         end
@@ -132,7 +132,7 @@ describe Simpress::Plugin::CategoryTree do
           described_class.run
 
           expect(Simpress::Theme).to have_received(:render_partial).with(
-            "sidebar_categories",
+            "category_tree",
             categories: match([have_attributes(key: "tech"), have_attributes(key: "life")])
           )
         end
@@ -155,7 +155,7 @@ describe Simpress::Plugin::CategoryTree do
           described_class.run
 
           expect(Simpress::Theme).to have_received(:render_partial).with(
-            "sidebar_categories",
+            "category_tree",
             categories: match(
               [
                 have_attributes(key: "ruby", children: match([have_attributes(key: "rails"), have_attributes(key: "jruby")])),

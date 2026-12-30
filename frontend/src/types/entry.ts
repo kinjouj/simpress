@@ -1,9 +1,4 @@
-export type TermType = {
-  key: string
-  name: string
-};
-
-export type TaxonomiesType = Record<string, TermType[]>;
+export type TaxonomiesType = Record<string, { key: string, name: string }[]>;
 export type EntryLinkType = Pick<EntryType, 'id' | 'title' | 'permalink' | 'cover'>;
 export type EntryIndexType = Pick<EntryType, 'id' | 'title' | 'permalink' | 'date' | 'taxonomies' | 'cover' | 'description'>;
 

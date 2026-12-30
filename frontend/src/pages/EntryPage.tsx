@@ -31,9 +31,7 @@ const EntryContent = ({ permalink }: { permalink: string }): React.JSX.Element =
       return;
     }
 
-    requestAnimationFrame(() => {
-      Prism.highlightAll();
-    });
+    Prism.highlightAll();
   }, [entry, location.key]);
 
   if (isPending) {
