@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
@@ -5,8 +6,18 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   root: 'frontend',
+  publicDir: '../public',
   plugins: [
     react(),
+    {
+      name: 'simpress-build',
+      apply: 'serve',
+      config: (_, { isPreview }): void => {
+        if (!isPreview) {
+          execSync('./simpress build', { stdio: 'inherit' });
+        }
+      },
+    },
     {
       name: 'frontend-fallback',
       writeBundle: async ({ dir = '' }): Promise<void> => {
